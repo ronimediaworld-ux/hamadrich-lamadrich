@@ -119,6 +119,37 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .stepper button:disabled{opacity:.35;cursor:not-allowed;border-color:var(--line)}
 .stepper output{font-family:var(--display);font-size:1.8rem;color:var(--gold);min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
 .scores.many{gap:6px}.scores.many .chip{padding:3px 10px 3px 6px;font-size:.82rem;gap:6px;border-width:2px}.scores.many .chip .pts{font-size:1rem}
+.online-info{background:var(--night);border:2px solid var(--gold);border-radius:18px;padding:12px 16px;color:var(--cream);font-size:.98rem}
+.online-info b{color:var(--gold)}
+.live{text-align:center;display:grid;gap:14px;margin-top:6px}
+.live h2{font-size:clamp(1.6rem,5vw,2.3rem);color:var(--gold)}
+.live .muted{color:var(--muted);margin:0}
+.code{font-family:var(--display);font-size:clamp(3.4rem,16vw,6rem);letter-spacing:.18em;color:var(--gold);text-shadow:0 0 30px rgba(255,201,60,.45);line-height:1;direction:ltr}
+.joinurl{direction:ltr;font-size:1rem;color:var(--cream);background:var(--night);border:2px solid var(--line);border-radius:14px;padding:8px 12px;overflow-wrap:anywhere}
+.joinbox{max-width:520px;margin:10px auto 0;display:grid;gap:12px;text-align:right}
+.joinbox label{display:grid;gap:4px;font-size:.95rem;color:var(--muted)}
+.joinbox input{font:inherit;font-size:1.3rem;color:var(--cream);background:var(--night);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-width:0}
+.joinbox input#joinCode{direction:ltr;text-align:center;letter-spacing:.3em;font-family:var(--display);font-size:2rem}
+.msg{margin:0;color:var(--gold);min-height:1.4em;text-align:center}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:right}
+@media (max-width:620px){.tiles{grid-template-columns:1fr}}
+.tile{position:relative;display:flex;align-items:center;gap:12px;border-radius:18px;padding:14px;font-size:1.08rem;font-weight:500;color:#fff;min-height:64px;box-shadow:0 5px 0 rgba(0,0,0,.28);transition:opacity .3s,filter .3s}
+.tile .let{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-family:var(--display);font-size:1.25rem}
+.tile .cnt{margin-inline-start:auto;font-family:var(--display);font-size:1.3rem;background:rgba(0,0,0,.28);border-radius:999px;padding:0 12px}
+.tile.c0{background:#2f8ae0}.tile.c1{background:#e8692a}.tile.c2{background:#1fa866}.tile.c3{background:#8b55e0}
+.tile.dim{opacity:.35;filter:grayscale(.6)}
+.tile.right{background:var(--green)!important;color:#08351c;box-shadow:0 0 0 4px #fff,0 0 24px var(--green)}
+.livebar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;color:var(--muted)}
+.bigresult{font-family:var(--display);font-size:clamp(2.4rem,9vw,3.6rem);line-height:1.1}
+.bigresult.ok{color:var(--green)}.bigresult.no{color:var(--red)}
+.lbrow{display:flex;align-items:center;gap:10px;background:var(--sky);border:2px solid var(--line);border-radius:16px;padding:8px 14px;text-align:right}
+.lbrow.first{border-color:var(--gold);background:var(--panel-2)}
+.lbrow .place{font-family:var(--display);font-size:1.3rem;width:28px;color:var(--gold)}
+.lbrow .nm{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.lbrow .sc{font-family:var(--display);font-size:1.3rem;font-variant-numeric:tabular-nums}
+.lbrow .gn{font-size:.85rem;color:var(--green);font-weight:700}
+.lbrow .gn.zero{color:var(--muted)}
+.conn{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:70;background:var(--red);color:#fff;border-radius:999px;padding:6px 18px;font-size:.9rem}
 .names{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .names label{display:grid;gap:4px;font-size:.9rem;color:var(--muted)}
 .names input{font:inherit;font-size:1.05rem;color:var(--cream);background:var(--night);border:2px solid var(--line);border-radius:12px;padding:9px 12px;min-width:0}
@@ -299,6 +330,10 @@ details.teacher p{margin:.5em 0;max-width:65ch}
           <button class="choice" type="button" data-mode="3" aria-pressed="false"><b>3 קבוצות</b><small>לכיתה שלמה</small></button>
           <button class="choice" type="button" data-mode="4" aria-pressed="false"><b>4 קבוצות</b><small>תחרות גדולה</small></button>
           <button class="choice" type="button" data-mode="more" aria-pressed="false"><b>5 קבוצות ומעלה</b><small>כיתה גדולה · עד 12</small></button>
+          <button class="choice" type="button" data-mode="online" aria-pressed="false"><b>כל קבוצה במכשיר משלה</b><small>מקרינים מסך, והקבוצות עונות מהטלפון · עם קוד</small></button>
+        </div>
+        <div class="online-info" id="onlineInfo" hidden>
+          <b>איך זה עובד?</b> פותחים חדר ומקבלים קוד. מקרינים את המסך לכיתה, וכל קבוצה נכנסת מהטלפון שלה לאותו כתובת, מקלידה את הקוד ושם קבוצה. כולם עונים בו־זמנית על כל שאלה, ומי שעונה נכון ומהר מקבל יותר מטבעות. עד 40 קבוצות.
         </div>
         <div class="stepper" id="moreBox" hidden>
           <span>כמה קבוצות?</span>
@@ -328,6 +363,7 @@ details.teacher p{margin:.5em 0;max-width:65ch}
         <label class="toggle"><input type="checkbox" id="timerOn" checked> שעון עצר (תשובה מהירה מקבלת בונוס)</label>
       </div>
       <button class="bigbtn" id="startBtn" type="button">מדליקים! 🕎</button>
+      <button class="linkbtn" id="joinOpen" type="button" style="justify-self:center">יש לכם קוד חדר? הצטרפו למשחק</button>
       <div class="box" id="histBox">
         <h3>📊 טבלת ההתקדמות שלי</h3>
         <div id="histBody"></div>
@@ -336,6 +372,7 @@ details.teacher p{margin:.5em 0;max-width:65ch}
         <summary>למדריך/ה: מקורות ושיטת הניקוד</summary>
         <p>השאלות מבוססות על הגמרא (מסכת שבת כא–כג), הרמב״ם (הלכות מגילה וחנוכה), השולחן ערוך (אורח חיים תר״ע–תרפ״ד) ופניני הלכה לרב אליעזר מלמד (זמנים, הלכות חנוכה). שאלות הסיפור והמנהגים נשענות על ספרי החשמונאים, הגמרא, יוסף בן מתתיהו ומנהגי ישראל. שאלות המחשבה נשענות על המהר״ל, הבית יוסף, הלבוש, המדרש ודברי חז״ל, ברוח דבריהם של הרב מלמד והרב קוק. ההסברים מנוסחים בלשון פשוטה לילדים, ולכן כדאי לעבור על השאלות לפני השימוש בכיתה. בהלכות שיש בהן הבדלי מנהגים נבחר המנהג הנפוץ.</p>
         <p>דמי חנוכה: שאלה בדרגה 1 (יסוד) שווה 10 מטבעות, בדרגה 2 (בינוני) 15 מטבעות, ובדרגה 3 (עומק) 20 מטבעות. תשובה מהירה מוסיפה עד 5 מטבעות. שלוש תשובות נכונות ברצף מזכות בבונוס ״רצף מכבי״ של 5 מטבעות לכל תשובה נוספת ברצף. כל שחקן או קבוצה מקבלים פעם אחת את ״פך השמן״, שמעלים שתי תשובות שגויות. כשכל שמונת הנרות דולקים מקבלים 30 מטבעות בונוס. בשחקן יחיד חובה לכתוב שם, ובסוף המשחק מופיעה תעודה עם השם, מספר המטבעות, הרמה, התאריך והשעה – לצילום מסך ולשליחה למדריך/ה. כדי שהתחרות תהיה הוגנת, כדאי לקבוע לכל הכיתה אותו נושא ואותה דרגה. בבחירה ״מטפסים בדרגות״ הדרגות מופיעות ברצף, ובכל מעבר לדרגה חדשה מופיעה הודעה.</p>
+        <p>מכמה מכשירים: בבחירה ״כל קבוצה במכשיר משלה״ המדריך/ה פותחים חדר ומקבלים קוד בן ארבע ספרות, ומקרינים את המסך. כל קבוצה נכנסת מהטלפון, מקלידה את הקוד ושם קבוצה, ועונה על כל שאלה בו־זמנית. בשאלה נכונה מקבלים את מטבעות הדרגה ועד 5 מטבעות מהירות, ושלוש תשובות נכונות ברצף מוסיפות 5 מטבעות. החדר נמחק אחרי כמה שעות. במצב הזה אין שעון עצר לבחירה ואין ״פך שמן״.</p>
         <p>מקלדת: אפשר לענות במקשים 1–4 ולעבור לשאלה הבאה ב־Enter.</p>
       </details>
       <div class="dreidel-scene" aria-hidden="true">
@@ -401,6 +438,17 @@ details.teacher p{margin:.5em 0;max-width:65ch}
       <div class="review" id="review" hidden></div>
     </div>
   </section>
+  <section id="join" hidden>
+    <div class="box joinbox">
+      <h2 style="color:var(--gold)">הצטרפות למשחק</h2>
+      <label>קוד החדר (4 ספרות)<input id="joinCode" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label>
+      <label>שם הקבוצה<input id="joinName" maxlength="22" autocomplete="off" placeholder="למשל: קבוצת יהודה"></label>
+      <button class="bigbtn" id="joinBtn" type="button">מצטרפים! 🕎</button>
+      <p class="msg" id="joinMsg" aria-live="polite"></p>
+      <button class="linkbtn" id="joinBack" type="button" style="justify-self:center">חזרה</button>
+    </div>
+  </section>
+  <section id="live" class="live" hidden></section>
   <footer class="credit">© <a href="/">המדריך למדריך</a> · רוני גרוס · כל הזכויות שמורות<br><a href="/">עוד פעולות, משחקים ורעיונות להדרכה באתר המדריך למדריך</a></footer>
 </main>
 
@@ -613,7 +661,7 @@ const COLORS=['#3fb6ff','#ff8a2a','#3ddc84','#b07cff','#ff5d73','#ffc93c','#2dd4
 const TEAM_NAMES=['קבוצת יהודה','קבוצת שמעון','קבוצת יוחנן','קבוצת אלעזר','קבוצת מתתיהו','קבוצת יונתן','קבוצת הנס','קבוצת האור','קבוצת הנרות','קבוצת פך השמן','קבוצת הניצחון','קבוצת החשמונאים'];
 const CANDLE_COLORS=['#ff5d73','#ff8a2a','#ffc93c','#3ddc84','#3fb6ff','#5b7bff','#b07cff','#ff7ab8'];
 const RANKS=[[90,'גיבור החשמונאים! 🏆'],[70,'מכבי אמיץ! ⚔️'],[50,'שומר הפך הטהור 🫙'],[30,'מדליק נרות מתחיל 🕯️'],[0,'כל נר מוסיף אור – נסו שוב! ✨']];
-let S={mode:1,lvl:'climb',topic:'all',timer:true,sound:true,names:Array(12).fill(''),game:null};
+let S={online:false,mode:1,lvl:'climb',topic:'all',timer:true,sound:true,names:Array(12).fill(''),game:null};
 const $=s=>document.querySelector(s);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const LETTERS=['א','ב','ג','ד'];
@@ -682,22 +730,24 @@ function pick(groupSel,attr,val){
   document.querySelectorAll(groupSel+' .choice').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]===String(val))));
 }
 function syncMode(){
-  document.querySelectorAll('#modeChoices .choice').forEach(b=>{const m=b.dataset.mode;b.setAttribute('aria-pressed',String(m==='more'?S.mode>=5:+m===S.mode))});
-  $('#moreBox').hidden=S.mode<5;$('#moreN').textContent=S.mode;
+  document.querySelectorAll('#modeChoices .choice').forEach(b=>{const m=b.dataset.mode;b.setAttribute('aria-pressed',String(m==='online'?!!S.online:S.online?false:m==='more'?S.mode>=5:+m===S.mode))});
+  $('#moreBox').hidden=!!S.online||S.mode<5;$('#moreN').textContent=S.mode;
   $('#lessBtn').disabled=S.mode<=5;$('#plusBtn').disabled=S.mode>=12;
+  $('#names').hidden=!!S.online;$('#onlineInfo').hidden=!S.online;
+  $('#startBtn').textContent=S.online?'יצירת חדר 🕎':'מדליקים! 🕎';
   renderNames();
 }
-$('#modeChoices').addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;sfx.click();const m=b.dataset.mode;S.mode=m==='more'?Math.max(S.mode,5):+m;syncMode()});
+$('#modeChoices').addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;sfx.click();const m=b.dataset.mode;S.online=m==='online';if(!S.online)S.mode=m==='more'?Math.max(S.mode,5):+m;syncMode()});
 $('#lessBtn').addEventListener('click',()=>{if(S.mode>5){sfx.click();S.mode--;syncMode()}});
 $('#plusBtn').addEventListener('click',()=>{if(S.mode<12){sfx.click();S.mode++;syncMode()}});
 $('#lvlChoices').addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;sfx.click();S.lvl=b.dataset.lvl;pick('#lvlChoices','lvl',S.lvl)});
 $('#topicChoices').addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;sfx.click();S.topic=b.dataset.topic;pick('#topicChoices','topic',S.topic)});
 $('#timerOn').addEventListener('change',e=>S.timer=e.target.checked);
 $('#soundBtn').addEventListener('click',()=>{S.sound=!S.sound;$('#soundBtn').setAttribute('aria-pressed',String(S.sound));$('#soundBtn').textContent=S.sound?'🔊 צלילים':'🔇 שקט'});
-$('#homeBtn').addEventListener('click',()=>{clearInterval(tick);show('start')});
+$('#homeBtn').addEventListener('click',()=>{clearInterval(tick);if(O.role==='host'&&O.code)api(`/${O.code}/close`,{key:O.key});liveClose();show('start')});
 
 function show(id){
-  ['start','play','end'].forEach(s=>$('#'+s).hidden=s!==id);
+  ['start','play','end','join','live'].forEach(s=>$('#'+s).hidden=s!==id);
   $('#homeBtn').hidden=id==='start';
   $('#scores').hidden=id!=='play';
   $('#kupah').hidden=id!=='play';
@@ -736,6 +786,7 @@ function startGame(){
   show('play');drawMenorah(0);renderScores();renderQ();
 }
 $('#startBtn').addEventListener('click',()=>{
+  if(S.online){sfx.light();createRoom();return}
   if(S.mode===1&&!(S.names[0]||'').trim()){
     const inp=$('#name0');inp.classList.remove('need');void inp.offsetWidth;inp.classList.add('need');inp.focus();
     toast('✍️ כתבו את השם – כדי שהמדריך/ה ידעו מי זכה!');return}
@@ -974,6 +1025,157 @@ function drawStars(){
   for(let i=0;i<120;i++){x.globalAlpha=.25+rnd()*.6;x.fillStyle=rnd()<.15?'#ffc93c':'#fff6e2';x.beginPath();x.arc(rnd()*c.width,rnd()*c.height*.8,(rnd()*1.4+.3)*d,0,7);x.fill()}
 }
 addEventListener('resize',size);size();
+
+
+/* ===================== משחק מכמה מכשירים ===================== */
+const O={role:null,code:'',key:'',pid:'',es:null,snap:null,off:0,timer:null,myIdx:null};
+const API='/api/quiz/rooms';
+async function api(path,body,method='POST'){
+  try{const r=await fetch(API+path,{method,headers:{'content-type':'application/json'},body:body?JSON.stringify(body):undefined});return await r.json()}
+  catch(e){return{ok:false,error:'net'}}
+}
+function liveClose(){if(O.es)O.es.close();clearInterval(O.timer);Object.assign(O,{role:null,code:'',key:'',pid:'',es:null,snap:null,myIdx:null});$('#conn')?.remove()}
+function banner(t){let b=$('#conn');if(!b){b=document.createElement('div');b.id='conn';b.className='conn';document.body.appendChild(b)}b.textContent=t}
+function connect(){
+  const q=O.role==='host'?'key='+O.key:'pid='+O.pid;
+  O.es=new EventSource(`${API}/${O.code}/events?${q}`);
+  O.es.onmessage=e=>{const s=JSON.parse(e.data);O.off=s.now-Date.now();const prev=O.snap;O.snap=s;$('#conn')?.remove();onSnap(prev,s)};
+  O.es.onerror=async()=>{
+    const r=await api(`/${O.code}/exists`,null,'GET');
+    if(!r.ok){const was=O.role;liveClose();show('start');toast(was==='host'?'החדר נסגר':'החדר נסגר או שהמשחק הסתיים')}
+    else banner('החיבור נותק, מתחברים מחדש…');
+  };
+}
+async function createRoom(){
+  const r=await api('',{settings:{topic:S.topic,lvl:S.lvl,label:`${TOPIC_NAME[S.topic]} · ${LVL_NAME[S.lvl]}`}});
+  if(!r.ok){toast(r.error==='rate_limited'?'נפתחו הרבה חדרים. נסו שוב בעוד שעה':'לא הצלחנו לפתוח חדר. נסו שוב');return}
+  Object.assign(O,{role:'host',code:r.code,key:r.key,pid:'',snap:null});
+  show('live');drawMenorah(0);connect();
+}
+async function hostStart(){
+  const keep=S.mode;S.mode=1;
+  const qs=buildSet(S.lvl,S.topic).map(q=>({q:q.q,opts:q.opts.map(o=>o.t),correct:q.opts.findIndex(o=>o.ok),lvl:q.lvl,cat:q.cat,ex:q.ex,src:q.src}));
+  S.mode=keep;
+  const r=await api(`/${O.code}/start`,{key:O.key,questions:qs});
+  if(!r.ok)toast(r.error==='no_players'?'עוד אין קבוצות בחדר':'משהו השתבש, נסו שוב');
+}
+function onSnap(prev,s){
+  const phaseChanged=!prev||prev.phase!==s.phase||(prev.q&&s.q&&prev.q.i!==s.q.i);
+  if(phaseChanged){
+    O.myIdx=null;
+    if(s.phase==='question')sfx.click();
+    if(s.phase==='reveal'){
+      if(O.role==='host')sfx.light();
+      else if(s.me&&s.me.last&&s.me.last.ok)sfx.right();else sfx.wrong();
+    }
+    if(s.phase==='final'){sfx.win();burst(140)}
+    {const n=s.total?Math.round(8*((s.q?s.q.i:0)+(s.phase==='reveal'||s.phase==='final'?1:0))/s.total):0;drawMenorah(s.phase==='final'?8:n)}
+  }
+  renderLive();
+}
+const tagsOf=q=>`<div class="tags" style="justify-content:center"><span class="tag cat-${q.cat}">${q.cat}</span><span class="tag lvl-${q.lvl}">${q.lvl==='d'?'✦ ':''}${TIER_NAME[q.lvl]}</span></div>`;
+const timerHtml='<div class="timer"><i id="tfill"></i></div>';
+function lbHtml(players,n,showGain){
+  return players.slice(0,n).map((p,i)=>`<div class="lbrow ${i===0?'first':''}"><span class="place">${p.rank}</span><span class="dot" style="width:14px;height:14px;border-radius:50%;background:${p.color}"></span><span class="nm">${esc(p.name)}</span>${showGain?`<span class="gn ${p.gain?'':'zero'}">${p.gain?'+'+p.gain:''}</span>`:''}<span class="sc">🪙 ${p.score}</span></div>`).join('');
+}
+function hostHtml(s){
+  const n=s.players.length;
+  if(s.phase==='lobby'){
+    const url=`${location.origin}/hanukkah-quiz?join=${s.code}`;
+    return `<p class="muted">${esc(s.settings.label||'')}</p><h2>הצטרפו עם הקוד</h2><div class="code">${s.code}</div>
+      <div class="joinurl">${esc(url.replace(/^https?:\/\//,''))}</div>
+      <div class="endbtns"><button class="ghost" id="copyJoin" type="button">העתקת קישור</button></div>
+      <h3>הקבוצות בחדר: ${n}</h3>
+      <div class="scores">${s.players.map(p=>`<div class="chip"><span class="dot" style="background:${p.color}"></span><span>${esc(p.name)}</span></div>`).join('')||'<span class="muted">עוד אין קבוצות. מחכים שיצטרפו…</span>'}</div>
+      <div class="endbtns"><button class="bigbtn" id="hStart" type="button" ${n?'':'disabled'}>מתחילים! 🕎</button></div>
+      <button class="linkbtn" id="hClose" type="button" style="justify-self:center">ביטול החדר</button>`;
+  }
+  if(s.phase==='question'||s.phase==='reveal'){
+    const q=s.q,rv=s.reveal;
+    const tiles=q.opts.map((t,i)=>`<div class="tile c${i} ${rv?(i===rv.correct?'right':'dim'):''}"><span class="let">${LETTERS[i]}</span><span>${esc(t)}</span>${rv?`<span class="cnt">${rv.counts[i]}</span>`:''}</div>`).join('');
+    const top=`<div class="livebar"><span>שאלה ${q.i+1} מתוך ${s.total}</span><span>${rv?'התשובה הנכונה':`ענו ${s.answeredCount} מתוך ${n}`}</span></div>
+      <div class="qcard" style="text-align:right">${tagsOf(q)}<h2 style="margin-top:10px;color:#1a2250;text-align:right">${esc(q.text)}</h2>${rv?'':timerHtml}</div>
+      <div class="tiles">${tiles}</div>`;
+    if(!rv)return top+`<div class="endbtns"><button class="ghost" id="hNext" type="button">חשיפה עכשיו</button></div>`;
+    const last=q.i+1>=s.total;
+    return top+`<div class="feedback good" style="text-align:right"><p>${esc(rv.ex)}</p><p class="src">מקור: <b>${esc(rv.src)}</b></p></div>
+      <div style="display:grid;gap:8px">${lbHtml(s.players,5,true)}</div>
+      <div class="endbtns"><button class="bigbtn" id="hNext" type="button">${last?'לתוצאות 🏆':'השאלה הבאה'}</button></div>`;
+  }
+  const tie=s.players.length>1&&s.players[0].score===s.players[1].score;
+  return `<h2>${tie?'תיקו! כולם גיבורים':`🏆 המנצחים: ${esc(s.players[0]?.name||'')}`}</h2>
+    <p class="rank" style="margin:0">״ובכל יום מוסיפים אור״ – כל הקבוצות הוסיפו אור היום</p>
+    <div class="podium">${lbHtml(s.players,s.players.length,false)}</div>
+    <div class="endbtns"><button class="bigbtn" id="hAgain" type="button">משחק חדש</button></div>`;
+}
+function playerHtml(s){
+  const me=s.me;if(!me)return '<p class="muted">מתחברים…</p>';
+  const head=`<div class="chip" style="justify-self:center"><span class="dot" style="background:${me.color}"></span><span>${esc(me.name)}</span><span class="pts">🪙 ${me.score}</span></div>`;
+  if(s.phase==='lobby')return head+`<h2>הצטרפתם! 🎉</h2><p class="muted">ממתינים שהמדריך/ה יתחילו… יש כבר ${s.players.length} קבוצות בחדר.</p>`;
+  if(s.phase==='question'){
+    const q=s.q,my=me.answer!=null?me.answer:O.myIdx;
+    const btns=q.opts.map((t,i)=>`<button class="ans c${i} ${my!=null&&my!==i?'dim':''}" type="button" data-i="${i}" ${my!=null?'disabled':''}><span class="let">${LETTERS[i]}</span><span>${esc(t)}</span></button>`).join('');
+    return head+`<div class="livebar"><span>שאלה ${q.i+1} מתוך ${s.total}</span><span id="tsec"></span></div>
+      <div class="qcard" style="text-align:right">${tagsOf(q)}<h2 style="margin-top:10px;color:#1a2250;text-align:right;font-size:clamp(1.2rem,4.6vw,1.6rem)">${esc(q.text)}</h2>${timerHtml}</div>
+      <div class="answers" id="plAnswers">${btns}</div>
+      ${my!=null?'<p class="msg">התשובה נשלחה ✓ ממתינים לאחרים…</p>':''}`;
+  }
+  if(s.phase==='reveal'){
+    const l=me.last||{},q=s.q,rv=s.reveal;
+    const ok=l.ok;
+    return head+`<div class="bigresult ${ok?'ok':'no'}">${ok?'נכון! 🎉':(l.answered?'לא נכון':'לא הספקתם')}</div>
+      <div class="gain" style="font-family:var(--display);font-size:1.5rem;color:var(--gold)">${l.gain?'+'+l.gain+' מטבעות':''}</div>
+      ${l.notes&&l.notes.length?`<p class="muted">${esc(l.notes.join(' · '))}</p>`:''}
+      <p class="rank">מקום ${me.rank} מתוך ${s.players.length}</p>
+      <div class="feedback ${ok?'good':'bad'}" style="text-align:right"><p><b>התשובה הנכונה:</b> ${esc(q.opts[rv.correct])}</p><p>${esc(rv.ex)}</p></div>
+      <p class="muted">ממתינים לשאלה הבאה…</p>`;
+  }
+  return head+`<h2>סיום המשחק 🏆</h2><div class="bigresult ok">מקום ${me.rank}</div><p class="rank">${me.score} מטבעות מתוך ${s.players.length} קבוצות</p>
+    <div style="display:grid;gap:8px">${lbHtml(s.players,5,false)}</div>`;
+}
+function renderLive(){
+  const s=O.snap;if(!s||!O.role)return;
+  const box=$('#live');
+  box.innerHTML=O.role==='host'?hostHtml(s):playerHtml(s);
+  const on=(id,fn)=>{const e=$('#'+id);if(e)e.addEventListener('click',fn)};
+  on('hStart',hostStart);
+  on('hNext',()=>api(`/${O.code}/next`,{key:O.key}));
+  on('hClose',()=>{api(`/${O.code}/close`,{key:O.key});liveClose();show('start')});
+  on('hAgain',()=>{api(`/${O.code}/close`,{key:O.key});liveClose();show('start');drawMenorah(8)});
+  on('copyJoin',async e=>{const u=`${location.origin}/hanukkah-quiz?join=${s.code}`;try{await navigator.clipboard.writeText(u);e.target.textContent='✓ הקישור הועתק'}catch(err){prompt('העתיקו את הקישור:',u)}});
+  const pa=$('#plAnswers');
+  if(pa)pa.addEventListener('click',e=>{const b=e.target.closest('.ans');if(!b||b.disabled)return;sfx.click();O.myIdx=+b.dataset.i;renderLive();api(`/${O.code}/answer`,{pid:O.pid,idx:O.myIdx})});
+  clearInterval(O.timer);
+  if(s.phase==='question'){
+    const tick=()=>{
+      const q=O.snap&&O.snap.q;if(!q||O.snap.phase!=='question')return;
+      const left=q.endsAt-(Date.now()+O.off),span=q.endsAt-q.startedAt;
+      const f=$('#tfill');if(f)f.style.transform=`scaleX(${Math.max(0,Math.min(1,left/span))})`;
+      const t=$('#tsec');if(t)t.textContent=`⏱ ${Math.max(0,Math.ceil(left/1000))}`;
+    };
+    tick();O.timer=setInterval(tick,150);
+  }
+}
+/* הצטרפות */
+function joinMsg(t){$('#joinMsg').textContent=t}
+async function joinGame(){
+  const code=$('#joinCode').value.replace(/\D/g,'').slice(0,4),name=$('#joinName').value.trim();
+  if(code.length!==4){joinMsg('כתבו את קוד החדר (4 ספרות)');return}
+  const saved=sessionStorage.getItem('chq-'+code)||'';
+  if(!name&&!saved){joinMsg('כתבו שם קבוצה');return}
+  joinMsg('מתחברים…');
+  const r=await api(`/${code}/join`,{name,pid:saved});
+  if(!r.ok){joinMsg({no_room:'לא מצאנו חדר עם הקוד הזה',started:'המשחק כבר התחיל. אפשר להצטרף למשחק הבא',full:'החדר מלא',name:'כתבו שם קבוצה',net:'אין חיבור. נסו שוב'}[r.error]||'לא הצלחנו להצטרף');return}
+  try{sessionStorage.setItem('chq-'+code,r.pid)}catch(e){}
+  Object.assign(O,{role:'player',code,key:'',pid:r.pid,snap:null});
+  show('live');drawMenorah(0);joinMsg('');connect();
+}
+$('#joinOpen').addEventListener('click',()=>{sfx.click();show('join');$('#joinCode').focus()});
+$('#joinBack').addEventListener('click',()=>show('start'));
+$('#joinBtn').addEventListener('click',joinGame);
+$('#joinName').addEventListener('keydown',e=>{if(e.key==='Enter')joinGame()});
+$('#joinCode').addEventListener('keydown',e=>{if(e.key==='Enter')$('#joinName').focus()});
+(function(){const c=new URLSearchParams(location.search).get('join');if(c&&/^\d{4}$/.test(c)){$('#joinCode').value=c;show('join');if(sessionStorage.getItem('chq-'+c))joinGame();else $('#joinName').focus()}})();
 
 renderNames();drawMenorah(8);renderHistory();
 </script>
