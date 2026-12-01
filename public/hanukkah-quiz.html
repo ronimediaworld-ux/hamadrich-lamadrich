@@ -167,8 +167,12 @@ details.teacher p{margin:.5em 0;max-width:65ch}
 .tag.cat-היסטוריה{background:var(--blue)}
 .tag.cat-הלכה{background:var(--green)}
 .tag.cat-מחשבה{background:var(--purple)}
+.tag.cat-מנהגים{background:var(--pink)}
+.tag.cat-כללי{background:var(--flame)}
 .tag.lvl-b{background:var(--cream)}
+.tag.lvl-m{background:#9fd7ff}
 .tag.lvl-d{background:var(--gold)}
+.tag.stage{background:transparent;color:var(--gold);border:2px solid var(--gold)}
 .turn{font-weight:700;color:var(--cream)}
 .qcard{margin-top:10px;background:var(--cream);color:#1a2250;border-radius:26px;padding:22px 22px 20px;box-shadow:0 10px 0 #c9b98f,0 18px 40px rgba(0,0,0,.35);position:relative}
 .qcard h2{font-size:clamp(1.35rem,3.8vw,1.85rem);line-height:1.3}
@@ -305,12 +309,21 @@ details.teacher p{margin:.5em 0;max-width:65ch}
         <div class="names" id="names"></div>
       </div>
       <div class="box">
-        <h3>איזה חידון?</h3>
+        <h3>על מה החידון?</h3>
+        <div class="choices" id="topicChoices">
+          <button class="choice" type="button" data-topic="all" aria-pressed="true"><b>הכול על חנוכה</b><small>כל הנושאים יחד</small></button>
+          <button class="choice" type="button" data-topic="general" aria-pressed="false"><b>חנוכה כללי</b><small>הסיפור, המנהגים והמאכלים</small></button>
+          <button class="choice" type="button" data-topic="halacha" aria-pressed="false"><b>הלכות חנוכה</b><small>הדלקה, תפילה והלכה</small></button>
+          <button class="choice" type="button" data-topic="thought" aria-pressed="false"><b>מחשבה ורעיונות</b><small>למה? ומה אנחנו לומדים מזה?</small></button>
+        </div>
+      </div>
+      <div class="box">
+        <h3>באיזו דרגה?</h3>
         <div class="choices" id="lvlChoices">
-          <button class="choice" type="button" data-lvl="easy" aria-pressed="false"><b>נר ראשון</b><small>שאלות יסוד · כיתות א׳–ג׳</small></button>
-          <button class="choice" type="button" data-lvl="mix" aria-pressed="true"><b>מוסיף והולך</b><small>יסוד ועומק · כיתות ג׳–ו׳</small></button>
-          <button class="choice" type="button" data-lvl="deep" aria-pressed="false"><b>מהדרין מן המהדרין</b><small>הרבה שאלות עומק · כיתות ה׳–ח׳</small></button>
-          <button class="choice" type="button" data-lvl="halacha" aria-pressed="false"><b>הלכות חנוכה</b><small>רק שאלות הלכה · יסוד ועומק</small></button>
+          <button class="choice" type="button" data-lvl="easy" aria-pressed="false"><b>נר ראשון</b><small>דרגה 1 · שאלות יסוד · כיתות א׳–ג׳</small></button>
+          <button class="choice" type="button" data-lvl="mix" aria-pressed="false"><b>מוסיף והולך</b><small>דרגות 1–2 · כיתות ג׳–ו׳</small></button>
+          <button class="choice" type="button" data-lvl="deep" aria-pressed="false"><b>מהדרין מן המהדרין</b><small>דרגות 2–3 · כיתות ה׳–ח׳</small></button>
+          <button class="choice" type="button" data-lvl="climb" aria-pressed="true"><b>מטפסים בדרגות</b><small>שלוש דרגות ברצף: יסוד, בינוני ועומק · לכל הכיתה</small></button>
         </div>
         <label class="toggle"><input type="checkbox" id="timerOn" checked> שעון עצר (תשובה מהירה מקבלת בונוס)</label>
       </div>
@@ -321,8 +334,8 @@ details.teacher p{margin:.5em 0;max-width:65ch}
       </div>
       <details class="teacher">
         <summary>למדריך/ה: מקורות ושיטת הניקוד</summary>
-        <p>השאלות מבוססות על הגמרא (מסכת שבת כא–כג), הרמב״ם (הלכות מגילה וחנוכה), השולחן ערוך (אורח חיים תר״ע–תרפ״ד) ופניני הלכה לרב אליעזר מלמד (זמנים, הלכות חנוכה). שאלות המחשבה נשענות על המהר״ל, הבית יוסף, הלבוש, המדרש ודברי חז״ל, ברוח דבריהם של הרב מלמד והרב קוק. ההסברים מנוסחים בלשון פשוטה לילדים, ולכן כדאי לעבור על השאלות לפני השימוש בכיתה. בהלכות שיש בהן הבדלי מנהגים נבחר המנהג הנפוץ.</p>
-        <p>דמי חנוכה: שאלת יסוד 10 מטבעות, שאלת עומק 20 מטבעות. תשובה מהירה מוסיפה עד 5 מטבעות. שלוש תשובות נכונות ברצף מזכות בבונוס ״רצף מכבי״ של 5 מטבעות לכל תשובה נוספת ברצף. כל שחקן או קבוצה מקבלים פעם אחת את ״פך השמן״, שמעלים שתי תשובות שגויות. כשכל שמונת הנרות דולקים מקבלים 30 מטבעות בונוס. בשחקן יחיד חובה לכתוב שם, ובסוף המשחק מופיעה תעודה עם השם, מספר המטבעות, הרמה, התאריך והשעה – לצילום מסך ולשליחה למדריך/ה. כדי שהתחרות תהיה הוגנת, כדאי לקבוע לכל הכיתה אותה רמה.</p>
+        <p>השאלות מבוססות על הגמרא (מסכת שבת כא–כג), הרמב״ם (הלכות מגילה וחנוכה), השולחן ערוך (אורח חיים תר״ע–תרפ״ד) ופניני הלכה לרב אליעזר מלמד (זמנים, הלכות חנוכה). שאלות הסיפור והמנהגים נשענות על ספרי החשמונאים, הגמרא, יוסף בן מתתיהו ומנהגי ישראל. שאלות המחשבה נשענות על המהר״ל, הבית יוסף, הלבוש, המדרש ודברי חז״ל, ברוח דבריהם של הרב מלמד והרב קוק. ההסברים מנוסחים בלשון פשוטה לילדים, ולכן כדאי לעבור על השאלות לפני השימוש בכיתה. בהלכות שיש בהן הבדלי מנהגים נבחר המנהג הנפוץ.</p>
+        <p>דמי חנוכה: שאלה בדרגה 1 (יסוד) שווה 10 מטבעות, בדרגה 2 (בינוני) 15 מטבעות, ובדרגה 3 (עומק) 20 מטבעות. תשובה מהירה מוסיפה עד 5 מטבעות. שלוש תשובות נכונות ברצף מזכות בבונוס ״רצף מכבי״ של 5 מטבעות לכל תשובה נוספת ברצף. כל שחקן או קבוצה מקבלים פעם אחת את ״פך השמן״, שמעלים שתי תשובות שגויות. כשכל שמונת הנרות דולקים מקבלים 30 מטבעות בונוס. בשחקן יחיד חובה לכתוב שם, ובסוף המשחק מופיעה תעודה עם השם, מספר המטבעות, הרמה, התאריך והשעה – לצילום מסך ולשליחה למדריך/ה. כדי שהתחרות תהיה הוגנת, כדאי לקבוע לכל הכיתה אותו נושא ואותה דרגה. בבחירה ״מטפסים בדרגות״ הדרגות מופיעות ברצף, ובכל מעבר לדרגה חדשה מופיעה הודעה.</p>
         <p>מקלדת: אפשר לענות במקשים 1–4 ולעבור לשאלה הבאה ב־Enter.</p>
       </details>
       <div class="dreidel-scene" aria-hidden="true">
@@ -393,7 +406,7 @@ details.teacher p{margin:.5em 0;max-width:65ch}
 
 <script>
 /* ===================== מאגר השאלות =====================
-   lvl: b = יסוד, d = עומק.  a[0] היא תמיד התשובה הנכונה (הסדר מעורבב במשחק). */
+   lvl: b = דרגה 1 (יסוד), m = דרגה 2 (בינוני), d = דרגה 3 (עומק).  a[0] היא תמיד התשובה הנכונה (הסדר מעורבב במשחק). */
 const BANK = [
 // ---------- יסוד: היסטוריה ----------
 {lvl:'b',cat:'היסטוריה',q:'באיזה תאריך מתחיל חג החנוכה?',a:['כ״ה בכסלו','כ״ה בטבת','ט״ו בכסלו','א׳ בטבת'],
@@ -518,6 +531,101 @@ const BANK = [
  ex:'השמן שנשאר בנר אחרי שכבה הוקצה למצוות נר חנוכה, ולכן לא משתמשים בו לדברים אחרים אלא שורפים אותו.',src:'רמ״א, אורח חיים תרע״ז, ד'},
 {lvl:'d',cat:'הלכה',q:'האם יוצאים ידי חובה בהדלקת נורות חשמל?',a:['לכתחילה לא – מדליקים בשמן או בנרות, ועל נורה חשמלית אין לברך','כן, זה הכי מהודר','כן, אם הן צבעוניות','רק בשבת'],
  ex:'נר חנוכה צריך להיות דומה לנר שבמקדש – שמן ופתילה, או לכל הפחות נר. רוב הפוסקים כתבו שאין לברך על נורה חשמלית.',src:'פוסקי זמננו; פניני הלכה – זמנים, הלכות חנוכה'},
+// ---------- שאלות נוספות: כללי, דרגות, מחשבה ----------
+{lvl:'b',cat:'מנהגים',q:'כמה אותיות יש על סביבון חנוכה, אחת בכל צד?',a:['ארבע','שלוש','שש','שמונה'],
+ ex:'לסביבון ארבעה צדדים, ובכל צד אות: נ, ג, ה, ו־ש (בחוץ לארץ) או פ (בארץ ישראל).',src:'מנהג ישראל'},
+{lvl:'b',cat:'מנהגים',q:'מה כתוב על הסביבון בחוץ לארץ?',a:['נ ג ה ש – נס גדול היה שם','נ ג ה פ – נס גדול היה פה','ח נ כ ה – חג נרות כל הערב','ס ב ב ן – סוב, בוא, בוא, נסוב'],
+ ex:'בחוץ לארץ כתוב ״נס גדול היה שם״ (ש), ובארץ ישראל ״נס גדול היה פה״ (פ), כי הנס קרה כאן.',src:'מנהג ישראל'},
+{lvl:'b',cat:'מנהגים',q:'מה נהוג לתת לילדים בחנוכה?',a:['דמי חנוכה','דמי פורים','מתנות ליום הולדת','חבילת משלוח מנות'],
+ ex:'נוהגים לתת לילדים דמי חנוכה, מטבעות או שוקולד בצורת מטבעות, ולפעמים משחקים בהם בסביבון.',src:'מנהג ישראל'},
+{lvl:'b',cat:'כללי',q:'באיזו עונה בשנה חל חג החנוכה?',a:['בחורף','בקיץ','באביב','בתחילת הסתיו'],
+ ex:'חנוכה חל בכ״ה בכסלו, בדרך כלל בנובמבר או בדצמבר, כשהלילות ארוכים וחשוכים.',src:'טור, אורח חיים סימן תר״ע'},
+{lvl:'b',cat:'מנהגים',q:'איזה מאכל מטוגן, שמכינים מתפוחי אדמה, אוכלים בחנוכה?',a:['לביבות','חלה','מצה','אוזני המן'],
+ ex:'אוכלים לביבות ומאכלים מטוגנים בשמן, זכר לנס פך השמן.',src:'מנהג ישראל'},
+{lvl:'b',cat:'כללי',q:'כמה נרות יש בחנוכייה, כולל השמש?',a:['תשעה','שמונה','שבעה','עשרה'],
+ ex:'שמונה נרות לשמונת ימי החג, ועוד נר אחד, השמש, שמדליקים בו את האחרים.',src:'שולחן ערוך, אורח חיים תרע״ג'},
+{lvl:'b',cat:'היסטוריה',q:'מה עשו היוונים בבית המקדש בירושלים?',a:['הכניסו אליו פסלים וטימאו אותו','החריבו אותו עד היסוד','סגרו אותו ולא נגעו בו','הקימו בו בית ספר'],
+ ex:'אנטיוכוס טימא את בית המקדש: הכניס אליו פסלים, הקריב בו קורבנות אסורים וטימא את השמנים.',src:'ספר החשמונאים א, פרק א'},
+{lvl:'b',cat:'היסטוריה',q:'מי ניצח בסוף במלחמה של החשמונאים?',a:['החשמונאים, אף שהיו מעטים מול צבא גדול','צבא יוון','הרומאים','המלחמה נגמרה בתיקו'],
+ ex:'בני מתתיהו ניצחו את הצבא הגדול, טיהרו את המקדש והדליקו מחדש את המנורה.',src:'נוסח ״על הניסים״'},
+{lvl:'m',cat:'היסטוריה',q:'לאיזו אימפריה שייך אנטיוכוס, המלך שגזר את הגזירות?',a:['האימפריה הסלאוקית (מלכות יוון־סוריה)','האימפריה הרומית','מצרים של הפרעונים','האימפריה הפרסית'],
+ ex:'אנטיוכוס הרביעי שלט באימפריה הסלאוקית, שקמה אחרי מותו של אלכסנדר מוקדון, ושלטה גם בארץ ישראל.',src:'ספר החשמונאים א, פרק א'},
+{lvl:'m',cat:'כללי',q:'באילו שני חודשים עבריים חל חג החנוכה?',a:['כסלו וטבת','תשרי וחשוון','שבט ואדר','ניסן ואייר'],
+ ex:'החג מתחיל בכ״ה בכסלו וממשיך עד ב׳ או ג׳ בטבת, לפי אורך חודש כסלו.',src:'שולחן ערוך, אורח חיים תר״ע'},
+{lvl:'m',cat:'היסטוריה',q:'איך נקראת השושלת של צאצאי מתתיהו ששלטה בארץ ישראל כמאה שנה?',a:['שושלת החשמונאים','שושלת בית דוד','שושלת הורדוס','שושלת יהוא'],
+ ex:'צאצאי מתתיהו נקראו החשמונאים. הם שלטו בארץ כמאה שנה, והיו גם כוהנים גדולים וגם מלכים.',src:'יוסף בן מתתיהו, קדמוניות היהודים י״ב–י״ג'},
+{lvl:'m',cat:'היסטוריה',q:'איפה כתוב סיפור המרד של החשמונאים?',a:['בספרי החשמונאים, שאינם חלק מהתנ״ך','בספר דניאל','בספר עזרא','בספר מלכים'],
+ ex:'הסיפור כתוב בספרי החשמונאים, ספרים חיצוניים שלא נכנסו לתנ״ך. לכן המקור התלמודי חשוב כל כך לנס השמן.',src:'ספר החשמונאים א–ב'},
+{lvl:'m',cat:'מנהגים',q:'מה מסתתר בראשי התיבות של בתי השיר ״מעוז צור״?',a:['שם המחבר: מרדכי','שנת כתיבת השיר','שם בית המקדש','שמות בני מתתיהו'],
+ ex:'האותיות הראשונות של הבתים מרכיבות את השם ״מרדכי״, ואחריו ״חזק״.',src:'פיוט ״מעוז צור״'},
+{lvl:'m',cat:'מנהגים',q:'איך קוראים לסביבון ביידיש?',a:['דריידל','גרגר','פלפל','נפנף'],
+ ex:'בשפת היידיש הסביבון נקרא ״דריידל״, מהמילה ״להסתובב״.',src:'מנהג ישראל'},
+{lvl:'m',cat:'כללי',q:'כמה קנים הייתה במנורת בית המקדש?',a:['שבעה','שמונה','תשעה','שישה'],
+ ex:'מנורת המקדש הייתה בת שבעה קנים. החנוכייה היא בת שמונה נרות ועוד שמש, כנגד שמונת הימים.',src:'שמות כה, לא–לז'},
+{lvl:'m',cat:'כללי',q:'איזה כלי מבית המקדש מופיע על סמל מדינת ישראל?',a:['המנורה','הכיור','שולחן הפנים','ארון הברית'],
+ ex:'על סמל המדינה מופיעה מנורה בין שני עלי זית, כמו המנורה שמופיעה על שער טיטוס ברומא.',src:'סמל מדינת ישראל'},
+{lvl:'m',cat:'היסטוריה',q:'לפי ספר החשמונאים א, כמה זמן אחרי שטימאו היוונים את המזבח חנכו אותו מחדש?',a:['שלוש שנים בדיוק','שנה אחת','עשר שנים','שבעה ימים'],
+ ex:'המזבח חולל בכ״ה בכסלו, ושלוש שנים אחר כך, באותו יום, חנכו אותו מחדש.',src:'ספר החשמונאים א, פרק ד'},
+{lvl:'m',cat:'כללי',q:'איזה משפט מפורסם מופיע בהפטרה של שבת חנוכה?',a:['״לא בחיל ולא בכוח כי אם ברוחי״','״ויהי אור״','״ושמרתם את המצוות״','״שמע ישראל״'],
+ ex:'בהפטרה מזכריה נאמר: ״לא בחיל ולא בכוח, כי אם ברוחי אמר ה׳ צבאות״.',src:'זכריה ד, ו'},
+{lvl:'m',cat:'היסטוריה',q:'כמה בנים היו למתתיהו?',a:['חמישה','שלושה','שבעה','שניים'],
+ ex:'חמשת בניו: יוחנן, שמעון, יהודה, אלעזר ויונתן.',src:'ספר החשמונאים א, פרק ב'},
+{lvl:'m',cat:'היסטוריה',q:'מי היו ״המתיוונים״?',a:['יהודים שאימצו את התרבות היוונית והתרחקו מהתורה','חיילים יוונים שהתגיירו','כוהנים שעבדו במקדש','תושבי העיר מודיעין'],
+ ex:'המתיוונים היו יהודים שהעדיפו את התרבות והמנהגים של יוון. לכן המרד היה גם מאבק בתוך העם.',src:'ספר החשמונאים א, פרק א'},
+{lvl:'m',cat:'כללי',q:'איפה נמצאים, לפי המסורת, קברי המכבים?',a:['באזור מודיעין','בבאר שבע','בחברון','בצפת'],
+ ex:'לפי המסורת, קברי המכבים נמצאים באזור מודיעין, העיר שבה פרץ המרד.',src:'ספר החשמונאים א, פרק ב; מסורת ישראל'},
+{lvl:'d',cat:'היסטוריה',q:'מהי ״מגילת תענית״?',a:['רשימה עתיקה של ימים שבהם אסור להתענות, ובהם ימי חנוכה','ספר חוקים ליהודי יוון','מגילה שנכתבה על ימי החורבן','לוח תפילות לימי צום'],
+ ex:'מגילת תענית היא רשימה קדומה של ימי שמחה שאסור להתענות בהם, ובהם כ״ה בכסלו, ימי חנוכה.',src:'מגילת תענית'},
+{lvl:'d',cat:'היסטוריה',q:'מה פירוש הכינוי ״אפיפנס״ שאימץ לעצמו אנטיוכוס?',a:['״המתגלה״, כינוי של אל','״המנצח״','״הצדיק״','״מלך המלכים״'],
+ ex:'אנטיוכוס קרא לעצמו ״אפיפנס״ (״המתגלה״), כינוי שמציג אותו כאל.',src:'ספר החשמונאים א; היסטוריה של התקופה'},
+{lvl:'d',cat:'היסטוריה',q:'לפי ספר החשמונאים ב, למה חגגו החשמונאים בהתחלה שמונה ימים?',a:['כמו חג הסוכות, שלא הצליחו לחגוג בזמן המלחמה','כנגד שמונת בני מתתיהו','כנגד שמונה שנות המלחמה','כנגד שמונת הנרות במנורה'],
+ ex:'ספר החשמונאים ב מספר שחגגו שמונה ימים בשמחה כמו חג הסוכות, כי בזמן המלחמה שהו במערות ובהרים ולא הצליחו לחגוג.',src:'ספר החשמונאים ב, פרק י'},
+{lvl:'d',cat:'היסטוריה',q:'לפי הרמב״ם, כמה זמן עמדה מלכות ישראל אחרי הניצחון של החשמונאים?',a:['יותר ממאתיים שנה','כעשר שנים','כחמישים שנה','כאלף שנה'],
+ ex:'הרמב״ם כותב שמלכות ישראל עמדה אחרי הניצחון יותר ממאתיים שנה, עד חורבן הבית השני. (ההיסטוריונים מחשבים כמאה שנה לשושלת החשמונאים עצמה.)',src:'רמב״ם, הלכות מגילה וחנוכה ג, א'},
+{lvl:'d',cat:'מנהגים',q:'מה גימטריית אותיות הסביבון בחוץ לארץ (נ ג ה ש), לפי דרש מפורסם?',a:['שווה ״משיח״ (358)','שווה ״חנוכה״','שווה ״מכבי״','שווה ״נר״'],
+ ex:'נ=50, ג=3, ה=5, ש=300, ביחד 358, כמו ״משיח״. זה דרש עממי מפורסם.',src:'דרש עממי'},
+{lvl:'d',cat:'כללי',q:'מהי ״מגילת אנטיוכוס״?',a:['חיבור קדום שמספר על נס חנוכה, ובקהילות מסוימות נהגו לקרוא בו','ספר הלכות הדלקה','יומן שכתב אנטיוכוס','מגילה שנמצאה במדבר יהודה'],
+ ex:'מגילת אנטיוכוס היא חיבור קדום שמספר את סיפור החג, ובקהילות מסוימות נהגו לקרוא בו בחנוכה.',src:'מגילת אנטיוכוס'},
+{lvl:'d',cat:'היסטוריה',q:'כמה פרצות פרצו מלכי יוון בסורג שבהר הבית, לפי המשנה?',a:['שלוש עשרה','שבע','שלוש','עשרים ואחת'],
+ ex:'במסכת מידות מסופר ששלוש עשרה פרצות פרצו מלכי יוון בסורג, וחזרו וגדרו אותן.',src:'משנה, מידות ב, ג'},
+{lvl:'d',cat:'היסטוריה',q:'מי כתב את הספר ״קדמוניות היהודים״, שבו מסופר גם על מלחמת המכבים?',a:['יוסף בן מתתיהו (יוספוס פלביוס)','הרמב״ם','פילון האלכסנדרוני','רבי יהודה הנשיא'],
+ ex:'יוספוס פלביוס חיבר את ״קדמוניות היהודים״ בסוף המאה הראשונה, ובו תיאר את סיפור המכבים.',src:'יוסף בן מתתיהו, קדמוניות היהודים י״ב'},
+{lvl:'m',cat:'הלכה',q:'מהו נוסח הברכה השנייה על נרות חנוכה?',a:['״שעשה ניסים לאבותינו בימים ההם בזמן הזה״','״שהחיינו וקיימנו והגיענו לזמן הזה״','״להדליק נר של חנוכה״','״המוציא לחם מן הארץ״'],
+ ex:'הברכה השנייה: ״שעשה ניסים לאבותינו בימים ההם בזמן הזה״. הראשונה: ״להדליק נר של חנוכה״, והשלישית (בלילה הראשון): ״שהחיינו״.',src:'שולחן ערוך תרע״ו, א'},
+{lvl:'m',cat:'הלכה',q:'באיזה לילה מברכים ״שהחיינו״ על הדלקת הנרות?',a:['בלילה הראשון בלבד','בכל לילה','בלילה האחרון','רק בשבת חנוכה'],
+ ex:'שתי ברכות מברכים בכל לילה, ובלילה הראשון מוסיפים ״שהחיינו״.',src:'שולחן ערוך תרע״ו, א'},
+{lvl:'m',cat:'הלכה',q:'האם יש חובה לעשות סעודה גדולה בחנוכה?',a:['לא, ימי החג נקבעו להלל והודאה, אבל נהוג לשיר בסעודות','כן, כמו בפורים','כן, בלילה הראשון בלבד','לא, ואסור לאכול סעודה'],
+ ex:'אין חובת משתה בחנוכה, כי ימי החג נקבעו להלל ולהודאה. נהוג לשיר שירי הודאה בסעודות.',src:'שולחן ערוך תר״ע, ב'},
+{lvl:'m',cat:'הלכה',q:'בערב שבת חנוכה, מאיזה זמן אפשר להדליק נרות חנוכה?',a:['מפלג המנחה, כשעה ורבע לפני השקיעה','מהבוקר','מחצות הלילה','רק אחרי שקיעת החמה'],
+ ex:'בערב שבת מדליקים מוקדם, מפלג המנחה, ונותנים שמן שידלק עד אחרי צאת הכוכבים.',src:'שולחן ערוך תרע״ט, א'},
+{lvl:'m',cat:'הלכה',q:'איזו קריאה מיוחדת יש בבית הכנסת בשבת חנוכה, בנוסף לפרשת השבוע?',a:['מוציאים ספר תורה שני וקוראים בו מקרבן הנשיא של אותו יום','קוראים את מגילת אסתר','תוקעים בשופר','אין שום קריאה נוספת'],
+ ex:'בשבת חנוכה מוציאים שני ספרי תורה: בראשון קוראים את פרשת השבוע, ובשני קוראים למפטיר מקרבנות הנשיאים.',src:'שולחן ערוך תרפ״ד, ב'},
+{lvl:'m',cat:'הלכה',q:'האם מותר לספור כסף לאור נרות החנוכה?',a:['לא, אסור להשתמש באורם, גם לא לספירת מעות','כן, בלי בעיה','כן, אבל רק בשבת','רק מטבעות קטנים'],
+ ex:'נרות חנוכה הם קודש, ואסור ליהנות מאורם, ולכן נזהרים שלא לספור לאורם כסף.',src:'שולחן ערוך תרע״ג, א'},
+{lvl:'b',cat:'מחשבה',q:'מה מסמלים נרות החנוכה?',a:['את ניצחון האור והאמונה על החושך','את חג הקיץ','את הצורך לחסוך בחשמל','את סוף החורף'],
+ ex:'האור הקטן של הנרות מזכיר שאמונה ותקווה חזקות מול חושך וגזירות.',src:'על פי רוח החג'},
+{lvl:'b',cat:'מחשבה',q:'מה לומדים ממתתיהו ובניו, שלא פחדו לעמוד מול צבא גדול?',a:['אומץ לעמוד על מה שחשוב לנו, גם כשקשה','שמי שחזק תמיד מנצח','שעדיף לוותר מראש','שאסור להילחם בשום מצב'],
+ ex:'מתתיהו ובניו לא ויתרו על האמונה שלהם, והאומץ שלהם הוא אחד הלקחים של החג.',src:'ספר החשמונאים א, פרק ב'},
+{lvl:'b',cat:'מחשבה',q:'מה הקשר בין המילים ״חנוכה״ ו״חינוך״?',a:['שתיהן מאותו שורש, של התחלה חדשה','אין קשר ביניהן','חינוך הוא שם של שמן','חנוכה פירושו ״בית ספר״'],
+ ex:'חנוכה וחינוך הן מאותו שורש (ח־נ־ך): חנוכת המקדש מחדש היא התחלה חדשה, וחינוך הוא התחלה של דרך.',src:'ספר החשמונאים א, ד; ובעלי המחשבה'},
+{lvl:'b',cat:'מחשבה',q:'איזו אמרה מוכרת קשורה לנרות חנוכה?',a:['״מעט מן האור דוחה הרבה מן החושך״','״אין חדש תחת השמש״','״ברוך האיש אשר יבטח״','״אל תסתכל בקנקן״'],
+ ex:'מעט אור דוחה הרבה חושך. בחנוכה מדליקים נר קטן, והוא מאיר גם חדר חשוך.',src:'אמרה מקובלת, מיוחסת לחובות הלבבות'},
+{lvl:'b',cat:'מחשבה',q:'השלימו מתוך ״על הניסים״: ״מסרת גיבורים ביד חלשים, ורבים ביד ___״',a:['מעטים','עשירים','חכמים','זקנים'],
+ ex:'בתפילת ״על הניסים״ אומרים שה׳ מסר רבים ביד מעטים, כלומר אפשר לנצח גם כשאנחנו מעטים.',src:'נוסח ״על הניסים״'},
+{lvl:'b',cat:'מחשבה',q:'מה אפשר ללמוד ממי שחיפש פך שמן אחד טהור בהיכל החרב?',a:['שאפשר להתחיל מחדש גם כשהמצב נראה אבוד','שצריך לחכות שמישהו אחר יעשה','שלא כדאי לחפש','שמתחילים רק כשיש הרבה'],
+ ex:'הם לא ויתרו, חיפשו וגם מצאו, והדליקו נר אחד. מכאן אפשר ללמוד שאפשר להתחיל מחדש.',src:'מסכת שבת כא ע״ב'},
+{lvl:'m',cat:'מחשבה',q:'למה מדליקים נרות חנוכה דווקא בלילה, אחרי השקיעה?',a:['כי אז האור נראה, ורואים את הנס','כי אסור להדליק ביום','כי הנרות חלשים מדי באור השמש','כי כך עושים בשבת'],
+ ex:'זמן ההדלקה מתחיל בשקיעה, כשיש חושך. אז האור בולט, והרבה אנשים רואים את הנס.',src:'מסכת שבת כא ע״ב'},
+{lvl:'m',cat:'מחשבה',q:'למה חיפשו החשמונאים דווקא שמן טהור?',a:['כי רק שמן טהור כשר להדלקת המנורה במקדש','כי שמן טהור ריחני יותר','כי הוא היה זול','כי כך ציווה המלך היווני'],
+ ex:'המנורה במקדש הודלקה רק בשמן טהור, ולכן חיפשו פך שלא טימאו.',src:'מסכת שבת כא ע״ב'},
+{lvl:'m',cat:'מחשבה',q:'איזה פסוק מקשר בין נר, מצווה ותורה?',a:['״כי נר מצווה ותורה אור״','״ויהי אור״','״אור זרוע לצדיק״','״שמע ישראל״'],
+ ex:'במשלי נאמר ״כי נר מצווה ותורה אור״: המצווה היא כמו נר, והתורה היא האור.',src:'משלי ו, כג'},
+{lvl:'m',cat:'מחשבה',q:'למה אסור להשתמש לאור נרות החנוכה?',a:['כדי שיהיה ברור שהם נרות מצווה ולא תאורה רגילה','כי הם חלשים','כי זה מביא מזל רע','כי הם צבעוניים'],
+ ex:'הנרות הם קודש: הם נועדו לפרסם את הנס, ולא להאיר את הבית. לכן מדליקים גם שמש, שאורו מותר.',src:'מסכת שבת כא ע״ב; שולחן ערוך תרע״ג, א'},
+{lvl:'m',cat:'מחשבה',q:'מה הקשר בין חנוכה לחנוכת המשכן?',a:['בשני המקרים יש התחלה חדשה של עבודת ה׳ בבית קדוש','בשניהם הדליקו חנוכייה','בשניהם היה ניצחון במלחמה','אין קשר'],
+ ex:'בחנוכה קוראים בתורה את קרבנות הנשיאים מ״חנוכת המזבח״, כי שני החגים הם התחלה חדשה בבית ה׳.',src:'מסכת מגילה ל ע״ב; במדבר ז'},
+{lvl:'m',cat:'מחשבה',q:'מה פירוש ״בימים ההם בזמן הזה״?',a:['שהנס שקרה אז ממשיך להאיר גם בימינו','שהחג היה רק פעם אחת','שהנס קרה בקיץ','שהחג חל רק בימי חול'],
+ ex:'יש מפרשים: ״בימים ההם״ הוא הנס של אז, ו״בזמן הזה״ הוא שהנס ממשיך להאיר גם בימינו.',src:'נוסח ״על הניסים״'},
 ];
 
 /* ===================== טקסט המקורות (מתוך ספריא, נחלת הכלל) ===================== */
@@ -529,7 +637,7 @@ const COLORS=['#3fb6ff','#ff8a2a','#3ddc84','#b07cff','#ff5d73','#ffc93c','#2dd4
 const TEAM_NAMES=['קבוצת יהודה','קבוצת שמעון','קבוצת יוחנן','קבוצת אלעזר','קבוצת מתתיהו','קבוצת יונתן','קבוצת הנס','קבוצת האור','קבוצת הנרות','קבוצת פך השמן','קבוצת הניצחון','קבוצת החשמונאים'];
 const CANDLE_COLORS=['#ff5d73','#ff8a2a','#ffc93c','#3ddc84','#3fb6ff','#5b7bff','#b07cff','#ff7ab8'];
 const RANKS=[[90,'גיבור החשמונאים! 🏆'],[70,'מכבי אמיץ! ⚔️'],[50,'שומר הפך הטהור 🫙'],[30,'מדליק נרות מתחיל 🕯️'],[0,'כל נר מוסיף אור – נסו שוב! ✨']];
-let S={mode:1,lvl:'mix',timer:true,sound:true,names:Array(12).fill(''),game:null};
+let S={mode:1,lvl:'climb',topic:'all',timer:true,sound:true,names:Array(12).fill(''),game:null};
 const $=s=>document.querySelector(s);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const LETTERS=['א','ב','ג','ד'];
@@ -607,6 +715,7 @@ $('#modeChoices').addEventListener('click',e=>{const b=e.target.closest('.choice
 $('#lessBtn').addEventListener('click',()=>{if(S.mode>5){sfx.click();S.mode--;syncMode()}});
 $('#plusBtn').addEventListener('click',()=>{if(S.mode<12){sfx.click();S.mode++;syncMode()}});
 $('#lvlChoices').addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;sfx.click();S.lvl=b.dataset.lvl;pick('#lvlChoices','lvl',S.lvl)});
+$('#topicChoices').addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;sfx.click();S.topic=b.dataset.topic;pick('#topicChoices','topic',S.topic)});
 $('#timerOn').addEventListener('change',e=>S.timer=e.target.checked);
 $('#soundBtn').addEventListener('click',()=>{S.sound=!S.sound;$('#soundBtn').setAttribute('aria-pressed',String(S.sound));$('#soundBtn').textContent=S.sound?'🔊 צלילים':'🔇 שקט'});
 $('#homeBtn').addEventListener('click',()=>{clearInterval(tick);show('start')});
@@ -621,22 +730,24 @@ function show(id){
 }
 
 /* ===================== משחק ===================== */
-function buildSet(lvl){
-  const b=shuffle(BANK.filter(q=>q.lvl==='b')), d=shuffle(BANK.filter(q=>q.lvl==='d'));
-  let set;
-  const hb=b.filter(q=>q.cat==='הלכה'), hd=d.filter(q=>q.cat==='הלכה');
-  if(lvl==='easy') set=b.slice(0,12);
-  else if(lvl==='halacha') set=[...hb.slice(0,7),...hd.slice(0,8)];
-  else if(lvl==='deep') set=[...b.slice(0,5),...d.slice(0,10)];
-  else set=[...b.slice(0,9),...d.slice(0,6)];
-  // הרבה קבוצות: לפחות שתי שאלות לכל קבוצה (מוסיפים שאלות מאותה רמה מהמאגר)
+function buildSet(lvl,topic){
+  const CATS={all:null,general:['היסטוריה','מנהגים','כללי'],halacha:['הלכה'],thought:['מחשבה']}[topic]||null;
+  const pool=BANK.filter(q=>!CATS||CATS.includes(q.cat));
+  const by={b:shuffle(pool.filter(q=>q.lvl==='b')),m:shuffle(pool.filter(q=>q.lvl==='m')),d:shuffle(pool.filter(q=>q.lvl==='d'))};
+  const plan={easy:{b:12},mix:{b:7,m:8},deep:{m:6,d:9},climb:{b:5,m:5,d:5}}[lvl]||{b:5,m:5,d:5};
+  const near={b:['b','m','d'],m:['m','b','d'],d:['d','m','b']};
+  const used=new Set();let set=[];
+  const grab=(t,n)=>{for(const src of near[t]){while(n>0&&by[src].length){const q=by[src].shift();if(used.has(q))continue;used.add(q);set.push(q);n--}}};
+  ['b','m','d'].forEach(t=>{if(plan[t])grab(t,plan[t])});
+  // הרבה קבוצות: לפחות שתי שאלות לכל קבוצה (מוסיפים שאלות מהדרגות של החידון, ואחר כך מכל הדרגות)
   if(S.mode>1&&Math.floor(set.length/S.mode)<2){
-    const used=new Set(set);
-    const pool=shuffle(BANK.filter(q=>!used.has(q)&&(lvl==='easy'?q.lvl==='b':lvl==='halacha'?q.cat==='הלכה':true)));
-    set=[...set,...pool.slice(0,Math.max(0,S.mode*2-set.length))];
+    const need=S.mode*2-set.length;
+    const order=[...Object.keys(plan),...['b','m','d'].filter(t=>!plan[t])];
+    const extra=order.flatMap(t=>by[t]).filter(q=>!used.has(q));
+    set.push(...extra.slice(0,Math.max(0,need)));
   }
-  // keep a gentle climb: basics first, deep later, but mixed a bit
-  set=set.map(q=>({q,k:(q.lvl==='d'?1:0)+Math.random()*1.3})).sort((x,y)=>x.k-y.k).map(o=>o.q);
+  // דרגות ברצף: דרגה 1, אחר כך 2, אחר כך 3 (בתוך כל דרגה הסדר מעורבב)
+  set.sort((x,y)=>TIER_NO[x.lvl]-TIER_NO[y.lvl]);
   if(S.mode>1){const per=S.mode;set=set.slice(0,Math.floor(set.length/per)*per||set.length)}
   return set.map(q=>({...q,opts:shuffle(q.a.map((t,i)=>({t,ok:i===0})))}));
 }
@@ -644,14 +755,14 @@ function startGame(){
   const n=S.mode;
   const defaults=n===1?['שחקן']:TEAM_NAMES;
   const players=[...Array(n)].map((_,i)=>({name:(S.names[i]||'').trim()||defaults[i],score:0,shown:0,streak:0,best:0,correct:0,pach:true,color:COLORS[i]}));
-  S.game={players,qs:buildSet(S.lvl),i:0,turn:0,lit:0,log:[],answered:false,bonus8:false};
-  S.game.coinBase=S.game.qs.reduce((s,q)=>s+(q.lvl==='d'?20:10),0)/n;
+  S.game={players,qs:buildSet(S.lvl,S.topic),i:0,turn:0,lit:0,log:[],answered:false,bonus8:false};
+  S.game.coinBase=S.game.qs.reduce((s,q)=>s+TIER_COINS[q.lvl],0)/n;
   show('play');drawMenorah(0);renderScores();renderQ();
 }
 $('#startBtn').addEventListener('click',()=>{
   if(S.mode===1&&!(S.names[0]||'').trim()){
     const inp=$('#name0');inp.classList.remove('need');void inp.offsetWidth;inp.classList.add('need');inp.focus();
-    toast('✍️ כתבו את השם – כדי שהמורה תדע מי זכה!');return}
+    toast('✍️ כתבו את השם – כדי שהמדריך/ה ידעו מי זכה!');return}
   sfx.light();startGame()});
 $('#againBtn').addEventListener('click',()=>{sfx.click();show('start');drawMenorah(8)});
 
@@ -667,10 +778,11 @@ function renderQ(){
   const g=S.game,q=g.qs[g.i],p=g.players[g.turn];
   g.answered=false;
   $('#counter').textContent=`שאלה ${g.i+1} מתוך ${g.qs.length}`;
+  if(g.i>0&&g.qs[g.i-1].lvl!==q.lvl&&TIER_NO[q.lvl]>TIER_NO[g.qs[g.i-1].lvl]){toast(`⬆️ עולים לדרגה ${TIER_NO[q.lvl]}!`);sfx.light()}
   $('#turnLabel').innerHTML=g.players.length>1?`<span style="color:${p.color}">●</span> תור: ${esc(p.name)}`:'';
-  $('#tags').innerHTML=`<span class="tag cat-${q.cat}">${q.cat}</span><span class="tag lvl-${q.lvl}">${q.lvl==='d'?'✦ שאלת עומק':'שאלת יסוד'}</span>`;
+  $('#tags').innerHTML=`<span class="tag cat-${q.cat}">${q.cat}</span><span class="tag lvl-${q.lvl}">${q.lvl==='d'?'✦ ':''}${TIER_NAME[q.lvl]}</span>`;
   $('#qText').textContent=q.q;
-  $('#worth').textContent=`שווה ${q.lvl==='d'?20:10} מטבעות${S.timer?' + בונוס מהירות':''}`;
+  $('#worth').textContent=`שווה ${TIER_COINS[q.lvl]} מטבעות${S.timer?' + בונוס מהירות':''}`;
   setKupah(p,p.shown);
   $('#answers').innerHTML=q.opts.map((o,i)=>`<button class="ans c${i}" type="button" data-i="${i}"><span class="let">${LETTERS[i]}</span><span>${esc(o.t)}</span></button>`).join('');
   $('#feedback').innerHTML='';
@@ -678,7 +790,7 @@ function renderQ(){
   $('#timerBar').hidden=!S.timer;
   clearInterval(tick);
   if(S.timer){
-    tMax=q.lvl==='d'?45:30;tLeft=tMax;$('#timerFill').style.transform='scaleX(1)';
+    tMax=TIER_TIME[q.lvl];tLeft=tMax;$('#timerFill').style.transform='scaleX(1)';
     tick=setInterval(()=>{tLeft-=.25;$('#timerFill').style.transform=`scaleX(${Math.max(0,tLeft/tMax)})`;
       if(tLeft<=5&&Math.abs(tLeft-Math.round(tLeft))<.01&&tLeft>0)tone(440,.05,'square',.04);
       if(tLeft<=0){clearInterval(tick);answer(-1)}},250);
@@ -700,7 +812,7 @@ function answer(idx){
   $('#pachBtn').disabled=true;
   let gain=0,notes=[];
   if(ok){
-    gain=q.lvl==='d'?20:10;
+    gain=TIER_COINS[q.lvl];
     if(S.timer){const sp=Math.ceil(5*tLeft/tMax);if(sp>0){gain+=sp;notes.push(`+${sp} מהירות`)}}
     p.streak++;p.correct++;p.best=Math.max(p.best,p.streak);
     if(p.streak>=3){gain+=5;notes.push('+5 רצף מכבי 🔥')}
@@ -746,7 +858,7 @@ document.addEventListener('keydown',e=>{
 function finish(){
   const g=S.game;show('end');drawMenorah(Math.max(g.lit,1));
   const ranked=[...g.players].sort((a,b)=>b.score-a.score);
-  const maxPossible=g.qs.reduce((s,q)=>s+(q.lvl==='d'?20:10),0)/g.players.length;
+  const maxPossible=g.qs.reduce((s,q)=>s+TIER_COINS[q.lvl],0)/g.players.length;
   if(g.players.length===1){
     const p=g.players[0];const pct=Math.round(100*p.correct/g.qs.length);
     $('#endTitle').textContent=RANKS.find(r=>pct>=r[0])[1];
@@ -754,7 +866,7 @@ function finish(){
     $('#certLogo').src=$('#logo').src;
     $('#certName').textContent=p.name;
     $('#certCoins').textContent=p.score;
-    $('#certMeta').textContent=`${p.correct} תשובות נכונות מתוך ${g.qs.length} · רמה: ${LVL_NAME[S.lvl]}${S.timer?'':' · בלי שעון'}`;
+    $('#certMeta').textContent=`${p.correct} תשובות נכונות מתוך ${g.qs.length} · ${lvlLabel({lvl:S.lvl,topic:S.topic})}${S.timer?'':' · בלי שעון'}`;
     const d=new Date();$('#certDate').textContent=d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
   } else {
     const tie=ranked[0].score===ranked[1].score;
@@ -783,26 +895,29 @@ $('#reviewBtn').addEventListener('click',()=>{const r=$('#review');r.hidden=!r.h
 
 /* ===================== טבלת התקדמות (נשמרת במכשיר) ===================== */
 const HKEY='chanukah-quiz-history-v1';
-const LVL_NAME={easy:'נר ראשון',mix:'מוסיף והולך',deep:'מהדרין',halacha:'הלכות חנוכה'};
+const LVL_NAME={easy:'נר ראשון',mix:'מוסיף והולך',deep:'מהדרין',climb:'מטפסים בדרגות',halacha:'הלכות חנוכה'};
+const TOPIC_NAME={all:'הכול על חנוכה',general:'חנוכה כללי',halacha:'הלכות',thought:'מחשבה ורעיונות'};
+const TIER_COINS={b:10,m:15,d:20},TIER_TIME={b:30,m:38,d:45},TIER_NO={b:1,m:2,d:3},TIER_NAME={b:'דרגה 1 · יסוד',m:'דרגה 2 · בינוני',d:'דרגה 3 · עומק'};
+const lvlLabel=r=>(r.topic&&r.topic!=='all'?TOPIC_NAME[r.topic]+' · ':'')+(LVL_NAME[r.lvl]||'');
 function loadHist(){try{const v=JSON.parse(localStorage.getItem(HKEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
 function saveHist(h){try{localStorage.setItem(HKEY,JSON.stringify(h.slice(-80)));return true}catch(e){return false}}
 const pctOf=r=>Math.round(100*r.correct/r.total);
-const sameKey=(a,b)=>a.name.trim()===b.name.trim()&&a.lvl===b.lvl;
+const sameKey=(a,b)=>a.name.trim()===b.name.trim()&&a.lvl===b.lvl&&(a.topic||'all')===(b.topic||'all');
 function fmtDate(t){const d=new Date(t);return d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}
 let clearArmed=false;
 function renderHistory(){
   const h=loadHist(),box=$('#histBody');
   if(!h.length){box.innerHTML=`<p style="margin:0;color:var(--muted)">עוד אין תוצאות. אחרי כל משחק התוצאה תישמר כאן, ותוכלו לראות אם השתפרתם מפעם לפעם.</p>`;return}
   // personal bests per name+level
-  const bests={};h.forEach(r=>{const k=r.name+'|'+r.lvl;if(!bests[k]||r.score>bests[k].score)bests[k]=r});
-  const bestHtml=Object.values(bests).sort((a,b)=>b.score-a.score).slice(0,8).map(r=>`<span class="best">🏅 ${esc(r.name)} · ${LVL_NAME[r.lvl]||''} · <b>${r.score}</b></span>`).join('');
+  const bests={};h.forEach(r=>{const k=r.name+'|'+r.lvl+'|'+(r.topic||'all');if(!bests[k]||r.score>bests[k].score)bests[k]=r});
+  const bestHtml=Object.values(bests).sort((a,b)=>b.score-a.score).slice(0,8).map(r=>`<span class="best">🏅 ${esc(r.name)} · ${lvlLabel(r)} · <b>${r.score}</b></span>`).join('');
   const rows=[...h].reverse().slice(0,12).map(r=>{
     const idx=h.lastIndexOf(r);const prev=[...h.slice(0,idx)].reverse().find(p=>sameKey(p,r));
     let ch='<span class="same">ראשון</span>';
     if(prev){const d=pctOf(r)-pctOf(prev);ch=d>0?`<span class="up">▲ ${d}%</span>`:d<0?`<span class="down">▼ ${-d}%</span>`:'<span class="same">● שווה</span>'}
-    return `<tr><td>${fmtDate(r.t)}</td><td class="nm">${esc(r.name)}</td><td>${LVL_NAME[r.lvl]||''}</td><td>${r.correct}/${r.total}<span class="bar"><i style="width:${pctOf(r)}%"></i></span></td><td><b>${r.score}</b></td><td>${ch}</td></tr>`}).join('');
+    return `<tr><td>${fmtDate(r.t)}</td><td class="nm">${esc(r.name)}</td><td>${lvlLabel(r)}</td><td>${r.correct}/${r.total}<span class="bar"><i style="width:${pctOf(r)}%"></i></span></td><td><b>${r.score}</b></td><td>${ch}</td></tr>`}).join('');
   box.innerHTML=`<div class="best-list">${bestHtml}</div>
-   <div class="hist-wrap"><table class="hist"><thead><tr><th>מתי</th><th>שם</th><th>רמה</th><th>נכונות</th><th>מטבעות</th><th>לעומת הפעם הקודמת</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <div class="hist-wrap"><table class="hist"><thead><tr><th>מתי</th><th>שם</th><th>חידון</th><th>נכונות</th><th>מטבעות</th><th>לעומת הפעם הקודמת</th></tr></thead><tbody>${rows}</tbody></table></div>
    <div class="hist-actions"><span>התוצאות נשמרות רק במחשב או בטלפון הזה.</span><button class="linkbtn" id="clearHist" type="button">מחיקת הטבלה</button></div>`;
   clearArmed=false;
   $('#clearHist').addEventListener('click',e=>{
@@ -814,7 +929,7 @@ function recordGame(g){
   const h=loadHist(),now=Date.now(),out=[];
   g.players.forEach(p=>{
     const total=g.players.length>1?g.log.filter(l=>l.who===p.name).length:g.qs.length;
-    const rec={t:now,name:p.name,lvl:S.lvl,score:p.score,correct:p.correct,total:Math.max(total,1)};
+    const rec={t:now,name:p.name,lvl:S.lvl,topic:S.topic,score:p.score,correct:p.correct,total:Math.max(total,1)};
     const prev=[...h].reverse().find(r=>sameKey(r,rec));
     const best=h.filter(r=>sameKey(r,rec)).reduce((m,r)=>Math.max(m,r.score),-1);
     out.push({rec,prev,isBest:best>=0&&rec.score>best});
