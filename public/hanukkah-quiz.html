@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>חידון אור החנוכה — משחק חנוכה אינטראקטיבי | המדריך למדריך</title>
+<meta name="description" content="חידון חנוכה אינטראקטיבי לכיתה, לקבוצה או לשחקן יחיד: שאלות על ההיסטוריה, ההלכה והמחשבה, שמונה נרות שנדלקים ודמי חנוכה. כמה רמות, מכיתות א׳ עד ח׳. מהמדריך למדריך.">
+<link rel="canonical" href="https://hamadrich-lamadrich.com/hanukkah-quiz">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0d1638">
+<meta property="og:title" content="חידון אור החנוכה — המדריך למדריך">
+<meta property="og:description" content="חידון חנוכה אינטראקטיבי לכיתה, לקבוצה או לשחקן יחיד: שאלות על ההיסטוריה, ההלכה והמחשבה, שמונה נרות שנדלקים ודמי חנוכה. כמה רמות, מכיתות א׳ עד ח׳. מהמדריך למדריך.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hamadrich-lamadrich.com/hanukkah-quiz">
+<meta property="og:site_name" content="המדריך למדריך">
+<meta property="og:locale" content="he_IL">
+<meta property="og:image" content="https://hamadrich-lamadrich.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Frank+Ruhl+Libre:wght@400;500&family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: one-screen game on a deep winter-night sky; a menorah crowns every screen and fills with light as the children answer. Single dark look by choice. */
+:root{
+  --night:#0d1638;
+  --sky:#18265c;
+  --panel:#1f3170;
+  --panel-2:#283d86;
+  --line:#3b54a8;
+  --cream:#fff6e2;
+  --muted:#b9c4ec;
+  --gold:#ffc93c;
+  --flame:#ff8a2a;
+  --blue:#3fb6ff;
+  --green:#3ddc84;
+  --red:#ff5d73;
+  --purple:#b07cff;
+  --pink:#ff7ab8;
+  --display:"Secular One","Rubik","Arial Hebrew",Arial,sans-serif;
+  --body:"Rubik","Arial Hebrew",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{
+  margin:0;background:var(--night);color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.5;
+  background-image:radial-gradient(ellipse at 50% -10%, #2a3f8f 0%, transparent 60%),radial-gradient(circle at 15% 80%, #1d2b66 0%, transparent 40%);
+  background-attachment:fixed;overflow-x:hidden;
+}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+.wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding-block:16px 40px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.topbar #soundBtn{justify-self:start}.topbar #homeBtn{justify-self:end;grid-column:3}
+.brand{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--cream);text-decoration:none;font:800 clamp(.95rem,3.4vw,1.2rem)/1 var(--body);white-space:nowrap}.brand:hover{color:var(--gold)}.logo{display:block;width:34px;height:34px}
+.iconbtn{background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:500}
+.iconbtn:hover{border-color:var(--gold)}
+
+/* Menorah */
+.menorah{display:block;margin:4px auto 0;width:100%;max-width:440px;height:auto}
+.flame{transform-origin:50% 100%;transform-box:fill-box;animation:flick 1.9s ease-in-out infinite}
+.flame.off{opacity:0;transform:scale(.2)}
+.flame.lit-now{animation:ignite 1.2s ease-out, flick 1.9s 1.2s ease-in-out infinite}
+.glow{animation:breathe 1.9s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1);opacity:1}18%{transform:scale(.97,1.04);opacity:.82}35%{transform:scale(1.02,.98);opacity:1}55%{transform:scale(.98,1.05);opacity:.88}72%{transform:scale(1.02,.97);opacity:.76}86%{transform:scale(1,1.02);opacity:.95}}
+@keyframes breathe{0%,100%{opacity:1}30%{opacity:.7}60%{opacity:.92}80%{opacity:.65}}
+@keyframes ignite{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* History table */
+.hist-wrap{overflow-x:auto}
+.hist{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.hist th{text-align:right;color:var(--muted);font-weight:500;font-size:.85rem;padding:6px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+.hist td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.hist td.nm{font-weight:700;white-space:normal}
+.bar{display:inline-block;width:70px;height:8px;border-radius:9px;background:var(--night);vertical-align:middle;margin-inline-start:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:inherit}
+.up{color:var(--green);font-weight:700}.down{color:var(--red);font-weight:700}.same{color:var(--muted)}
+.best-list{display:flex;flex-wrap:wrap;gap:8px}
+.best{background:var(--panel);border-radius:14px;padding:6px 12px;font-size:.92rem}
+.best b{color:var(--gold);font-family:var(--display);font-weight:400;font-size:1.1rem}
+.hist-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.88rem}
+.linkbtn{background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted)}
+.linkbtn.danger{border-color:var(--red);color:var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{background:var(--panel);border:2px solid transparent;border-radius:999px;padding:4px 12px;font-size:.88rem;font-weight:500}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.lb{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.lb li{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:7px 12px}
+.lb li.top{background:var(--panel-2);box-shadow:inset 0 0 0 2px var(--gold)}
+.lb .pl{font-family:var(--display);font-size:1.15rem;width:28px;color:var(--gold);text-align:center}
+.lb .who{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.lb .who small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.lb .pts{font-family:var(--display);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.cl-note{margin:0;color:var(--muted);font-size:.9rem}
+.cl-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.newbest{color:var(--gold);font-family:var(--display);font-size:1.3rem}
+
+/* Start screen */
+.hero{text-align:center;display:grid;gap:6px;margin-top:4px}
+.hero h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.05;color:var(--gold);text-shadow:0 0 24px rgba(255,201,60,.45)}
+.hero p{margin:0;color:var(--muted);font-size:1.05rem}
+.setup{margin-top:18px;display:grid;gap:14px}
+.box{background:var(--sky);border:2px solid var(--line);border-radius:22px;padding:16px 18px;display:grid;gap:10px}
+.box h3{font-size:1.25rem;color:var(--cream)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.choice{background:var(--panel);border:3px solid transparent;border-radius:16px;padding:12px;text-align:center;display:grid;gap:2px}
+.choice b{font-family:var(--display);font-weight:400;font-size:1.2rem}
+.choice small{color:var(--muted);font-size:.85rem}
+.choice[aria-pressed="true"]{border-color:var(--gold);background:var(--panel-2);box-shadow:0 0 0 4px rgba(255,201,60,.15)}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.names label{display:grid;gap:4px;font-size:.9rem;color:var(--muted)}
+.names input{font:inherit;font-size:1.05rem;color:var(--cream);background:var(--night);border:2px solid var(--line);border-radius:12px;padding:9px 12px;min-width:0}
+.toggle{display:flex;align-items:center;gap:10px;font-size:1rem}
+.toggle input{width:22px;height:22px;accent-color:var(--gold)}
+.bigbtn{font-family:var(--display);font-size:1.6rem;background:linear-gradient(180deg,#ffd75e,#ffab1f);color:#2a1a00;border:none;border-radius:999px;padding:14px 40px;justify-self:center;box-shadow:0 6px 0 #b86f00,0 0 30px rgba(255,180,40,.35);transition:transform .1s}
+.bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #b86f00}
+details.teacher{color:var(--muted);font-size:.95rem}
+details.teacher summary{cursor:pointer;color:var(--cream);font-weight:500}
+details.teacher p{margin:.5em 0;max-width:65ch}
+
+/* Sevivon – 3D */
+.dreidel-scene{position:relative;height:230px;display:grid;place-items:center;perspective:700px;margin-top:6px}
+.d-tilt{transform-style:preserve-3d;animation:wobble 3.2s ease-in-out infinite}
+.dreidel{position:relative;width:80px;height:190px;transform-style:preserve-3d;animation:dspin 1.4s linear infinite}
+.d-face{position:absolute;left:0;top:48px;width:80px;height:80px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--a),var(--b));box-shadow:inset 0 0 0 3px rgba(255,255,255,.35);
+  transform:rotateY(var(--r)) translateZ(40px);backface-visibility:hidden}
+.d-face span{font-family:var(--display);font-size:3rem;line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.d-cap{position:absolute;left:0;top:48px;width:80px;height:80px;background:#ffd75e;transform:rotateX(90deg) translateZ(40px)}
+.d-handle{position:absolute;left:33px;top:0;width:14px;height:50px;border-radius:5px 5px 0 0;
+  background:linear-gradient(90deg,#ffe08a,#e0a000);transform:rotateY(var(--r)) translateZ(7px)}
+.d-tip{position:absolute;left:0;top:128px;width:80px;height:62px;transform-origin:50% 0;
+  background:linear-gradient(180deg,var(--b),var(--a));clip-path:polygon(0 0,100% 0,50% 100%);
+  transform:rotateY(var(--r)) translateZ(40px) rotateX(-40deg)}
+.d-shadow{position:absolute;bottom:8px;left:50%;width:90px;height:16px;margin-left:-45px;border-radius:50%;
+  background:radial-gradient(rgba(0,0,0,.55),transparent 70%);animation:shadow 3.2s ease-in-out infinite}
+@keyframes dspin{from{transform:rotateY(0)}to{transform:rotateY(-360deg)}}
+@keyframes wobble{0%,100%{transform:rotateX(-14deg) rotateZ(7deg)}50%{transform:rotateX(-14deg) rotateZ(-7deg)}}
+@keyframes shadow{0%,100%{transform:translateX(-8px) scaleX(.9)}50%{transform:translateX(8px) scaleX(1.05)}}
+
+/* Scoreboard */
+.scores{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.chip{display:flex;align-items:center;gap:8px;background:var(--sky);border:3px solid var(--line);border-radius:999px;padding:5px 14px 5px 8px;font-weight:700;transition:transform .2s}
+.chip .dot{width:14px;height:14px;border-radius:50%}
+.chip .pts{font-variant-numeric:tabular-nums;font-family:var(--display);font-weight:400;font-size:1.2rem;color:var(--gold)}
+.chip.active{border-color:var(--gold);transform:scale(1.06);box-shadow:0 0 18px rgba(255,201,60,.35)}
+.chip .streak{font-size:.8rem;color:var(--flame)}
+.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.25)}}
+
+/* Question */
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-size:.95rem;color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{border-radius:999px;padding:3px 12px;font-weight:700;font-size:.85rem;color:#14204a}
+.tag.cat-היסטוריה{background:var(--blue)}
+.tag.cat-הלכה{background:var(--green)}
+.tag.cat-מחשבה{background:var(--purple)}
+.tag.lvl-b{background:var(--cream)}
+.tag.lvl-d{background:var(--gold)}
+.turn{font-weight:700;color:var(--cream)}
+.qcard{margin-top:10px;background:var(--cream);color:#1a2250;border-radius:26px;padding:22px 22px 20px;box-shadow:0 10px 0 #c9b98f,0 18px 40px rgba(0,0,0,.35);position:relative}
+.qcard h2{font-size:clamp(1.35rem,3.8vw,1.85rem);line-height:1.3}
+.timer{height:10px;border-radius:99px;background:#e4dcc4;margin-top:14px;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),var(--flame),var(--gold));border-radius:inherit;transform-origin:right;transition:transform .25s linear}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+@media (max-width:620px){.answers{grid-template-columns:1fr}}
+.ans{display:flex;align-items:center;gap:12px;text-align:right;border:none;border-radius:18px;padding:14px 14px;font-size:1.08rem;font-weight:500;color:#fff;min-height:64px;box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .1s,opacity .3s,filter .3s}
+.ans:hover:not(:disabled){transform:translateY(-2px)}
+.ans:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.ans .let{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-family:var(--display);font-size:1.25rem}
+.ans span:last-child{min-width:0}
+.ans.c0{background:#2f8ae0}.ans.c1{background:#e8692a}.ans.c2{background:#1fa866}.ans.c3{background:#8b55e0}
+.ans:disabled{cursor:default}
+.ans.dim{opacity:.35;filter:grayscale(.6)}
+.ans.gone{visibility:hidden}
+.ans.right{background:var(--green)!important;color:#08351c;opacity:1;filter:none;box-shadow:0 0 0 4px #fff,0 0 24px var(--green)}
+.ans.wrong{background:var(--red)!important;opacity:1;filter:none;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(6px)}50%{transform:translateX(-6px)}75%{transform:translateX(3px)}}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.pach{display:flex;align-items:center;gap:8px;background:var(--panel);border:2px solid var(--gold);border-radius:999px;padding:7px 16px;font-weight:700;font-size:.98rem}
+.pach:disabled{opacity:.35;border-color:var(--line);cursor:not-allowed}
+.worth{color:var(--muted);font-size:.95rem}
+
+/* Feedback */
+.feedback{margin-top:16px;border-radius:22px;padding:16px 18px;background:var(--sky);border:3px solid var(--line);display:grid;gap:8px;animation:rise .35s ease-out}
+.feedback.good{border-color:var(--green)}
+.feedback.bad{border-color:var(--red)}
+@keyframes rise{from{transform:translateY(14px);opacity:.3}to{transform:none;opacity:1}}
+.fb-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.fb-head h3{font-size:1.5rem}
+.feedback.good h3{color:var(--green)}
+.feedback.bad h3{color:var(--red)}
+.gain{font-family:var(--display);font-size:1.3rem;color:var(--gold)}
+.feedback p{margin:0;max-width:70ch}
+.src{font-size:.9rem;color:var(--muted)}
+.src b{color:var(--gold);font-weight:500}
+.srcbox{background:var(--night);border:2px solid var(--line);border-radius:16px;padding:8px 14px}
+.srcbox summary{cursor:pointer;font-weight:700;color:var(--gold);padding:4px 0}
+.srcbox[open] summary{margin-bottom:6px}
+.srcitem{border-top:1px solid var(--line);padding:10px 0 4px;display:grid;gap:6px}
+.srchead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.srchead b{color:var(--cream)}
+.srchead a{color:var(--blue);font-size:.88rem}
+.srctext{margin:0;font-family:"Frank Ruhl Libre","Times New Roman",serif;font-size:1.12rem;line-height:1.75;color:var(--cream);max-width:68ch;overflow-wrap:anywhere}
+.next{justify-self:start;font-family:var(--display);font-size:1.25rem;background:var(--gold);color:#2a1a00;border:none;border-radius:999px;padding:10px 30px;box-shadow:0 4px 0 #b86f00}
+
+/* End */
+.end{text-align:center;display:grid;gap:14px;margin-top:6px}
+.end h1{font-size:clamp(2rem,6vw,3rem);color:var(--gold)}
+.rank{font-size:1.2rem;color:var(--cream)}
+.podium{display:grid;gap:10px;max-width:520px;margin:0 auto;width:100%}
+.row{display:flex;align-items:center;gap:12px;background:var(--sky);border:2px solid var(--line);border-radius:18px;padding:10px 16px;text-align:right}
+.row.first{border-color:var(--gold);background:var(--panel-2)}
+.row .place{font-family:var(--display);font-size:1.5rem;width:30px;color:var(--gold)}
+.row .nm{flex:1;font-weight:700;min-width:0}
+.row .sc{font-family:var(--display);font-size:1.4rem;font-variant-numeric:tabular-nums}
+.row .st{display:block;font-size:.85rem;color:var(--muted);font-weight:400}
+.endbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.ghost{font-family:var(--display);font-size:1.15rem;background:transparent;border:2px solid var(--gold);color:var(--gold);border-radius:999px;padding:10px 26px}
+.review{max-width:720px;margin:0 auto;width:100%;display:grid;gap:8px;text-align:right}
+.review .item{background:var(--sky);border-radius:14px;padding:10px 14px;border-right:6px solid var(--line)}
+.review .item.ok{border-right-color:var(--green)}
+.review .item.no{border-right-color:var(--red)}
+.review .item p{margin:2px 0 0;font-size:.92rem;color:var(--muted)}
+/* Contest + kupah + certificate */
+.contest{margin:10px auto 0;max-width:560px;background:linear-gradient(180deg,rgba(255,201,60,.16),rgba(255,201,60,.06));border:2px solid var(--gold);border-radius:18px;padding:10px 16px;font-size:1rem;color:var(--cream)}
+.contest b{color:var(--gold)}
+.names input.need{border-color:var(--red);animation:shake .4s}
+.kupah{position:fixed;left:max(12px, env(safe-area-inset-left, 0px));bottom:calc(12px + env(safe-area-inset-bottom, 0px));z-index:40;width:104px;padding:8px 6px 6px;text-align:center;pointer-events:none;
+  background:rgba(13,22,56,.86);border:2px solid var(--line);border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.kupah svg{display:block;width:72px;height:auto;margin:0 auto;transform-origin:50% 100%}
+.kupah.bump svg{animation:jar .32s ease-out}
+@keyframes jar{40%{transform:scale(1.1,.92)}}
+.kupah .kc{font-family:var(--display);font-size:1.4rem;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+.kupah .kl{font-size:.72rem;color:var(--muted);line-height:1.2;overflow-wrap:anywhere}
+.jar-fill{transform-box:fill-box;transform-origin:50% 100%;transition:transform .45s ease-out}
+.coin{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;z-index:55;pointer-events:none;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#fff5c4,#ffc93c 48%,#d38c00);box-shadow:inset 0 0 0 2px #b86f00,0 2px 6px rgba(0,0,0,.35);
+  font:400 15px/1 var(--display);color:#7a4600}
+#play{padding-bottom:120px}
+.cert{position:relative;max-width:460px;width:100%;margin:0 auto;padding:22px 20px 18px;border-radius:28px;display:grid;gap:6px;justify-items:center;
+  background:linear-gradient(165deg,var(--panel-2),var(--sky) 70%);border:3px solid var(--gold);box-shadow:0 0 40px rgba(255,201,60,.25)}
+.cert::after{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(255,201,60,.45);border-radius:21px;pointer-events:none}
+.cert img{width:128px;height:auto}
+.cert .ct{font-family:var(--display);font-size:1.15rem;color:var(--muted);letter-spacing:.02em}
+.cert .cn{font-family:var(--display);font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.1;color:var(--cream);overflow-wrap:anywhere}
+.cert .cc{font-family:var(--display);font-size:clamp(3.4rem,13vw,4.6rem);line-height:1;color:var(--gold);text-shadow:0 0 26px rgba(255,201,60,.5);font-variant-numeric:tabular-nums}
+.cert .cc small{font-size:.32em;color:var(--cream);margin-inline-start:6px}
+.cert .cm{font-size:1rem;color:var(--cream)}
+.cert .cd{font-size:.85rem;color:var(--muted)}
+.snap{margin:0;font-family:var(--display);font-size:1.3rem;color:var(--cream)}
+.snap small{display:block;font-family:var(--body);font-size:.9rem;color:var(--muted)}
+.credit{margin-top:28px;text-align:center;font-size:.85rem;color:var(--muted);opacity:.85;line-height:1.9}.credit a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}.credit a:hover{color:var(--gold)}
+.toast{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:60;background:var(--gold);color:#2a1a00;font-family:var(--display);font-size:1.3rem;padding:10px 26px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.4);animation:toast 2.2s forwards}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-20px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<canvas id="stars"></canvas>
+<canvas id="fx"></canvas>
+<main class="wrap" dir="rtl" lang="he">
+  <div class="topbar">
+    <button class="iconbtn" id="soundBtn" type="button" aria-pressed="true">🔊 צלילים</button>
+    <a class="brand" href="/" title="לאתר המדריך למדריך"><img class="logo" id="logo" alt="" src="/favicon.svg" width="34" height="34"><span>המדריך למדריך</span></a>
+    <button class="iconbtn" id="homeBtn" type="button" hidden>⟲ תפריט</button>
+  </div>
+  <svg class="menorah" id="menorah" viewBox="0 -44 440 254" aria-label="חנוכייה"></svg>
+  <div class="scores" id="scores" hidden></div>
+
+  <!-- START -->
+  <section id="start">
+    <div class="hero">
+      <h1>חידון אור החנוכה</h1>
+      <p>ענו נכון, הדליקו את כל שמונת הנרות ומלאו את הקופה בדמי חנוכה!</p>
+      <div class="contest">🏆 <b>תחרות דמי חנוכה:</b> כל תשובה נכונה מכניסה מטבעות לקופה. בסוף המשחק צלמו את המסך ושלחו למדריך/ה – מי שיצבור הכי הרבה מטבעות יזכה בפרס!</div>
+    </div>
+    <div class="setup">
+      <div class="box">
+        <h3>מי משחק?</h3>
+        <div class="choices" id="modeChoices">
+          <button class="choice" type="button" data-mode="1" aria-pressed="true"><b>שחקן יחיד</b><small>תלמיד אחד מול החידון</small></button>
+          <button class="choice" type="button" data-mode="2" aria-pressed="false"><b>2 קבוצות</b><small>תורות מתחלפים</small></button>
+          <button class="choice" type="button" data-mode="3" aria-pressed="false"><b>3 קבוצות</b><small>לכיתה שלמה</small></button>
+          <button class="choice" type="button" data-mode="4" aria-pressed="false"><b>4 קבוצות</b><small>תחרות גדולה</small></button>
+        </div>
+        <div class="names" id="names"></div>
+      </div>
+      <div class="box">
+        <h3>איזה חידון?</h3>
+        <div class="choices" id="lvlChoices">
+          <button class="choice" type="button" data-lvl="easy" aria-pressed="false"><b>נר ראשון</b><small>שאלות יסוד · כיתות א׳–ג׳</small></button>
+          <button class="choice" type="button" data-lvl="mix" aria-pressed="true"><b>מוסיף והולך</b><small>יסוד ועומק · כיתות ג׳–ו׳</small></button>
+          <button class="choice" type="button" data-lvl="deep" aria-pressed="false"><b>מהדרין מן המהדרין</b><small>הרבה שאלות עומק · כיתות ה׳–ח׳</small></button>
+          <button class="choice" type="button" data-lvl="halacha" aria-pressed="false"><b>הלכות חנוכה</b><small>רק שאלות הלכה · יסוד ועומק</small></button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="timerOn" checked> שעון עצר (תשובה מהירה מקבלת בונוס)</label>
+      </div>
+      <button class="bigbtn" id="startBtn" type="button">מדליקים! 🕎</button>
+      <div class="box" id="histBox">
+        <h3>📊 טבלת ההתקדמות שלי</h3>
+        <div id="histBody"></div>
+      </div>
+      <details class="teacher">
+        <summary>למדריך/ה: מקורות ושיטת הניקוד</summary>
+        <p>השאלות מבוססות על הגמרא (מסכת שבת כא–כג), הרמב״ם (הלכות מגילה וחנוכה), השולחן ערוך (אורח חיים תר״ע–תרפ״ד) ופניני הלכה לרב אליעזר מלמד (זמנים, הלכות חנוכה). שאלות המחשבה נשענות על המהר״ל, הבית יוסף, הלבוש, המדרש ודברי חז״ל, ברוח דבריהם של הרב מלמד והרב קוק. ההסברים מנוסחים בלשון פשוטה לילדים, ולכן כדאי לעבור על השאלות לפני השימוש בכיתה. בהלכות שיש בהן הבדלי מנהגים נבחר המנהג הנפוץ.</p>
+        <p>דמי חנוכה: שאלת יסוד 10 מטבעות, שאלת עומק 20 מטבעות. תשובה מהירה מוסיפה עד 5 מטבעות. שלוש תשובות נכונות ברצף מזכות בבונוס ״רצף מכבי״ של 5 מטבעות לכל תשובה נוספת ברצף. כל שחקן או קבוצה מקבלים פעם אחת את ״פך השמן״, שמעלים שתי תשובות שגויות. כשכל שמונת הנרות דולקים מקבלים 30 מטבעות בונוס. בשחקן יחיד חובה לכתוב שם, ובסוף המשחק מופיעה תעודה עם השם, מספר המטבעות, הרמה, התאריך והשעה – לצילום מסך ולשליחה למדריך/ה. כדי שהתחרות תהיה הוגנת, כדאי לקבוע לכל הכיתה אותה רמה.</p>
+        <p>מקלדת: אפשר לענות במקשים 1–4 ולעבור לשאלה הבאה ב־Enter.</p>
+      </details>
+      <div class="dreidel-scene" aria-hidden="true">
+        <div class="d-shadow"></div>
+        <div class="d-tilt"><div class="dreidel"><div class="d-handle" style="--r:0deg"></div><div class="d-handle" style="--r:90deg"></div><div class="d-handle" style="--r:180deg"></div><div class="d-handle" style="--r:270deg"></div><div class="d-cap"></div><div class="d-face" style="--r:0deg;--a:#3fb6ff;--b:#1f6fd1"><span>נ</span></div><div class="d-face" style="--r:90deg;--a:#ffc93c;--b:#e08a00"><span>ג</span></div><div class="d-face" style="--r:180deg;--a:#3ddc84;--b:#14965a"><span>ה</span></div><div class="d-face" style="--r:270deg;--a:#b07cff;--b:#6f3fd6"><span>פ</span></div><div class="d-tip" style="--r:0deg;--a:#3fb6ff;--b:#1f6fd1"></div><div class="d-tip" style="--r:90deg;--a:#ffc93c;--b:#e08a00"></div><div class="d-tip" style="--r:180deg;--a:#3ddc84;--b:#14965a"></div><div class="d-tip" style="--r:270deg;--a:#b07cff;--b:#6f3fd6"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" hidden>
+    <div class="meta">
+      <span class="turn" id="turnLabel"></span>
+      <span id="counter"></span>
+    </div>
+    <div class="qcard">
+      <div class="tags" id="tags"></div>
+      <h2 id="qText" style="margin-top:10px"></h2>
+      <div class="timer" id="timerBar"><i id="timerFill"></i></div>
+    </div>
+    <div class="answers" id="answers"></div>
+    <div class="tools">
+      <button class="pach" id="pachBtn" type="button">🫙 פך השמן · 50:50</button>
+      <span class="worth" id="worth"></span>
+    </div>
+    <div id="feedback"></div>
+  </section>
+
+  <div class="kupah" id="kupah" hidden aria-live="polite">
+    <svg viewBox="0 0 100 112" aria-hidden="true"><defs>
+      <clipPath id="jarClip"><path d="M18 34 Q12 34 12 42 L12 98 Q12 108 24 108 L76 108 Q88 108 88 98 L88 42 Q88 34 82 34 Z"/></clipPath>
+      <pattern id="coinPat" width="18" height="10" patternUnits="userSpaceOnUse"><rect width="18" height="10" fill="#d99a00"/><ellipse cx="9" cy="5" rx="8" ry="3.6" fill="#ffc93c" stroke="#a86800" stroke-width="1"/><ellipse cx="0" cy="0" rx="8" ry="3.6" fill="#ffd75e" stroke="#a86800" stroke-width="1"/><ellipse cx="18" cy="0" rx="8" ry="3.6" fill="#ffd75e" stroke="#a86800" stroke-width="1"/><ellipse cx="0" cy="10" rx="8" ry="3.6" fill="#ffd75e" stroke="#a86800" stroke-width="1"/><ellipse cx="18" cy="10" rx="8" ry="3.6" fill="#ffd75e" stroke="#a86800" stroke-width="1"/></pattern></defs>
+      <g clip-path="url(#jarClip)"><rect class="jar-fill" id="jarFill" x="0" y="36" width="100" height="72" fill="url(#coinPat)" style="transform:scaleY(0)"/></g>
+      <path d="M18 34 Q12 34 12 42 L12 98 Q12 108 24 108 L76 108 Q88 108 88 98 L88 42 Q88 34 82 34 Z" fill="rgba(185,196,236,.1)" stroke="#b9c4ec" stroke-width="3"/>
+      <path d="M22 46 L22 92" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".28"/>
+      <rect x="8" y="22" width="84" height="14" rx="5" fill="#ffc93c"/><rect x="8" y="22" width="84" height="5" rx="2.5" fill="#fff" opacity=".3"/>
+      <rect x="36" y="26.5" width="28" height="5" rx="2.5" fill="#3a2400"/>
+    </svg>
+    <div class="kc" id="kupahCount">0</div>
+    <div class="kl" id="kupahLabel">דמי חנוכה</div>
+  </div>
+
+  <!-- END -->
+  <section id="end" hidden>
+    <div class="end">
+      <div class="cert" id="cert" hidden>
+        <img id="certLogo" alt="המדריך למדריך">
+        <div class="ct">✦ תעודת דמי חנוכה ✦</div>
+        <div class="cn" id="certName"></div>
+        <div class="cc"><span id="certCoins"></span><small>מטבעות 🪙</small></div>
+        <div class="cm" id="certMeta"></div>
+        <div class="cd" id="certDate"></div>
+      </div>
+      <p class="snap" id="snap" hidden>📸 צלמו את המסך ושלחו למדריך/ה!<small>מי שיצבור הכי הרבה דמי חנוכה – יזכה בפרס</small></p>
+      <h1 id="endTitle"></h1>
+      <div class="rank" id="endRank"></div>
+      <div class="rank" id="endProgress"></div>
+      <div class="podium" id="podium"></div>
+      <div class="endbtns">
+        <button class="bigbtn" id="againBtn" type="button">משחק חדש</button>
+        <button class="ghost" id="reviewBtn" type="button">מה למדנו? כל התשובות</button>
+      </div>
+      <div class="review" id="review" hidden></div>
+    </div>
+  </section>
+  <footer class="credit">© <a href="/">המדריך למדריך</a> · רוני גרוס · כל הזכויות שמורות<br><a href="/">עוד פעולות, משחקים ורעיונות להדרכה באתר המדריך למדריך</a></footer>
+</main>
+
+<script>
+/* ===================== מאגר השאלות =====================
+   lvl: b = יסוד, d = עומק.  a[0] היא תמיד התשובה הנכונה (הסדר מעורבב במשחק). */
+const BANK = [
+// ---------- יסוד: היסטוריה ----------
+{lvl:'b',cat:'היסטוריה',q:'באיזה תאריך מתחיל חג החנוכה?',a:['כ״ה בכסלו','כ״ה בטבת','ט״ו בכסלו','א׳ בטבת'],
+ ex:'בכ״ה בכסלו נחו החשמונאים מאויביהם. יש שדרשו: ״חנו־כ״ה״, כלומר בכ״ה חנו ונחו מהמלחמה.',src:'טור, אורח חיים סימן תר״ע'},
+{lvl:'b',cat:'היסטוריה',q:'כמה ימים נמשך חג החנוכה?',a:['שמונה ימים','שבעה ימים','יום אחד','עשרה ימים'],
+ ex:'חכמים קבעו שמונה ימים של הלל והודאה, כנגד שמונת הימים שבהם דלק השמן במקדש.',src:'מסכת שבת כא ע״ב'},
+{lvl:'b',cat:'היסטוריה',q:'מי היה הכהן שפתח במרד נגד היוונים?',a:['מתתיהו בן יוחנן','אהרן הכהן','עזרא הסופר','שמעון הצדיק'],
+ ex:'מתתיהו הכהן ובניו קמו נגד הגזירות. הוא קרא: ״מי לה׳ אליי!״ והעם התאסף סביבו.',src:'ספר החשמונאים א, פרק ב'},
+{lvl:'b',cat:'היסטוריה',q:'באיזה מקום פרץ המרד של החשמונאים?',a:['במודיעין','בירושלים','בחברון','בצפת'],
+ ex:'כשבאו שליחי המלך למודיעין לכפות על היהודים לעבוד עבודה זרה, מתתיהו סירב ופתח במרד.',src:'ספר החשמונאים א, פרק ב'},
+{lvl:'b',cat:'היסטוריה',q:'מה מצאו החשמונאים כשנכנסו להיכל?',a:['פך שמן אחד טהור, חתום בחותמו של הכהן הגדול','ארגז מלא מטבעות זהב','את לוחות הברית','שבעה פכים של שמן זית'],
+ ex:'היוונים טמאו את כל השמנים שבהיכל. החשמונאים חיפשו ומצאו רק פך אחד שהיה מונח בחותמו של הכהן הגדול.',src:'מסכת שבת כא ע״ב'},
+{lvl:'b',cat:'היסטוריה',q:'לכמה זמן היה אמור להספיק השמן שבפך?',a:['ליום אחד','לשבוע','לחודש','לשלושה ימים'],
+ ex:'לא היה בו אלא כדי להדליק יום אחד, ונעשה בו נס והדליקו ממנו שמונה ימים.',src:'מסכת שבת כא ע״ב'},
+{lvl:'b',cat:'היסטוריה',q:'מה היה שמו של המלך היווני שגזר את הגזירות על ישראל?',a:['אנטיוכוס','אחשוורוש','נבוכדנצר','פרעה'],
+ ex:'אנטיוכוס (הרביעי) גזר על ישראל לעזוב את התורה ואת המצוות, וטמא את בית המקדש.',src:'ספר החשמונאים א, פרק א'},
+{lvl:'b',cat:'היסטוריה',q:'איזו מהמצוות הבאות היא אחת משלוש הגזירות המפורסמות של היוונים?',a:['קידוש החודש','נטילת לולב','תקיעת שופר','קריאת המגילה'],
+ ex:'מקובל שהיוונים גזרו במיוחד על שבת, ראש חודש (קידוש החודש) וברית מילה, שלוש מצוות שמבטאות את הקשר המיוחד של ישראל לקב״ה.',src:'מדרש, ומובא בספרי המחשבה על חנוכה'},
+{lvl:'b',cat:'היסטוריה',q:'מי היה מצביא החשמונאים ובנו של מתתיהו?',a:['יהודה המכבי','יהושע בן נון','שמשון הגיבור','דוד המלך'],
+ ex:'לאחר פטירת מתתיהו הנהיג את המלחמה בנו יהודה, שנקרא ״המכבי״.',src:'ספר החשמונאים א, פרק ג'},
+{lvl:'b',cat:'היסטוריה',q:'לפי המסורת, ממה בא השם ״מכבי״?',a:['ראשי התיבות של ״מי כמוכה באלים ה׳״','מהמילה ״מכה״','משם של עיר','משם של סבו'],
+ ex:'מסורת ידועה אומרת ש״מכבי״ הן ראשי התיבות של הפסוק ״מי כמוכה באלים ה׳״, שהיה כתוב על דגלם.',src:'מסורת ישראל, על פי שמות טו, יא'},
+{lvl:'b',cat:'היסטוריה',q:'בזכות איזו אישה גיבורה נוהגים יש לאכול מאכלי חלב בחנוכה?',a:['יהודית','אסתר','דבורה','רות'],
+ ex:'יהודית האכילה את שר הצבא של האויב מאכלי חלב, וכשנרדם הצילה את עירה. לזכר הנס שנעשה על ידה יש הנוהגים לאכול מאכלי חלב.',src:'רמ״א, אורח חיים תר״ע, ב'},
+{lvl:'b',cat:'היסטוריה',q:'מה כתוב על הסביבון בארץ ישראל?',a:['נ ג ה פ – נס גדול היה פה','נ ג ה ש – נס גדול היה שם','ח נ כ ה','א ב ג ד'],
+ ex:'בחוץ לארץ כותבים ״נס גדול היה שם״, ובארץ ישראל, שבה נעשה הנס, כותבים ״נס גדול היה פה״.',src:'מנהג ישראל'},
+// ---------- יסוד: הלכה ----------
+{lvl:'b',cat:'הלכה',q:'כמה נרות מדליקים בלילה השלישי של חנוכה (בלי השמש)?',a:['שלושה','שמונה','אחד','שישה'],
+ ex:'נוהגים כבית הלל: בלילה הראשון נר אחד, ומכאן והלאה מוסיפים נר בכל לילה.',src:'מסכת שבת כא ע״ב; שולחן ערוך תרע״א, ב'},
+{lvl:'b',cat:'הלכה',q:'בשביל מה מדליקים את השמש?',a:['כי אסור להשתמש באור נרות חנוכה, ואם ישתמשו – יהיה זה לאור השמש','כדי שיהיה יותר יפה','כי בבית המקדש היו תשעה קנים','כדי לחמם את הבית'],
+ ex:'נרות חנוכה נועדו לפרסם את הנס ולא לשימוש. מוסיפים נר נוסף, השמש, כדי שאם ישתמשו באור, ישתמשו לאורו.',src:'שולחן ערוך תרע״ג, א; פניני הלכה – זמנים, הלכות חנוכה'},
+{lvl:'b',cat:'הלכה',q:'כמה ברכות מברכים על הנרות בלילה הראשון?',a:['שלוש','שתיים','אחת','ארבע'],
+ ex:'בלילה הראשון מברכים ״להדליק נר חנוכה״, ״שעשה ניסים לאבותינו״ ו״שהחיינו״. בשאר הלילות – שתי ברכות בלבד.',src:'שולחן ערוך תרע״ו, א'},
+{lvl:'b',cat:'הלכה',q:'מה מוסיפים בתפילת שמונה עשרה ובברכת המזון בחנוכה?',a:['״על הניסים״','״יעלה ויבוא״','״עננו״','״משיב הרוח״'],
+ ex:'ב״על הניסים״ מודים לה׳ על שמסר ״גיבורים ביד חלשים ורבים ביד מעטים״.',src:'מסכת שבת כד ע״א; שולחן ערוך תרפ״ב'},
+{lvl:'b',cat:'הלכה',q:'איזה הלל אומרים בחנוכה?',a:['הלל שלם בכל שמונת הימים','חצי הלל בכל הימים','הלל רק ביום הראשון','לא אומרים הלל'],
+ ex:'בכל יום מימי חנוכה היה נס חדש – השמן דלק עוד יום. לכן גומרים את ההלל בכל שמונת הימים.',src:'מסכת ערכין י ע״א; שולחן ערוך תרפ״ג'},
+{lvl:'b',cat:'הלכה',q:'מה קוראים בתורה בימי חנוכה?',a:['את קרבנות הנשיאים בחנוכת המשכן','את פרשת בראשית','את שירת הים','את עשרת הדיברות'],
+ ex:'קוראים בפרשת נשא על חנוכת המזבח והקרבנות שהביאו הנשיאים, כי גם בימי החשמונאים חנכו מחדש את המקדש.',src:'מסכת מגילה ל ע״ב; שולחן ערוך תרפ״ד'},
+{lvl:'b',cat:'הלכה',q:'איך נקרא היום השמיני של חנוכה?',a:['״זאת חנוכה״','״חנוכה רבה״','״יום הנרות״','״שמיני עצרת״'],
+ ex:'בקריאת התורה ביום השמיני מגיעים לפסוק ״זאת חנוכת המזבח״, ולכן נקרא היום ״זאת חנוכה״.',src:'על פי במדבר ז, פד'},
+{lvl:'b',cat:'הלכה',q:'כשמדליקים בפתח הבית, באיזה צד מניחים את החנוכייה?',a:['משמאל, מול המזוזה','מימין, ליד המזוזה','באמצע הפתח למעלה','לא משנה באיזה צד'],
+ ex:'כך יוצא שהמזוזה מימין ונר חנוכה משמאל, והנכנס מוקף מצוות.',src:'מסכת שבת כב ע״א; שולחן ערוך תרע״א, ז'},
+{lvl:'b',cat:'הלכה',q:'כמה זמן לפחות צריכים הנרות לדלוק?',a:['חצי שעה','חמש דקות','כל הלילה','שעתיים בדיוק'],
+ ex:'צריך לתת בנרות שמן שיספיק לפחות לחצי שעה, כדי שיראו אותם ויתפרסם הנס.',src:'שולחן ערוך תרע״ב, ב; פניני הלכה – זמנים, הלכות חנוכה'},
+{lvl:'b',cat:'הלכה',q:'מה אסור לעשות לאור נרות חנוכה?',a:['להשתמש באורם, למשל לקרוא לאורם','להסתכל עליהם','לשיר לידם','לשבת לידם'],
+ ex:'הנרות נועדו לפרסם את הנס, לכן אסור להשתמש באורם, ומותר וטוב להסתכל עליהם ולשיר לידם.',src:'מסכת שבת כא ע״ב; שולחן ערוך תרע״ג, א'},
+{lvl:'b',cat:'הלכה',q:'בערב שבת חנוכה – מה מדליקים קודם?',a:['קודם נרות חנוכה ואחר כך נרות שבת','קודם נרות שבת ואחר כך נרות חנוכה','רק נרות שבת','רק נרות חנוכה'],
+ ex:'אחרי הדלקת נרות שבת מקבלים את השבת ואסור להדליק, לכן מדליקים קודם נרות חנוכה, ונותנים בהם שמן שיספיק עד חצי שעה אחרי צאת הכוכבים.',src:'שולחן ערוך תרע״ט, א; פניני הלכה – זמנים, הלכות חנוכה'},
+{lvl:'b',cat:'הלכה',q:'מה אסור לעשות בימי חנוכה?',a:['להספיד ולהתענות','לאכול סופגניות','ללכת לבית הספר','לשחק בסביבון'],
+ ex:'ימי חנוכה הם ימי הלל והודאה, ולכן אין מתענים בהם ואין מספידים.',src:'שולחן ערוך תר״ע, א–ג'},
+{lvl:'b',cat:'הלכה',q:'מה נוהגות נשים לא לעשות בזמן שהנרות דולקים?',a:['מלאכה (כמו כביסה ותפירה)','לאכול','לדבר','לשיר'],
+ ex:'נשים נוהגות שלא לעשות מלאכה כל זמן שהנרות דולקים, כי הנס נעשה גם על ידי נשים כמו יהודית.',src:'שולחן ערוך תר״ע, א, ומשנה ברורה שם'},
+{lvl:'b',cat:'הלכה',q:'למה נוהגים לאכול סופגניות ולביבות מטוגנות בשמן?',a:['זכר לנס פך השמן','כי הן הכי טעימות בחורף','כי כך אכלו במדבר','זו מצווה מהתורה'],
+ ex:'זה מנהג ישראל לזכר הנס שנעשה בשמן. מנהג ישראל – תורה הוא!',src:'מנהג ישראל'},
+// ---------- עומק: הלכה ----------
+{lvl:'d',cat:'הלכה',q:'מהו עיקר מצוות נר חנוכה לפי הגמרא, עוד לפני ההידור?',a:['נר אחד לכל בית בכל לילה – ״נר איש וביתו״','שמונה נרות לכל אחד','נר אחד לכל העיר','נר אחד לכל שמונת הימים'],
+ ex:'מעיקר הדין די בנר אחד לכל בית. ״המהדרין״ מדליקים נר לכל אחד מבני הבית, ו״מהדרין מן המהדרין״ מוסיפים נר בכל לילה. בחנוכה נהגו כל ישראל להדר במצווה.',src:'מסכת שבת כא ע״ב; פניני הלכה – זמנים, הלכות חנוכה'},
+{lvl:'d',cat:'הלכה',q:'בית שמאי אמרו להדליק בלילה הראשון שמונה נרות ולהוריד אחד בכל לילה. מה הטעם של בית הלל, שמוסיפים נר בכל לילה?',a:['״מעלין בקודש ואין מורידין״','כי זה יותר זול','כי כך עשו במקדש','כדי שהשמש יהיה הכי גבוה'],
+ ex:'בקדושה ובמצוות תמיד מתקדמים ועולים. כך גם אנחנו – בכל יום מוסיפים עוד קצת אור.',src:'מסכת שבת כא ע״ב'},
+{lvl:'d',cat:'הלכה',q:'מברכים ״אשר קידשנו במצוותיו וציוונו להדליק נר של חנוכה״. אבל זו מצווה מדברי חכמים – היכן ציוונו ה׳?',a:['בתורה כתוב ״לא תסור מן הדבר אשר יגידו לך״ – מצווה לשמוע לחכמים','זה כתוב במפורש בספר שמות','משה רבנו ציווה על חנוכה','בעשרת הדיברות'],
+ ex:'התורה ציוותה אותנו לשמוע לחכמי ישראל, ולכן גם מצווה מדרבנן היא ציווי של הקב״ה.',src:'מסכת שבת כג ע״א'},
+{lvl:'d',cat:'הלכה',q:'לפי הרמב״ם, מה צריך לעשות עני שאין לו כסף לקנות נרות חנוכה?',a:['לשאול או למכור את בגדו כדי לקנות שמן ונרות','הוא פטור מהמצווה','לשבת ליד חנוכייה של שכן','להדליק רק בלילה האחרון'],
+ ex:'הרמב״ם כותב שמצוות נר חנוכה ״חביבה היא עד מאוד״, כדי להודיע את הנס ולהוסיף בשבח הקב״ה.',src:'רמב״ם, הלכות מגילה וחנוכה ד, יב'},
+{lvl:'d',cat:'הלכה',q:'למי שיש לו כסף רק לנר אחד – נר שבת או נר חנוכה – במה יבחר?',a:['בנר שבת, משום שלום בית','בנר חנוכה, משום פרסום הנס','יחלק את הנר לשניים','לא ידליק כלל'],
+ ex:'נר שבת קודם, כי הוא מביא שלום בבית. הרמב״ם מסביר: ״גדול השלום, שכל התורה ניתנה לעשות שלום בעולם״.',src:'מסכת שבת כג ע״ב; רמב״ם, הלכות מגילה וחנוכה ד, יד'},
+{lvl:'d',cat:'הלכה',q:'למה גם נשים מחויבות בהדלקת נר חנוכה, אף שזו מצווה שהזמן גרמה?',a:['כי ״אף הן היו באותו הנס״','כי הן מדליקות נרות שבת','כי זו מצווה קלה','כי הן ביקשו'],
+ ex:'הנס היה על כל עם ישראל, וגם נשים היו בסכנה וגם נשים היו שותפות בהצלה.',src:'מסכת שבת כג ע״א; שולחן ערוך תרע״ה, ג'},
+{lvl:'d',cat:'הלכה',q:'בלילה השני, איזה נר מדליקים ראשון?',a:['את הנר שנוסף הלילה (השמאלי)','את הנר הימני','את הנר האמצעי','לא משנה'],
+ ex:'מניחים את הנרות מימין לשמאל, ומדליקים קודם את הנר שנוסף, כדי להתחיל בנר שמבטא את תוספת הנס.',src:'שולחן ערוך תרע״ו, ה'},
+{lvl:'d',cat:'הלכה',q:'נר חנוכה כבה לפני שעברה חצי שעה. מה הדין?',a:['יצא ידי חובה, אבל טוב להדליקו שוב','חייב להדליק שוב ולברך','צריך להדליק את כל הנרות מחדש','עליו להתענות'],
+ ex:'״הדלקה עושה מצווה״ – עיקר המצווה הוא ההדלקה. אם הדליק כראוי וכבה, יצא, ומהדרים להדליקו שוב בלי ברכה.',src:'מסכת שבת כא ע״ב; שולחן ערוך תרע״ג, ב'},
+{lvl:'d',cat:'הלכה',q:'למה לכתחילה מניחים את החנוכייה למעלה משלושה טפחים ולמטה מעשרה טפחים?',a:['כדי שייראה שהיא הודלקה לשם מצווה, ולא סתם לתאורה','כדי שילדים לא יגיעו אליה','כי כך היה במקדש','כדי שלא תיפול'],
+ ex:'נר נמוך מדי נראה כמונח על הרצפה, ונר גבוה מדי נראה כמנורה רגילה להאיר את הבית. בגובה הזה ניכר שזו מצוות חנוכה.',src:'מסכת שבת כא ע״ב–כב ע״א; שולחן ערוך תרע״א, ו'},
+// ---------- עומק: מחשבה ----------
+{lvl:'d',cat:'מחשבה',q:'שאלת הבית יוסף: אם השמן הספיק ליום אחד, הנס היה רק שבעה ימים. למה חוגגים שמונה?',a:['כי חילקו את השמן לשמונה חלקים, וכל חלק קטן דלק לילה שלם – כך שגם בלילה הראשון היה נס','כי טעו בספירה','כי שמונה הוא מספר יפה','כי המלחמה נמשכה שמונה ימים'],
+ ex:'זו אחת התשובות של הבית יוסף, ונאמרו עליה עוד הרבה תשובות. נסו לחשוב על תשובה משלכם!',src:'בית יוסף, אורח חיים תר״ע'},
+{lvl:'d',cat:'מחשבה',q:'לפי נוסח ״על הניסים״, מה הייתה המטרה של מלכות יוון?',a:['״להשכיחם תורתך ולהעבירם מחוקי רצונך״','להרוג את כל היהודים','לקחת את הזהב מהמקדש','לבנות עיר חדשה'],
+ ex:'היוונים לא רצו בעיקר להרוג את גופנו, אלא לכבות את הנשמה – את התורה והמצוות. לכן גם החגיגה היא רוחנית: הלל, הודאה ואור.',src:'נוסח ״על הניסים״; לבוש, אורח חיים תר״ע'},
+{lvl:'d',cat:'מחשבה',q:'בפורים יש משתה ושמחה, ובחנוכה עיקר החג הוא הלל והודאה. מה ההסבר המפורסם לכך?',a:['בפורים רצו לפגוע בגוף, ובחנוכה רצו לפגוע ברוח ובתורה','בחנוכה אין זמן לסעודות','כי חנוכה בחורף','כי בפורים היה נס גדול יותר'],
+ ex:'המן רצה להשמיד את הגוף, ולכן שמחים בפורים באכילה ושתייה. היוונים רצו לבטל את התורה, ולכן בחנוכה מודים ומהללים.',src:'לבוש, אורח חיים תר״ע, ב'},
+{lvl:'d',cat:'מחשבה',q:'למה בחנוכה אומרים הלל ובפורים לא?',a:['כי בפורים, גם אחרי הנס, עדיין היינו עבדי אחשוורוש','כי שכחו לתקן','כי בפורים קוראים בתורה','כי פורים יום אחד בלבד'],
+ ex:'בחנוכה זכינו לעצמאות, למקדש טהור ולעבודת ה׳ בגלוי. בפורים ניצלנו, אבל נשארנו בגלות תחת מלכות פרס.',src:'מסכת מגילה יד ע״א'},
+{lvl:'d',cat:'מחשבה',q:'המהר״ל מסביר את הסוד של המספר שמונה. מה הוא מבטא?',a:['מה שלמעלה מהטבע – שבעה ימי הבריאה הם הטבע, ושמונה מעליו','את מספר בני מתתיהו','את שמונת השבטים','את מספר הקנים במנורה'],
+ ex:'העולם נברא בשבעה ימים, וזה הטבע. המספר שמונה מבטא את הקשר לה׳ שמעל הטבע – כמו נס חנוכה, ניצחון שאינו טבעי.',src:'מהר״ל, נר מצווה'},
+{lvl:'d',cat:'מחשבה',q:'למה דווקא נס השמן נקבע לזיכרון, ולא רק הניצחון במלחמה?',a:['כי הנס מראה שהמטרה הייתה לחזור לעבודת ה׳ ולטהרת המקדש, ולא רק לנצח','כי השמן היה יקר מאוד','כי במלחמה לא היה נס','כי אהבו את האור'],
+ ex:'נס השמן גילה שהקב״ה עמנו ושכל המלחמה נועדה לקדושה. האור מבטא את התורה – ״כי נר מצווה ותורה אור״.',src:'על פי מסכת שבת כא ע״ב; ברוח פניני הלכה – זמנים, הלכות חנוכה'},
+{lvl:'d',cat:'מחשבה',q:'מה המטרה המרכזית של הדלקת הנרות בפתח הבית או בחלון?',a:['פרסומי ניסא – לפרסם את הנס לכל מי שעובר ברחוב','לחמם את הבית','לשמור על הבית','לקשט את הבית בלבד'],
+ ex:'הנר לא נועד רק לנו, אלא להאיר החוצה. כך גם יהודי – האור שלו יוצא ומאיר גם לאחרים.',src:'מסכת שבת כא ע״ב; פניני הלכה – זמנים, הלכות חנוכה'},
+{lvl:'d',cat:'מחשבה',q:'חז״ל דרשו: ״יפת אלוקים ליפת, וישכון באהלי שם״. מה אפשר ללמוד מכך על היחס ליופי של יוון?',a:['היופי והחכמה של יפת (יוון) טובים כשהם משרתים את הקדושה של שם','צריך להתרחק מכל דבר יפה','יוון ושם הם אותו עם','אין לזה קשר לחנוכה'],
+ ex:'חכמה ויופי אינם רעים בעצמם. הבעיה מתחילה כשהם תופסים את מקום התורה. הרב קוק הרבה לעסוק ברעיון זה – הכול צריך להתקדש באור התורה.',src:'בראשית ט, כז; מסכת מגילה ט ע״ב'},
+{lvl:'d',cat:'מחשבה',q:'לפי המדרש, מה עוד קרה בכ״ה בכסלו, הרבה לפני החשמונאים?',a:['נגמרה מלאכת המשכן במדבר','ניתנה התורה','נבנתה ירושלים','נולד משה רבנו'],
+ ex:'המשכן נגמר בכ״ה בכסלו אבל נחנך רק בניסן. לפי המדרש, הקב״ה ״שילם״ לכסלו בחנוכת החשמונאים.',src:'ילקוט שמעוני, מלכים א, רמז קפד'},
+{lvl:'d',cat:'מחשבה',q:'היוונים לא שפכו את השמן אלא טמאו אותו. מה אפשר ללמוד מכך?',a:['הם רצו שהכול יישאר, אבל בלי קדושה','הם לא ידעו איפה השמן','הם רצו לשמור אותו לעצמם','זה קרה במקרה'],
+ ex:'המקדש עמד, השמן נשאר – אבל בלי טהרה. החשמונאים חיפשו ומצאו את הפך הטהור. גם בכל אחד מאיתנו יש ״פך טהור״ של קדושה שתמיד נשאר.',src:'על פי מסכת שבת כא ע״ב ובעלי המחשבה'},
+// ---------- הלכות חנוכה: תוספת ----------
+{lvl:'b',cat:'הלכה',q:'מה אומרים או שרים אחרי הדלקת הנרות?',a:['״הנרות הללו״ ו״מעוז צור״','״אדון עולם״','״שיר המעלות״','״לכה דודי״'],
+ ex:'אחרי ההדלקה אומרים ״הנרות הללו אנו מדליקין על הניסים ועל הנפלאות...״, ונהגו לשיר ״מעוז צור ישועתי״.',src:'מסכת סופרים כ; שולחן ערוך תרע״ו, ד'},
+{lvl:'b',cat:'הלכה',q:'במה הכי מהודר להדליק נרות חנוכה?',a:['בשמן זית','בנרות שעווה צבעוניים','בנורות חשמל','בפנס'],
+ ex:'כל השמנים והפתילות כשרים לנר חנוכה, אבל שמן זית הוא מצווה מן המובחר, כי בו נעשה הנס במקדש.',src:'שולחן ערוך ורמ״א תרע״ג, א; פניני הלכה – זמנים, הלכות חנוכה'},
+{lvl:'b',cat:'הלכה',q:'איפה עוד מדליקים נרות חנוכה בברכה, חוץ מהבית?',a:['בבית הכנסת','בחנות','במכונית','בגן השעשועים'],
+ ex:'נהגו להדליק בבית הכנסת בברכה, משום פרסום הנס לפני הציבור. ובכל זאת כל אחד צריך להדליק גם בביתו.',src:'שולחן ערוך תרע״א, ז'},
+{lvl:'b',cat:'הלכה',q:'איזו הפטרה קוראים בשבת חנוכה?',a:['״רני ושמחי בת ציון״ – שבה הנביא רואה מנורת זהב','״חזון ישעיהו״','״שובה ישראל״','״נחמו נחמו עמי״'],
+ ex:'בהפטרה מספר הנביא זכריה: ״ראיתי והנה מנורת זהב כולה...״ – וזה מתאים בדיוק לחנוכה.',src:'שולחן ערוך תרפ״ד, ב; זכריה ב–ד'},
+{lvl:'b',cat:'הלכה',q:'איזה חלק מהתפילה לא אומרים בימי חנוכה?',a:['תחנון (נפילת אפיים)','קריאת שמע','שמונה עשרה','עלינו לשבח'],
+ ex:'חנוכה הם ימי שמחה והודאה, ולכן לא אומרים בהם תחנון.',src:'רמ״א, אורח חיים תרפ״ג, א'},
+{lvl:'d',cat:'הלכה',q:'מי שלא הספיק להדליק בתחילת הלילה – עד מתי יכול להדליק בברכה?',a:['כל הלילה, כל זמן שבני הבית ערים','רק עד חצי שעה אחרי השקיעה','עד חצות בדיוק','למחרת בבוקר'],
+ ex:'לכתחילה מדליקים בתחילת הלילה. מי שאיחר, מדליק בברכה כל זמן שיש מי שרואה – לפחות בני הבית.',src:'שולחן ערוך תרע״ב, ב, ומשנה ברורה שם; פניני הלכה – זמנים, הלכות חנוכה'},
+{lvl:'d',cat:'הלכה',q:'מישהו הדליק את החנוכייה בתוך החדר, ורק אחר כך העביר אותה לחלון. האם קיים את המצווה?',a:['לא – ״הדלקה עושה מצווה״, וצריך להדליק במקום שבו הנר עומד','כן, העיקר שבסוף היא בחלון','כן, אם הזיז מהר','רק אם בירך שוב'],
+ ex:'עיקר המצווה הוא רגע ההדלקה. לכן מדליקים את הנר במקומו. אם הדליק והזיז – ידליק שוב במקום הנכון, בלי ברכה.',src:'מסכת שבת כב ע״ב–כג ע״א; שולחן ערוך תרע״ה, א'},
+{lvl:'d',cat:'הלכה',q:'מה ההבדל בין מנהג ספרד למנהג אשכנז בהדלקה?',a:['בספרד בעל הבית מדליק לכל הבית, ובאשכנז כל אחד מבני הבית מדליק חנוכייה משלו','באשכנז מדליקים רק ביום','בספרד לא מברכים','אין שום הבדל'],
+ ex:'השולחן ערוך פוסק שגם המהדרין יוצאים בהדלקה אחת לכל הבית, והרמ״א כותב שנהגו שכל אחד מבני הבית מדליק בעצמו.',src:'שולחן ערוך ורמ״א תרע״א, ב'},
+{lvl:'d',cat:'הלכה',q:'אדם שלא הדליק, ואף אחד לא מדליק עבורו, רואה חנוכייה דולקת. מה הוא מברך?',a:['״שעשה ניסים לאבותינו״ (ובלילה הראשון גם ״שהחיינו״)','״להדליק נר חנוכה״','״בורא מאורי האש״','לא מברך כלום'],
+ ex:'חכמים תיקנו ברכת ראייה, כדי שגם מי שאינו מדליק יודה על הנס.',src:'מסכת שבת כג ע״א; שולחן ערוך תרע״ו, ג'},
+{lvl:'d',cat:'הלכה',q:'למה אסור להניח את החנוכייה גבוה יותר מעשרים אמה (כעשרה מטרים) מעל הרחוב?',a:['כי שם העין לא רואה אותה, ואין פרסום הנס','כי היא עלולה ליפול','כי זה גבוה מהמקדש','כי הרוח תכבה אותה'],
+ ex:'״למעלה מעשרים אמה – פסולה״, כי אנשים ברחוב לא מרימים את עיניהם לשם. כל המצווה היא שיראו את הנר.',src:'מסכת שבת כב ע״א; שולחן ערוך תרע״א, ו'},
+{lvl:'d',cat:'הלכה',q:'מוצאי שבת חנוכה בבית הכנסת: מה קודם – נר חנוכה או הבדלה?',a:['נר חנוכה, ואחר כך הבדלה','הבדלה, ואחר כך נר חנוכה','רק הבדלה','לא מדליקים בבית הכנסת במוצאי שבת'],
+ ex:'בבית הכנסת מקדימים את נר חנוכה, כדי לאחר את יציאת השבת ולפרסם את הנס. בבית יש מנהגים שונים.',src:'שולחן ערוך תרפ״א, ב'},
+{lvl:'d',cat:'הלכה',q:'מי ששכח לומר ״על הניסים״ בשמונה עשרה ונזכר אחרי שסיים את הברכה – מה הדין?',a:['אינו חוזר','חוזר לתחילת התפילה','חוזר לברכת ״מודים״','צריך להתפלל שוב בערב'],
+ ex:'״על הניסים״ היא תוספת של הודאה, ואינה מעכבת את התפילה. אם נזכר לפני שאמר את שם ה׳ בסוף ברכת ״הטוב שמך״ – חוזר ל״על הניסים״.',src:'שולחן ערוך תרפ״ב, א'},
+{lvl:'d',cat:'הלכה',q:'מה עושים עם השמן שנשאר בחנוכייה אחרי היום השמיני?',a:['שורפים אותו, כי הוא הוקצה למצווה','שומרים לשנה הבאה','מטגנים בו סופגניות','שופכים לכיור'],
+ ex:'השמן שנשאר בנר אחרי שכבה הוקצה למצוות נר חנוכה, ולכן לא משתמשים בו לדברים אחרים אלא שורפים אותו.',src:'רמ״א, אורח חיים תרע״ז, ד'},
+{lvl:'d',cat:'הלכה',q:'האם יוצאים ידי חובה בהדלקת נורות חשמל?',a:['לכתחילה לא – מדליקים בשמן או בנרות, ועל נורה חשמלית אין לברך','כן, זה הכי מהודר','כן, אם הן צבעוניות','רק בשבת'],
+ ex:'נר חנוכה צריך להיות דומה לנר שבמקדש – שמן ופתילה, או לכל הפחות נר. רוב הפוסקים כתבו שאין לברך על נורה חשמלית.',src:'פוסקי זמננו; פניני הלכה – זמנים, הלכות חנוכה'},
+];
+
+/* ===================== טקסט המקורות (מתוך ספריא, נחלת הכלל) ===================== */
+const SRC_TEXT={"0":[{"ref":"Shulchan_Arukh,_Orach_Chayim.670.1","he":"שולחן ערוך, אורח חיים תע״ר:א׳","text":"בכ\"ה בכסליו (מתחילים) שמונת ימי חנוכה ואסורים בהספד ותענית אבל מותרין בעשיית מלאכה ונוהגות הנשים שלא לעשות מלאכה בעוד שהנרות דולקות ויש מי שאומר שאין להקל להם:"}],"1":[{"ref":"Shabbat.21b.10","he":"שבת כ״א ב","text":"מאי חנוכה? דתנו רבנן: בכ״ה בכסליו יומי דחנוכה תמניא אינון דלא למספד בהון ודלא להתענות בהון. שכשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל. וכשגברה מלכות בית חשמונאי ונצחום, בדקו ולא מצאו אלא פך אחד של שמן שהיה מונח בחותמו של כהן גדול, ולא היה בו אלא להדליק יום אחד. נעשה בו נס והדליקו ממנו שמונה ימים. לשנה אחרת קבעום ועשאום ימים טובים בהלל והודאה."},{"ref":"Shulchan_Arukh,_Orach_Chayim.670.1","he":"שולחן ערוך, אורח חיים תע״ר:א׳","text":"בכ\"ה בכסליו (מתחילים) שמונת ימי חנוכה ואסורים בהספד ותענית אבל מותרין בעשיית מלאכה ונוהגות הנשים שלא לעשות מלאכה בעוד שהנרות דולקות ויש מי שאומר שאין להקל להם:"}],"4":[{"ref":"Shabbat.21b.10","he":"שבת כ״א ב","text":"מאי חנוכה? דתנו רבנן: בכ״ה בכסליו יומי דחנוכה תמניא אינון דלא למספד בהון ודלא להתענות בהון. שכשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל. וכשגברה מלכות בית חשמונאי ונצחום, בדקו ולא מצאו אלא פך אחד של שמן שהיה מונח בחותמו של כהן גדול, ולא היה בו אלא להדליק יום אחד. נעשה בו נס והדליקו ממנו שמונה ימים. לשנה אחרת קבעום ועשאום ימים טובים בהלל והודאה."}],"5":[{"ref":"Shabbat.21b.10","he":"שבת כ״א ב","text":"מאי חנוכה? דתנו רבנן: בכ״ה בכסליו יומי דחנוכה תמניא אינון דלא למספד בהון ודלא להתענות בהון. שכשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל. וכשגברה מלכות בית חשמונאי ונצחום, בדקו ולא מצאו אלא פך אחד של שמן שהיה מונח בחותמו של כהן גדול, ולא היה בו אלא להדליק יום אחד. נעשה בו נס והדליקו ממנו שמונה ימים. לשנה אחרת קבעום ועשאום ימים טובים בהלל והודאה."}],"9":[{"ref":"Exodus.15.11","he":"שמות ט״ו:י״א","text":"מי כמכה באלם יהוה מי כמכה נאדר בקדש נורא תהלת עשה פלא"}],"10":[{"ref":"Shulchan_Arukh,_Orach_Chayim.670.2","he":"שולחן ערוך, אורח חיים תע״ר:ב׳","text":"ריבוי הסעודות שמרבים בהם הם סעודות הרשות שלא קבעום למשתה ושמחה: הגה וי\"א שיש קצת מצוה בריבוי הסעודות משום דבאותן הימים היה חנוכת המזבח [מהר\"א מפראג] ונוהגין לומר זמירות ושבחות בסעודות שמרבים בהם ואז הוי סעודת מצוה [מנהגים] י\"א שיש לאכול גבינה בחנוכה לפי שהנס נעשה בחלב שהאכילה יהודית את האויב [כל בו ור\"ן]:"}],"12":[{"ref":"Shabbat.21b.5","he":"שבת כ״א ב","text":"תנו רבנן: מצות חנוכה, נר איש וביתו. והמהדרין, נר לכל אחד ואחד. והמהדרין מן המהדרין, בית שמאי אומרים: יום ראשון מדליק שמנה, מכאן ואילך פוחת והולך. ובית הלל אומרים: יום ראשון מדליק אחת, מכאן ואילך מוסיף והולך."},{"ref":"Shulchan_Arukh,_Orach_Chayim.671.2","he":"שולחן ערוך, אורח חיים תער״א:ב׳","text":"כמה נרות מדליק בלילה הראשון מדליק אחד מכאן ואילך מוסיף והולך אחד בכל ליל' עד שבליל אחרון יהיו שמונ' ואפי' אם רבים בני הבית לא ידליקו יותר: הגה וי\"א דכל אחד מבני הבית ידליק (רמב\"ם) וכן המנהג פשוט ויזהרו ליתן כל א' וא' נרותיו במקום מיוחד כדי שיהיה היכר כמה נרות מדליקין [מהר\"א מפראג]:"}],"13":[{"ref":"Shulchan_Arukh,_Orach_Chayim.673.1","he":"שולחן ערוך, אורח חיים תער״ג:א׳","text":"… אסור ויש מי שמתיר בתשמיש של קדושה ונוהגים להדליק נר נוסף כדי שאם ישתמש לאורה יהיה לאור הנוסף שהוא אותו שהודלק אחרון ויניחנו מרחוק קצת משאר נרות מצוה: הגה ובמדינות אלו אין נוהגים להוסיף רק מניח אצלן השמש שבהן מדליק הנרות והוא עדיף טפי ויש לעשותו יותר ארוך משאר נרות שאם בא להשתמש ישתמש לאותו נר [מרדכי]. אם נתערב נר חנוכה האסור בהנאה בשאר נרות אפי' א' באלף לא בטיל דהוי דבר של מנין [ת\"ה סי' ק\"ג] אלא ידליק מן התערובות כל כך שבודאי נר של היתר דולק עם נר של איסור ואז מותר להשתמש אצלן [ד\"ע]:…"}],"14":[{"ref":"Shulchan_Arukh,_Orach_Chayim.676.1","he":"שולחן ערוך, אורח חיים תער״ו:א׳","text":"המדליק בליל ראשון מברך שלש ברכות להדליק נר חנוכה ושעשה נסים ושהחיינו ואם לא בירך זמן בליל ראשון מברך בליל שני או כשיזכור:"}],"15":[{"ref":"Shabbat.24a.2","he":"שבת כ״ד א","text":"איבעיא להו: מהו להזכיר של חנוכה בברכת המזון? כיון דמדרבנן הוא — לא מדכרינן, או דילמא משום פרסומי ניסא — מדכרינן?! אמר רבא אמר רב סחורה אמר רב הונא: אינו מזכיר. ואם בא להזכיר — מזכיר בהודאה. רב הונא בר יהודה איקלע לבי רבא. סבר לאדכורי ב״בונה ירושלים״. אמר להו רב ששת: כתפלה. מה תפלה בהודאה — אף ברכת המזון בהודאה."},{"ref":"Shulchan_Arukh,_Orach_Chayim.682.1","he":"שולחן ערוך, אורח חיים תרפ״ב:א׳","text":"כל שמונת ימי חנוכה אומר על הנסים בברכת המזון בברכת הארץ ובתפלה בברכת מודים ואם לא אמר אין מחזירין אותו [וע\"ל סי' רצ\"ד סעיף ד' וה'] ומיהו אם נזכר באותה ברכה כל זמן שלא הזכיר את השם אפילו נזכר בין אתה להשם חוזר: הגה י\"א כששכח על הנסים בברכת המזון כשמגיע להרחמן יאמר הרחמן יעשה לנו נסים ונפלאות כשם שעשית לאבותינו בימים ההם בזמן הזה בימי מתתיהו כו' [כל בו] [וכבר נתבאר סי' קפ\"ז סעיף ד']:"}],"16":[{"ref":"Arakhin.10a.13","he":"ערכין י׳ א","text":"דאמר רבי יוחנן משום רבי שמעון בן יהוצדק: שמונה עשר ימים שהיחיד גומר בהן את ההלל: שמונה ימי החג, ושמונה ימי חנוכה, ויום טוב הראשון של פסח, ויום טוב (הראשון) של עצרת; ובגולה עשרים ואחד: תשעה ימי החג, ושמונה ימי חנוכה, ושני ימים טובים של פסח, ושני ימים טובים של עצרת."},{"ref":"Shulchan_Arukh,_Orach_Chayim.683.1","he":"שולחן ערוך, אורח חיים תרפ״ג:א׳","text":"כל שמונת ימי חנוכה גומרין את ההלל: הגה וכל שמונת ימי חנוכה אין אומרים תחנון וצו\"ץ ולמנצח וצידוק הדין גם בערב חנוכה במנחה וע\"ל סי' קל\"א: [מהרי\"ל ומנהגים]:"}],"17":[{"ref":"Megillah.30b.10","he":"מגילה ל׳ ב","text":"בחנוכה — בנשיאים. בפורים — ״ויבא עמלק״. בראשי חדשים — ״ובראשי חדשיכם״. במעמדות — במעשה בראשית. בתעניות —"},{"ref":"Shulchan_Arukh,_Orach_Chayim.684.1","he":"שולחן ערוך, אורח חיים תרפ״ד:א׳","text":"קורים בקרבנות הנשיאים שבפרשת נשא שלשה בכל יום ומתחילים בברכת כהנים [וי\"א שמתחילים ביום כלות משה [טור] וכן אנו נוהגין] וקורא אותו עם כהן ולוי וישראל קורא ביום הראשון [וי\"א שהכהן קורא כל אותו הפרשה עד ביום הראשון והלוי והישראל קורין ביום הראשון] [מנהגים וכן נוהגין] ביום שני קורא כהן ביום השני עד פר אחד בן בקר ולוי עד ביום השלישי וישראל חוזר וקורא ביום השני ועל דרך זה בכל יום: הגה [וי\"א שישראל קורא ביום שלאחריו דהיינו ביום הג' וכן בכל יום וכן נוהגין] [הגהות מיימוני פי\"ג] ביום שמיני מתחילין ביום השמיני וגומרין כל הסדר וקורין פרשה ראשונה של בהעלותך [ונוהגין לסיים כן עשה את המנורה] [מנהגים]:"}],"18":[{"ref":"Numbers.7.84","he":"במדבר ז׳:פ״ד","text":"זאת  חנכת המזבח ביום המשח אתו מאת נשיאי ישראל קערת כסף שתים עשרה מזרקי כסף שנים עשר כפות זהב שתים עשרה"}],"19":[{"ref":"Shabbat.22a.2","he":"שבת כ״ב א","text":"אמר רבה: נר חנוכה מצוה להניחה בטפח הסמוך לפתח. והיכא מנח ליה? רב אחא בריה דרבא אמר: מימין רב שמואל מדפתי אמר: משמאל. והילכתא משמאל, כדי שתהא נר חנוכה משמאל ומזוזה מימין."},{"ref":"Shulchan_Arukh,_Orach_Chayim.671.7","he":"שולחן ערוך, אורח חיים תער״א:ז׳","text":"מצו' להניחו בטפח הסמוך לפתח משמאל כדי שתהא מזוז' מימין ונר חנוכ' משמאל ואם אין מזוז' בפתח מניחו מימין ואם הניחו בדל' עצמו יניחנו מחציו של כניס' לצד שמאל: הגה ומיהו בזמן הזה שכולו מדליקין בפנים ואין היכר לבני רשות הרבים כלל אין לחוש כל כך אם אין מדליקין בטפח הסמוך לפתח ומ\"מ המנהג להדליק בטפח הסמוך לפתח כמו בימיהם ואין לשנות אלא אם כן רבים בני הבית שעדיף יותר להדליק כל אחד במקום מיוחד מלערב הנרות ביחד ואין היכר כמה נרות מדליקין ומ\"מ יזהר שלא להדליק במקום שמדליקין הנרות כל השנה כי אז לא יהיה היכר כלל ואף כי אין היכר רק לבני הבית מ\"מ היכר קצת מיהא בעיא ובבית הכנסת מניחו בכותל דרום [או כנרות המנורה ומסדרן ממזרח למערב] [ת\"ה סימן ק\"ד ב\"י] ומדליקין ומברכין [בבית הכנסת] משום פרסומי ניסא: הגה ואין אדם יוצא בנרות של בית הכנסת וצריך לחזור ולהדליק בביתו [ריב\"ש סי' קי\"א] נוהגין להדליק בביהכ\"נ בין מנחה למעריב ויש נוהגין להדליק בע\"ש קודם מנחה [כל בו ואבודרהם] אם רוצים למהר להתפלל לאחר שבירך הש\" ץ והדליק…"}],"20":[{"ref":"Shulchan_Arukh,_Orach_Chayim.672.2","he":"שולחן ערוך, אורח חיים תער״ב:ב׳","text":"שכח או הזיד ולא הדליק עם שקיעת החמה מדליק והולך עד שתכלה רגל מן השוק שהוא כמו חצי שעה שאז העם עוברים ושבים ואיכא פרסומי ניסא הילכך צריך ליתן בה שמן כזה השיעור ואם נתן בה יותר יכול לכבותה לאחר שעבר זה הזמן וכן יכול להשתמש לאורה לאחר זה הזמן: הגה יש אומרים שבזמן הזה שמדליקין בפנים אינו צריך ליזהר להדליק קודם שיכלה רגל מן השוק [ד\"ע וטור בשם תוס'] ומ\"מ טוב ליזהר גם בזמן הזה: ומיהו הני מילי לכתחלה אבל אם עבר זה הזמן ולא הדליק מדליק והולך כל הלילה ואם עבר כל הלילה ולא הדליק אין לו תשלומין: הגה ובלילות האחרות ידליק כמו שאר בני אדם אע\"פ שלא הדליק בראשונה: [מצא כתוב בשם מהרי\"ל ואגודה וד\"ע]:"}],"21":[{"ref":"Shulchan_Arukh,_Orach_Chayim.673.1","he":"שולחן ערוך, אורח חיים תער״ג:א׳","text":"…ות של שעוה כי אורו צלול כמו שמן: ואפי' בליל שבת שבתוך ימי חנוכה מותר להדליק בנר חנוכה השמנים והפתילות שאסור להדליק בהם נר שבת: הגה אם אינו נותן בנר רק כדי שיעור מצותו [תשובת הרשב\"א סי' ק\"ע] לפי שאסור להשתמש בנר חנוכ' בין בשב' בין בחול ואפי' לבדוק מעות או למנותן לאורה אסור ואפי' תשמיש של קדושה כגון ללמוד לאורה אסור ויש מי שמתיר בתשמיש של קדושה ונוהגים להדליק נר נוסף כדי שאם ישתמש לאורה יהיה לאור הנוסף שהוא אותו שהודלק אחרון ויניחנו מרחוק קצת משאר נרות מצוה: הגה ובמדינות אלו אין נוהגים להוסיף רק מניח אצלן השמש שבהן מדליק הנרות והוא עדיף טפי ויש לעשותו יותר ארוך משאר נרות שאם בא להשתמש ישתמש לאותו נר [מרדכי]. אם נתערב נר חנוכה האסור בהנאה בשאר נרות אפי' א' באלף לא בטיל דהוי דבר של מנין [ת\"ה סי' ק\"ג] אלא ידליק מן התערובות כל כך שבודאי נר של היתר דולק עם נר של איסור ואז מותר להשתמש אצלן [ד\"ע]:…"}],"22":[{"ref":"Shulchan_Arukh,_Orach_Chayim.679.1","he":"שולחן ערוך, אורח חיים תער״ט:א׳","text":"בערב שבת מדליקין נר חנוכה תחלה ואח\"כ נר שבת: הגה ומברך עליהם כמו בחול אע\"פ שמדליקין בעוד היום גדול [ת\"ה סי' ק\"ב] :"}],"23":[{"ref":"Shulchan_Arukh,_Orach_Chayim.670.1","he":"שולחן ערוך, אורח חיים תע״ר:א׳","text":"בכ\"ה בכסליו (מתחילים) שמונת ימי חנוכה ואסורים בהספד ותענית אבל מותרין בעשיית מלאכה ונוהגות הנשים שלא לעשות מלאכה בעוד שהנרות דולקות ויש מי שאומר שאין להקל להם:"}],"24":[{"ref":"Shulchan_Arukh,_Orach_Chayim.670.1","he":"שולחן ערוך, אורח חיים תע״ר:א׳","text":"בכ\"ה בכסליו (מתחילים) שמונת ימי חנוכה ואסורים בהספד ותענית אבל מותרין בעשיית מלאכה ונוהגות הנשים שלא לעשות מלאכה בעוד שהנרות דולקות ויש מי שאומר שאין להקל להם:"}],"26":[{"ref":"Shabbat.21b.5","he":"שבת כ״א ב","text":"תנו רבנן: מצות חנוכה, נר איש וביתו. והמהדרין, נר לכל אחד ואחד. והמהדרין מן המהדרין, בית שמאי אומרים: יום ראשון מדליק שמנה, מכאן ואילך פוחת והולך. ובית הלל אומרים: יום ראשון מדליק אחת, מכאן ואילך מוסיף והולך."}],"27":[{"ref":"Shabbat.21b.6","he":"שבת כ״א ב","text":"אמר עולא: פליגי בה תרי אמוראי במערבא, רבי יוסי בר אבין ורבי יוסי בר זבידא. חד אמר טעמא דבית שמאי כנגד ימים הנכנסין, וטעמא דבית הלל כנגד ימים היוצאין. וחד אמר טעמא דבית שמאי כנגד פרי החג, וטעמא דבית הלל דמעלין בקדש ואין מורידין."}],"28":[{"ref":"Shabbat.23a.7","he":"שבת כ״ג א","text":"מאי מברך? — מברך: ״אשר קדשנו במצותיו וצונו להדליק נר של חנוכה״. והיכן צונו? רב אויא אמר: מ״לא תסור״. רב נחמיה אמר: ״שאל אביך ויגדך זקניך ויאמרו לך״."}],"29":[{"ref":"Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah.4.12","he":"משנה תורה, הלכות מגילה וחנוכה ד׳:י״ב","text":"מצות נר חנכה מצוה חביבה היא עד מאד וצריך אדם להזהר בה כדי להודיע הנס ולהוסיף בשבח האל והודיה לו על הנסים שעשה לנו. אפלו אין לו מה יאכל אלא מן הצדקה שואל או מוכר כסותו ולוקח שמן ונרות ומדליק:"}],"30":[{"ref":"Shabbat.23b.3","he":"שבת כ״ג ב","text":"אמר רבא: פשיטא לי, נר ביתו ונר חנוכה — נר ביתו עדיף, משום שלום ביתו. נר ביתו וקידוש היום — נר ביתו עדיף, משום שלום ביתו. בעי רבא: נר חנוכה וקידוש היום מהו? קידוש היום עדיף — דתדיר, או דילמא נר חנוכה עדיף — משום פרסומי ניסא? בתר דבעיה, הדר פשטה: נר חנוכה עדיף, משום פרסומי ניסא."},{"ref":"Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah.4.14","he":"משנה תורה, הלכות מגילה וחנוכה ד׳:י״ד","text":"היה לפניו נר ביתו ונר חנכה או נר ביתו וקדוש היום נר ביתו קודם משום שלום ביתו שהרי השם נמחק לעשות שלום בין איש לאשתו. גדול השלום שכל התורה נתנה לעשות שלום בעולם שנאמר (משלי ג יז) \"דרכיה דרכי נעם וכל נתיבתיה שלום\":"}],"31":[{"ref":"Shabbat.23a.2","he":"שבת כ״ג א","text":"והשתא דאמרינן הדלקה עושה מצוה, הדליקה חרש שוטה וקטן לא עשה ולא כלום. אשה ודאי מדליקה, דאמר רבי יהושע בן לוי: נשים חייבות בנר חנוכה שאף הן היו באותו הנס."},{"ref":"Shulchan_Arukh,_Orach_Chayim.675.3","he":"שולחן ערוך, אורח חיים תער״ה:ג׳","text":"אשה מדלקת נר חנוכה שאף היא חייבת בה אבל אם הדליקה חרש שוטה וקטן לא עשה כלום ואע\"פ שהניחה גדול ויש מי שאומר בקטן שהגיע לחינוך מותר: הגה ולדידן דכל אחד מבני הבית מדליק בפני עצמו קטן שהגיע לחינוך צריך להדליק ג\"כ:"}],"32":[{"ref":"Shulchan_Arukh,_Orach_Chayim.676.5","he":"שולחן ערוך, אורח חיים תער״ו:ה׳","text":"יתחיל להדליק בליל ראשון בנר היותר ימיני ובליל ב' כשיוסיף נר א' סמוך לו יתחיל ויברך על הנוסף שהוא יותר שמאלי כדי להפנות לימין וכן בליל שלישי כשיוסיף עוד א' סמוך לב' נרות הראשונות יתחיל בנוסף ובו יתחיל הברכה ואח\"כ יפנה לצד ימין וכן בכל לילה נמצא שתמיד מברך על הנוסף שהוא מורה על הנס שהרי בתוספות הימים ניתוסף הנס:"}],"33":[{"ref":"Shabbat.21b.1","he":"שבת כ״א ב","text":"אין זקוק לה, ומותר להשתמש לאורה. אמר רבי זירא אמר רב מתנה, ואמרי לה אמר רבי זירא אמר רב: פתילות ושמנים שאמרו חכמים אין מדליקין בהן בשבת, מדליקין בהן בחנוכה, בין בחול בין בשבת. אמר רבי ירמיה: מאי טעמא דרב? — קסבר: כבתה אין זקוק לה, ואסור להשתמש לאורה."},{"ref":"Shulchan_Arukh,_Orach_Chayim.673.2","he":"שולחן ערוך, אורח חיים תער״ג:ב׳","text":"הדלקה עושה מצוה לפיכך אם כבתה קודם שעבר זמנה אין זקוק לה ואפילו כבתה בערב שבת קודם קבלת שבת שעדיין הוא מבעוד יום אינו זקוק לה וכן אם לאחר שהדליקה בא לתקנה וכיבה אותה בשוגג אינו זקוק לה: הגה ואם רוצה להחמיר על עצמו ולחזור ולהדליקה אין לברך עליה (רשב\"א סי' תקל\"ט ור\"ן):"}],"34":[{"ref":"Shulchan_Arukh,_Orach_Chayim.671.6","he":"שולחן ערוך, אורח חיים תער״א:ו׳","text":"מניחו למעלה מג' טפחים ומצוה להניחו למטה מעשרה טפחים ואם הניחו למעלה מעשרה טפחים יצא אבל אם מניחו למעלה מעשרים אמה לא יצא: הגה ואפילו לקחה כך דלוק והניחה למטה מכ' לא יצא דהדלקה עושה מצוה [ב\"י בשם תוס']:"}],"38":[{"ref":"Megillah.14a.8","he":"מגילה י״ד א","text":"רב נחמן אמר: קרייתה זו הלילה. רבא אמר, בשלמא התם: ״הללו עבדי ה׳״ — ולא עבדי פרעה, אלא הכא: ״הללו עבדי ה׳״ — ולא עבדי אחשורוש? אכתי עבדי אחשורוש אנן."}],"40":[{"ref":"Shabbat.21b.10","he":"שבת כ״א ב","text":"מאי חנוכה? דתנו רבנן: בכ״ה בכסליו יומי דחנוכה תמניא אינון דלא למספד בהון ודלא להתענות בהון. שכשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל. וכשגברה מלכות בית חשמונאי ונצחום, בדקו ולא מצאו אלא פך אחד של שמן שהיה מונח בחותמו של כהן גדול, ולא היה בו אלא להדליק יום אחד. נעשה בו נס והדליקו ממנו שמונה ימים. לשנה אחרת קבעום ועשאום ימים טובים בהלל והודאה."}],"41":[{"ref":"Shabbat.21b.8","he":"שבת כ״א ב","text":"תנו רבנן: נר חנוכה מצוה להניחה על פתח ביתו מבחוץ. אם היה דר בעלייה — מניחה בחלון הסמוכה לרשות הרבים. ובשעת הסכנה — מניחה על שלחנו ודיו."}],"42":[{"ref":"Genesis.9.27","he":"בראשית ט׳:כ״ז","text":"יפת אלהים ליפת וישכן באהלי שם ויהי כנען עבד למו"},{"ref":"Megillah.9b.5","he":"מגילה ט׳ ב","text":"ואימא גומר ומגוג? אמר רבי חייא בר אבא: היינו טעמא, דכתיב: ״יפת אלהים ליפת״, יפיותו של יפת יהא באהלי שם."}],"43":[{"ref":"Yalkut_Shimoni_on_Nach.184","he":"ילקוט שמעוני על נ\"ך קפ״ד","text":"…ראשון באחד לכחדש תקים את משכן, והיו ישראל ממלמלין על משה לומר למה לא הוקם מיד שמא דופי אירע בו והקב\"ה חשב לערב שמחת המשכן בחדש שנולד בו יצחק דכתיב לושי ועשי עוגות ואמרו לו שוב אשרוב אליך, ומעתה הפסיד כסלו שנגמרה בו המלאכה אמר הקב\"ה עלי לשלם, מה שלם לו הקב\"ה חנוכת חשמונאי, וכן מרחשון עתיד הקב\"ה לשלם לו:…"}],"44":[{"ref":"Shabbat.21b.10","he":"שבת כ״א ב","text":"מאי חנוכה? דתנו רבנן: בכ״ה בכסליו יומי דחנוכה תמניא אינון דלא למספד בהון ודלא להתענות בהון. שכשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל. וכשגברה מלכות בית חשמונאי ונצחום, בדקו ולא מצאו אלא פך אחד של שמן שהיה מונח בחותמו של כהן גדול, ולא היה בו אלא להדליק יום אחד. נעשה בו נס והדליקו ממנו שמונה ימים. לשנה אחרת קבעום ועשאום ימים טובים בהלל והודאה."}],"45":[{"ref":"Shulchan_Arukh,_Orach_Chayim.676.4","he":"שולחן ערוך, אורח חיים תער״ו:ד׳","text":"אחר שהדליק אומר הנרות הללו אנו מדליקין על התשועות ועל הנסים ועל הנפלאות וכו':"}],"46":[{"ref":"Shulchan_Arukh,_Orach_Chayim.673.1","he":"שולחן ערוך, אורח חיים תער״ג:א׳","text":"כל השמנים והפתילות כשרים לנר חנוכה ואע\"פ שאין השמנים נמשכין אחר הפתילה ואין האור נתלה יפה באותן הפתילות: הגה ומיהו שמן זית מצוה מן המובחר [מרדכי וכל בו ומהרי\"ל] ואם אין שמן זית מצוי מצוה בשמנים שאורם זך ונקי. ונוהגים במדינות אלו להדליק בנרות של שעוה כי אורו צלול כמו שמן: ואפי' בליל שבת שבתוך ימי חנוכה מותר להדליק בנר חנוכה השמנים והפתילות שאסור להדליק בהם נר שבת: הגה אם אינו נותן בנר רק כדי שיעור מצותו [תשובת הרשב\"א סי' ק\"ע] לפי שאסור להשתמש בנר חנוכ' בין בשב' בין בחול ואפי' לבדוק מעות או למנותן לאורה אסור ואפי' תשמיש של קדושה כגון ללמוד לאורה אסור ויש מי שמתיר בתשמיש של קדושה ונוהגים להדליק נר נוסף כדי שאם ישתמש לאורה יהיה לאור הנוסף שהוא אותו שהודלק אחרון ויניחנו מרחוק קצת משאר נרות מצוה: הגה ובמדינות אלו אין נוהגים להוסיף רק מניח אצלן השמש שבהן מדליק הנרות והוא עדיף טפי ויש לעשותו יותר …"}],"47":[{"ref":"Shulchan_Arukh,_Orach_Chayim.671.7","he":"שולחן ערוך, אורח חיים תער״א:ז׳","text":"מצו' להניחו בטפח הסמוך לפתח משמאל כדי שתהא מזוז' מימין ונר חנוכ' משמאל ואם אין מזוז' בפתח מניחו מימין ואם הניחו בדל' עצמו יניחנו מחציו של כניס' לצד שמאל: הגה ומיהו בזמן הזה שכולו מדליקין בפנים ואין היכר לבני רשות הרבים כלל אין לחוש כל כך אם אין מדליקין בטפח הסמוך לפתח ומ\"מ המנהג להדליק בטפח הסמוך לפתח כמו בימיהם ואין לשנות אלא אם כן רבים בני הבית שעדיף יותר להדליק כל אחד במקום מיוחד מלערב הנרות ביחד ואין היכר כמה נרות מדליקין ומ\"מ יזהר שלא להדליק במקום שמדליקין הנרות כל השנה כי אז לא יהיה היכר כלל ואף כי אין היכר רק לבני הבית מ\"מ היכר קצת מיהא בעיא ובבית הכנסת מניחו בכותל דרום [או כנרות המנורה ומסדרן ממזרח למערב] [ת\"ה סימן ק\"ד ב\"י] ומדליקין ומברכין [בבית הכנסת] משום פרסומי ניסא: הגה ואין אדם יוצא בנרות של בית הכנסת וצריך לחזור ולהדליק בביתו [ריב\"ש סי' קי\"א] נוהגין להדליק בביהכ\"נ בין מנחה למעריב ויש נוהגין להדליק בע\"ש קודם מנחה [כל בו ואבודרהם] אם רוצים למהר להתפלל לאחר שבירך הש\" ץ והדליק…"}],"48":[{"ref":"Shulchan_Arukh,_Orach_Chayim.684.2","he":"שולחן ערוך, אורח חיים תרפ״ד:ב׳","text":"בשבת שבחנוכה מוציאין שני ספרים באחד קורא פרשת השבוע ובשני קורא בשל חנוכה ומפטיר רני ושמחי ואם חלו בו שני שבתות מפטיר בב' במלכים בנרות דשלמה: [הגה ואם חל חתונה בשבת זו מפטירין בשל חנוכה] [מנהגים]:"}],"49":[{"ref":"Shulchan_Arukh,_Orach_Chayim.683.1","he":"שולחן ערוך, אורח חיים תרפ״ג:א׳","text":"כל שמונת ימי חנוכה גומרין את ההלל: הגה וכל שמונת ימי חנוכה אין אומרים תחנון וצו\"ץ ולמנצח וצידוק הדין גם בערב חנוכה במנחה וע\"ל סי' קל\"א: [מהרי\"ל ומנהגים]:"}],"50":[{"ref":"Shulchan_Arukh,_Orach_Chayim.672.2","he":"שולחן ערוך, אורח חיים תער״ב:ב׳","text":"שכח או הזיד ולא הדליק עם שקיעת החמה מדליק והולך עד שתכלה רגל מן השוק שהוא כמו חצי שעה שאז העם עוברים ושבים ואיכא פרסומי ניסא הילכך צריך ליתן בה שמן כזה השיעור ואם נתן בה יותר יכול לכבותה לאחר שעבר זה הזמן וכן יכול להשתמש לאורה לאחר זה הזמן: הגה יש אומרים שבזמן הזה שמדליקין בפנים אינו צריך ליזהר להדליק קודם שיכלה רגל מן השוק [ד\"ע וטור בשם תוס'] ומ\"מ טוב ליזהר גם בזמן הזה: ומיהו הני מילי לכתחלה אבל אם עבר זה הזמן ולא הדליק מדליק והולך כל הלילה ואם עבר כל הלילה ולא הדליק אין לו תשלומין: הגה ובלילות האחרות ידליק כמו שאר בני אדם אע\"פ שלא הדליק בראשונה: [מצא כתוב בשם מהרי\"ל ואגודה וד\"ע]:"}],"51":[{"ref":"Shulchan_Arukh,_Orach_Chayim.671.6","he":"שולחן ערוך, אורח חיים תער״א:ו׳","text":"מניחו למעלה מג' טפחים ומצוה להניחו למטה מעשרה טפחים ואם הניחו למעלה מעשרה טפחים יצא אבל אם מניחו למעלה מעשרים אמה לא יצא: הגה ואפילו לקחה כך דלוק והניחה למטה מכ' לא יצא דהדלקה עושה מצוה [ב\"י בשם תוס']:"},{"ref":"Shulchan_Arukh,_Orach_Chayim.675.1","he":"שולחן ערוך, אורח חיים תער״ה:א׳","text":"הדלקה עושה מצוה ולא הנחה שאם היתה מונחת במקומה שלא לשם מצות חנוכה מדליקה שם ואין צריך להסירה ולהניחה לשם מצות חנוכה לפיכך עששית שהיתה דולקת כל היום שהדליקה מערב שבת למצות חנוכה למוצאי שבת מכבה ומדליקה לשם מצוה ומכל מקום צריך שידליקנה במקום הנחתה שאם הדליקה בפנים והוציאה לחוץ לא יצא שהרואה אומר לצורכו הוא מדליקה וכן אם מדליקה ואוחזה בידו במקומה לא יצא שהרואה אומר לצרכו הוא אוחזו:"}],"52":[{"ref":"Shulchan_Arukh,_Orach_Chayim.671.2","he":"שולחן ערוך, אורח חיים תער״א:ב׳","text":"כמה נרות מדליק בלילה הראשון מדליק אחד מכאן ואילך מוסיף והולך אחד בכל ליל' עד שבליל אחרון יהיו שמונ' ואפי' אם רבים בני הבית לא ידליקו יותר: הגה וי\"א דכל אחד מבני הבית ידליק (רמב\"ם) וכן המנהג פשוט ויזהרו ליתן כל א' וא' נרותיו במקום מיוחד כדי שיהיה היכר כמה נרות מדליקין [מהר\"א מפראג]:"}],"53":[{"ref":"Shabbat.23a.6","he":"שבת כ״ג א","text":"אמר רב חייא בר אשי אמר רב: המדליק נר של חנוכה צריך לברך. ורב ירמיה אמר: הרואה נר של חנוכה צריך לברך. אמר רב יהודה: יום ראשון, הרואה מברך שתים, ומדליק מברך שלש. מכאן ואילך, מדליק מברך שתים, ורואה מברך אחת. מאי ממעט? ממעט זמן: ונימעוט נס! — נס כל יומי איתיה."},{"ref":"Shulchan_Arukh,_Orach_Chayim.676.3","he":"שולחן ערוך, אורח חיים תער״ו:ג׳","text":"מי שלא הדליק ואינו עתיד להדליק באותו הלילה וגם אין מדליקין עליו בתוך ביתו כשרואה נר חנוכה מברך שעשה נסים ובליל ראשון מברך גם שהחיינו ואם אחר כך בליל ב' או ג' בא להדליק אינו חוזר ומברך שהחיינו:"}],"54":[{"ref":"Shabbat.22a.1","he":"שבת כ״ב א","text":"נר של חנוכה שהניחה למעלה מעשרים אמה — פסולה, כסוכה וכמבוי. ואמר רב כהנא, דרש רב נתן בר מניומי משמיה דרב תנחום: מאי דכתיב ״והבור רק אין בו מים״? ממשמע שנאמר ״והבור רק״ איני יודע שאין בו מים? אלא מה תלמוד לומר ״אין בו מים״ — מים אין בו, אבל נחשים ועקרבים יש בו."},{"ref":"Shulchan_Arukh,_Orach_Chayim.671.6","he":"שולחן ערוך, אורח חיים תער״א:ו׳","text":"מניחו למעלה מג' טפחים ומצוה להניחו למטה מעשרה טפחים ואם הניחו למעלה מעשרה טפחים יצא אבל אם מניחו למעלה מעשרים אמה לא יצא: הגה ואפילו לקחה כך דלוק והניחה למטה מכ' לא יצא דהדלקה עושה מצוה [ב\"י בשם תוס']:"}],"55":[{"ref":"Shulchan_Arukh,_Orach_Chayim.681.2","he":"שולחן ערוך, אורח חיים תרפ״א:ב׳","text":"מדליקין נר חנוכה בבית הכנסת קודם ההבדלה: הגה וכל שכן בביתו שמדליק ואח\"כ מבדיל שהרי כבר הבדיל בבית הכנסת:"}],"56":[{"ref":"Shulchan_Arukh,_Orach_Chayim.682.1","he":"שולחן ערוך, אורח חיים תרפ״ב:א׳","text":"כל שמונת ימי חנוכה אומר על הנסים בברכת המזון בברכת הארץ ובתפלה בברכת מודים ואם לא אמר אין מחזירין אותו [וע\"ל סי' רצ\"ד סעיף ד' וה'] ומיהו אם נזכר באותה ברכה כל זמן שלא הזכיר את השם אפילו נזכר בין אתה להשם חוזר: הגה י\"א כששכח על הנסים בברכת המזון כשמגיע להרחמן יאמר הרחמן יעשה לנו נסים ונפלאות כשם שעשית לאבותינו בימים ההם בזמן הזה בימי מתתיהו כו' [כל בו] [וכבר נתבאר סי' קפ\"ז סעיף ד']:"}],"57":[{"ref":"Shulchan_Arukh,_Orach_Chayim.677.4","he":"שולחן ערוך, אורח חיים תער״ז:ד׳","text":"הנותר ביום השמיני מן השמן הצריך לשיעור הדלק' עושה לו מדורה ושורפו בפני עצמו שהרי הוקצה למצותו ואם נתערב בשמן אחר ואין ששים לבטלו יש מי שאומר שאין להוסיף עליו כדי לבטלו:"}]};
+BANK.forEach((q,i)=>{q.texts=SRC_TEXT[i]||[];q.ph=/פניני הלכה/.test(q.src)});
+
+/* ===================== מצב ===================== */
+const COLORS=['#3fb6ff','#ff8a2a','#3ddc84','#b07cff'];
+const CANDLE_COLORS=['#ff5d73','#ff8a2a','#ffc93c','#3ddc84','#3fb6ff','#5b7bff','#b07cff','#ff7ab8'];
+const RANKS=[[90,'גיבור החשמונאים! 🏆'],[70,'מכבי אמיץ! ⚔️'],[50,'שומר הפך הטהור 🫙'],[30,'מדליק נרות מתחיל 🕯️'],[0,'כל נר מוסיף אור – נסו שוב! ✨']];
+let S={mode:1,lvl:'mix',timer:true,sound:true,names:['','','',''],game:null};
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LETTERS=['א','ב','ג','ד'];
+
+/* ===================== סאונד ===================== */
+let ac=null;
+function tone(freq,dur=.15,type='sine',vol=.12,delay=0){
+  if(!S.sound)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=freq;
+    const t=ac.currentTime+delay;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.05);}catch(e){}
+}
+const sfx={
+  right(){[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.08))},
+  wrong(){tone(220,.25,'sawtooth',.07);tone(165,.35,'sawtooth',.07,.15)},
+  click(){tone(660,.06,'square',.05)},
+  win(){[523,659,784,659,784,1047,1319].forEach((f,i)=>tone(f,.22,'triangle',.12,i*.12))},
+  light(){tone(880,.3,'sine',.08);tone(1320,.3,'sine',.05,.08)}
+};
+
+/* ===================== חנוכייה ===================== */
+function drawMenorah(lit,justLit=-1){
+  const svg=$('#menorah');const base=170, xs=[];
+  for(let i=0;i<8;i++){const pos=i<4?i:i+1;xs.push(40+pos*45)}
+  let h=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd75e" stop-opacity=".55"/><stop offset="1" stop-color="#ffd75e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6a00"/><stop offset=".55" stop-color="#ffc93c"/><stop offset="1" stop-color="#fff6e2"/></linearGradient></defs>`;
+  // body
+  h+=`<path d="M40 ${base-60} Q220 ${base+10} 400 ${base-60}" fill="none" stroke="#ffc93c" stroke-width="6" stroke-linecap="round" opacity=".9"/>`;
+  h+=`<rect x="214" y="${base-62}" width="12" height="${66}" fill="#ffc93c" rx="3"/>`;
+  h+=`<path d="M175 ${base+6} Q220 ${base-14} 265 ${base+6} Z" fill="#ffc93c"/>`;
+  h+=`<rect x="20" y="${base-64}" width="400" height="8" rx="4" fill="#ffc93c"/>`;
+  // candles: right-to-left lighting (rightmost first) like a real menorah viewed from front
+  const order=[7,6,5,4,3,2,1,0];
+  for(let k=0;k<8;k++){
+    const idx=order[k], x=xs[idx], on=k<lit;
+    const c=CANDLE_COLORS[idx];
+    h+=`<rect x="${x-8}" y="${base-110}" width="16" height="48" rx="4" fill="${c}"/>`;
+    h+=`<rect x="${x-8}" y="${base-110}" width="5" height="48" rx="2" fill="#fff" opacity=".25"/>`;
+    h+=`<line x1="${x}" y1="${base-110}" x2="${x}" y2="${base-116}" stroke="#2b2b2b" stroke-width="2"/>`;
+    if(on) h+=`<circle class="glow" style="animation-delay:-${(k*.37%1.9).toFixed(2)}s" cx="${x}" cy="${base-128}" r="26" fill="url(#glow)"/>`;
+    h+=`<g transform="translate(${x} ${base-116})"><path class="flame ${on?'':'off'} ${k===justLit?'lit-now':''}" style="${k===justLit?'':`animation-delay:-${(k*.37%1.9).toFixed(2)}s`}" d="M0 0 C-9 -8 -6 -18 0 -28 C6 -18 9 -8 0 0Z" fill="url(#fl)"/></g>`;
+  }
+  // shamash
+  const sx=220;
+  h+=`<rect x="${sx-9}" y="${base-150}" width="18" height="50" rx="4" fill="#fff6e2"/>`;
+  h+=`<rect x="${sx-14}" y="${base-102}" width="28" height="8" rx="4" fill="#ffc93c"/>`;
+  h+=`<line x1="${sx}" y1="${base-150}" x2="${sx}" y2="${base-156}" stroke="#2b2b2b" stroke-width="2"/>`;
+  h+=`<circle class="glow" cx="${sx}" cy="${base-168}" r="28" fill="url(#glow)"/>`;
+  h+=`<g transform="translate(${sx} ${base-156})"><path class="flame" d="M0 0 C-10 -9 -7 -20 0 -32 C7 -20 10 -9 0 0Z" fill="url(#fl)"/></g>`;
+  svg.innerHTML=h;
+}
+
+/* ===================== מסך פתיחה ===================== */
+function renderNames(){
+  const box=$('#names');const n=S.mode;
+  const defaults=n===1?['שם השחקן']:['קבוצת יהודה','קבוצת שמעון','קבוצת יוחנן','קבוצת אלעזר'];
+  box.innerHTML='';
+  for(let i=0;i<n;i++){
+    const id='name'+i;
+    box.insertAdjacentHTML('beforeend',`<label for="${id}"><span><span style="color:${COLORS[i]}">●</span> ${n===1?'איך קוראים לך?':'שם קבוצה '+(i+1)}</span><input id="${id}" maxlength="22" placeholder="${defaults[i]}" value="${S.names[i]||''}"></label>`);
+  }
+  box.querySelectorAll('input').forEach((inp,i)=>inp.addEventListener('input',()=>S.names[i]=inp.value));
+}
+function pick(groupSel,attr,val){
+  document.querySelectorAll(groupSel+' .choice').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]===String(val))));
+}
+$('#modeChoices').addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;sfx.click();S.mode=+b.dataset.mode;pick('#modeChoices','mode',S.mode);renderNames()});
+$('#lvlChoices').addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;sfx.click();S.lvl=b.dataset.lvl;pick('#lvlChoices','lvl',S.lvl)});
+$('#timerOn').addEventListener('change',e=>S.timer=e.target.checked);
+$('#soundBtn').addEventListener('click',()=>{S.sound=!S.sound;$('#soundBtn').setAttribute('aria-pressed',String(S.sound));$('#soundBtn').textContent=S.sound?'🔊 צלילים':'🔇 שקט'});
+$('#homeBtn').addEventListener('click',()=>{clearInterval(tick);show('start')});
+
+function show(id){
+  ['start','play','end'].forEach(s=>$('#'+s).hidden=s!==id);
+  $('#homeBtn').hidden=id==='start';
+  $('#scores').hidden=id!=='play';
+  $('#kupah').hidden=id!=='play';
+  if(id==='start')renderHistory();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ===================== משחק ===================== */
+function buildSet(lvl){
+  const b=shuffle(BANK.filter(q=>q.lvl==='b')), d=shuffle(BANK.filter(q=>q.lvl==='d'));
+  let set;
+  const hb=b.filter(q=>q.cat==='הלכה'), hd=d.filter(q=>q.cat==='הלכה');
+  if(lvl==='easy') set=b.slice(0,12);
+  else if(lvl==='halacha') set=[...hb.slice(0,7),...hd.slice(0,8)];
+  else if(lvl==='deep') set=[...b.slice(0,5),...d.slice(0,10)];
+  else set=[...b.slice(0,9),...d.slice(0,6)];
+  // keep a gentle climb: basics first, deep later, but mixed a bit
+  set=set.map(q=>({q,k:(q.lvl==='d'?1:0)+Math.random()*1.3})).sort((x,y)=>x.k-y.k).map(o=>o.q);
+  if(S.mode>1){const per=S.mode;set=set.slice(0,Math.floor(set.length/per)*per||set.length)}
+  return set.map(q=>({...q,opts:shuffle(q.a.map((t,i)=>({t,ok:i===0})))}));
+}
+function startGame(){
+  const n=S.mode;
+  const defaults=n===1?['שחקן']:['קבוצת יהודה','קבוצת שמעון','קבוצת יוחנן','קבוצת אלעזר'];
+  const players=[...Array(n)].map((_,i)=>({name:(S.names[i]||'').trim()||defaults[i],score:0,shown:0,streak:0,best:0,correct:0,pach:true,color:COLORS[i]}));
+  S.game={players,qs:buildSet(S.lvl),i:0,turn:0,lit:0,log:[],answered:false,bonus8:false};
+  S.game.coinBase=S.game.qs.reduce((s,q)=>s+(q.lvl==='d'?20:10),0)/n;
+  show('play');drawMenorah(0);renderScores();renderQ();
+}
+$('#startBtn').addEventListener('click',()=>{
+  if(S.mode===1&&!(S.names[0]||'').trim()){
+    const inp=$('#name0');inp.classList.remove('need');void inp.offsetWidth;inp.classList.add('need');inp.focus();
+    toast('✍️ כתבו את השם – כדי שהמורה תדע מי זכה!');return}
+  sfx.light();startGame()});
+$('#againBtn').addEventListener('click',()=>{sfx.click();show('start');drawMenorah(8)});
+
+function renderScores(bumpIdx=-1){
+  const g=S.game;
+  $('#scores').innerHTML=g.players.map((p,i)=>`<div class="chip ${i===g.turn&&g.players.length>1?'active':''} ${i===bumpIdx?'bump':''}"><span class="dot" style="background:${p.color}"></span><span>${esc(p.name)}</span><span class="pts">🪙 ${p.score}</span>${p.streak>=3?`<span class="streak">🔥${p.streak}</span>`:''}</div>`).join('');
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+let tick=null,tLeft=0,tMax=0;
+function renderQ(){
+  const g=S.game,q=g.qs[g.i],p=g.players[g.turn];
+  g.answered=false;
+  $('#counter').textContent=`שאלה ${g.i+1} מתוך ${g.qs.length}`;
+  $('#turnLabel').innerHTML=g.players.length>1?`<span style="color:${p.color}">●</span> תור: ${esc(p.name)}`:'';
+  $('#tags').innerHTML=`<span class="tag cat-${q.cat}">${q.cat}</span><span class="tag lvl-${q.lvl}">${q.lvl==='d'?'✦ שאלת עומק':'שאלת יסוד'}</span>`;
+  $('#qText').textContent=q.q;
+  $('#worth').textContent=`שווה ${q.lvl==='d'?20:10} מטבעות${S.timer?' + בונוס מהירות':''}`;
+  setKupah(p,p.shown);
+  $('#answers').innerHTML=q.opts.map((o,i)=>`<button class="ans c${i}" type="button" data-i="${i}"><span class="let">${LETTERS[i]}</span><span>${esc(o.t)}</span></button>`).join('');
+  $('#feedback').innerHTML='';
+  $('#pachBtn').disabled=!p.pach;
+  $('#timerBar').hidden=!S.timer;
+  clearInterval(tick);
+  if(S.timer){
+    tMax=q.lvl==='d'?45:30;tLeft=tMax;$('#timerFill').style.transform='scaleX(1)';
+    tick=setInterval(()=>{tLeft-=.25;$('#timerFill').style.transform=`scaleX(${Math.max(0,tLeft/tMax)})`;
+      if(tLeft<=5&&Math.abs(tLeft-Math.round(tLeft))<.01&&tLeft>0)tone(440,.05,'square',.04);
+      if(tLeft<=0){clearInterval(tick);answer(-1)}},250);
+  }
+}
+$('#answers').addEventListener('click',e=>{const b=e.target.closest('.ans');if(b&&!b.disabled)answer(+b.dataset.i)});
+$('#pachBtn').addEventListener('click',()=>{
+  const g=S.game,p=g.players[g.turn],q=g.qs[g.i];if(!p.pach||g.answered)return;
+  p.pach=false;$('#pachBtn').disabled=true;sfx.light();
+  const wrongIdx=shuffle(q.opts.map((o,i)=>o.ok?-1:i).filter(i=>i>=0)).slice(0,2);
+  wrongIdx.forEach(i=>{const b=$('#answers').children[i];b.classList.add('gone');b.disabled=true});
+});
+
+function answer(idx){
+  const g=S.game;if(g.answered)return;g.answered=true;clearInterval(tick);
+  const q=g.qs[g.i],p=g.players[g.turn],btns=[...$('#answers').children];
+  const ok=idx>=0&&q.opts[idx].ok;
+  btns.forEach((b,i)=>{b.disabled=true;if(q.opts[i].ok)b.classList.add('right');else if(i===idx)b.classList.add('wrong');else b.classList.add('dim')});
+  $('#pachBtn').disabled=true;
+  let gain=0,notes=[];
+  if(ok){
+    gain=q.lvl==='d'?20:10;
+    if(S.timer){const sp=Math.ceil(5*tLeft/tMax);if(sp>0){gain+=sp;notes.push(`+${sp} מהירות`)}}
+    p.streak++;p.correct++;p.best=Math.max(p.best,p.streak);
+    if(p.streak>=3){gain+=5;notes.push('+5 רצף מכבי 🔥')}
+    const before=p.score;p.score+=gain;sfx.right();burst(30);
+    if(g.lit<8){g.lit++;drawMenorah(g.lit,g.lit-1);setTimeout(sfx.light,350)}
+    if(g.lit===8&&!g.bonus8){g.bonus8=true;p.score+=30;gain+=30;notes.push('+30 כל הנרות דולקים!');setTimeout(()=>{toast('🕎 כל שמונת הנרות דולקים!');burst(140);sfx.win()},500)}
+    else if(p.streak===3)toast('🔥 רצף מכבי!');
+    coinRain(btns.find((b,i)=>q.opts[i].ok),p,before,gain);
+  } else {p.streak=0;sfx.wrong()}
+  g.log.push({q,ok,who:p.name,correct:q.a[0]});
+  renderScores(ok?g.turn:-1);
+  const head=ok?['כל הכבוד! תשובה נכונה','good']:(idx<0?['נגמר הזמן','bad']:['לא הפעם','bad']);
+  const isLast=g.i===g.qs.length-1;
+  $('#feedback').innerHTML=`<div class="feedback ${head[1]}">
+    <div class="fb-head"><h3>${head[0]}</h3>${ok?`<span class="gain">+${gain} 🪙${notes.length?` <small style="font-size:.75em;color:var(--muted)">(${notes.join(' · ')})</small>`:''}</span>`:''}</div>
+    ${ok?'':`<p><b>התשובה הנכונה:</b> ${esc(q.a[0])}</p>`}
+    <p>${esc(q.ex)}</p>
+    <div class="src">📜 מקור: <b>${esc(q.src)}</b></div>
+    ${sourceBlock(q)}
+    <button class="next" id="nextBtn" type="button">${isLast?'לתוצאות 🏆':'לשאלה הבאה ←'}</button></div>`;
+  $('#nextBtn').addEventListener('click',next);
+  $('#nextBtn').focus({preventScroll:true});
+  $('#feedback').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function sourceBlock(q){
+  if(!q.texts.length&&!q.ph)return '';
+  const items=q.texts.map(t=>`<div class="srcitem"><div class="srchead"><b>${esc(t.he)}</b><a href="https://www.sefaria.org/${encodeURI(t.ref)}?lang=he" target="_blank" rel="noopener">לקריאה בספריא ↗</a></div><p class="srctext">${esc(t.text)}</p></div>`).join('');
+  const ph=q.ph?`<div class="srcitem"><div class="srchead"><b>פניני הלכה – זמנים, הלכות חנוכה</b><a href="https://ph.yhb.org.il/" target="_blank" rel="noopener">לאתר פניני הלכה ↗</a></div></div>`:'';
+  return `<details class="srcbox"><summary>📖 לקריאת המקור${q.texts.length?' במלואו':''}</summary>${items}${ph}</details>`;
+}
+function next(){
+  const g=S.game;sfx.click();
+  if(g.i>=g.qs.length-1)return finish();
+  g.i++;g.turn=(g.turn+1)%g.players.length;renderScores();renderQ();
+  $('#qText').scrollIntoView({behavior:'smooth',block:'center'});
+}
+document.addEventListener('keydown',e=>{
+  if($('#play').hidden||!S.game)return;
+  if(!S.game.answered&&['1','2','3','4'].includes(e.key)){const b=$('#answers').children[+e.key-1];if(b&&!b.disabled)answer(+e.key-1)}
+  else if(S.game.answered&&e.key==='Enter'&&document.activeElement?.id!=='nextBtn'){next()}
+});
+
+function finish(){
+  const g=S.game;show('end');drawMenorah(Math.max(g.lit,1));
+  const ranked=[...g.players].sort((a,b)=>b.score-a.score);
+  const maxPossible=g.qs.reduce((s,q)=>s+(q.lvl==='d'?20:10),0)/g.players.length;
+  if(g.players.length===1){
+    const p=g.players[0];const pct=Math.round(100*p.correct/g.qs.length);
+    $('#endTitle').textContent=RANKS.find(r=>pct>=r[0])[1];
+    $('#endRank').textContent='';
+    $('#certLogo').src=$('#logo').src;
+    $('#certName').textContent=p.name;
+    $('#certCoins').textContent=p.score;
+    $('#certMeta').textContent=`${p.correct} תשובות נכונות מתוך ${g.qs.length} · רמה: ${LVL_NAME[S.lvl]}${S.timer?'':' · בלי שעון'}`;
+    const d=new Date();$('#certDate').textContent=d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+  } else {
+    const tie=ranked[0].score===ranked[1].score;
+    $('#endTitle').textContent=tie?'תיקו! כולם גיבורים':`🏆 המנצחים: ${ranked[0].name}`;
+    $('#endRank').textContent='״ובכל יום מוסיפים אור״ – כל הקבוצות הוסיפו אור היום';
+  }
+  const solo=g.players.length===1;
+  $('#cert').hidden=!solo;$('#snap').hidden=!solo;$('#podium').hidden=solo;
+  const rec=recordGame(g);
+  if(g.players.length===1){
+    const o=rec[0],now=pctOf(o.rec);
+    if(!o.prev) $('#endProgress').innerHTML='התוצאה נשמרה בטבלת ההתקדמות. בפעם הבאה נראה אם השתפרת!';
+    else{const d=now-pctOf(o.prev);
+      $('#endProgress').innerHTML=(o.isBest?'<div class="newbest">🏅 שיא אישי חדש!</div>':'')+
+        (d>0?`השתפרת! בפעם הקודמת ${pctOf(o.prev)}% ועכשיו ${now}% 📈`:d<0?`בפעם הקודמת היו ${pctOf(o.prev)}% והפעם ${now}%. ננסה שוב ונשתפר 💪`:`בדיוק כמו בפעם הקודמת: ${now}%. עוד קצת ושוברים שיא!`);}
+  } else {
+    const nb=rec.filter(o=>o.isBest).map(o=>esc(o.rec.name));
+    $('#endProgress').innerHTML=(nb.length?`<div class="newbest">🏅 שיא חדש: ${nb.join(', ')}</div>`:'')+'התוצאות נשמרו בטבלת ההתקדמות.';
+  }
+  $('#podium').innerHTML=ranked.map((p,i)=>`<div class="row ${i===0?'first':''}"><span class="place">${i+1}</span><span class="dot" style="width:14px;height:14px;border-radius:50%;background:${p.color}"></span><span class="nm">${esc(p.name)}<span class="st">${p.correct} נכונות · רצף שיא ${p.best}</span></span><span class="sc">🪙 ${p.score}</span></div>`).join('');
+  $('#review').hidden=true;
+  $('#review').innerHTML=g.log.map((l,i)=>`<div class="item ${l.ok?'ok':'no'}"><b>${i+1}. ${esc(l.q.q)}</b><p>✔ ${esc(l.correct)} · <span style="opacity:.85">${esc(l.q.src)}</span>${g.players.length>1?` · ענתה: ${esc(l.who)}`:''}</p></div>`).join('');
+  burst(160);sfx.win();
+}
+$('#reviewBtn').addEventListener('click',()=>{const r=$('#review');r.hidden=!r.hidden;if(!r.hidden)r.scrollIntoView({behavior:'smooth',block:'start'})});
+
+/* ===================== טבלת התקדמות (נשמרת במכשיר) ===================== */
+const HKEY='chanukah-quiz-history-v1';
+const LVL_NAME={easy:'נר ראשון',mix:'מוסיף והולך',deep:'מהדרין',halacha:'הלכות חנוכה'};
+function loadHist(){try{const v=JSON.parse(localStorage.getItem(HKEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+function saveHist(h){try{localStorage.setItem(HKEY,JSON.stringify(h.slice(-80)));return true}catch(e){return false}}
+const pctOf=r=>Math.round(100*r.correct/r.total);
+const sameKey=(a,b)=>a.name.trim()===b.name.trim()&&a.lvl===b.lvl;
+function fmtDate(t){const d=new Date(t);return d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}
+let clearArmed=false;
+function renderHistory(){
+  const h=loadHist(),box=$('#histBody');
+  if(!h.length){box.innerHTML=`<p style="margin:0;color:var(--muted)">עוד אין תוצאות. אחרי כל משחק התוצאה תישמר כאן, ותוכלו לראות אם השתפרתם מפעם לפעם.</p>`;return}
+  // personal bests per name+level
+  const bests={};h.forEach(r=>{const k=r.name+'|'+r.lvl;if(!bests[k]||r.score>bests[k].score)bests[k]=r});
+  const bestHtml=Object.values(bests).sort((a,b)=>b.score-a.score).slice(0,8).map(r=>`<span class="best">🏅 ${esc(r.name)} · ${LVL_NAME[r.lvl]||''} · <b>${r.score}</b></span>`).join('');
+  const rows=[...h].reverse().slice(0,12).map(r=>{
+    const idx=h.lastIndexOf(r);const prev=[...h.slice(0,idx)].reverse().find(p=>sameKey(p,r));
+    let ch='<span class="same">ראשון</span>';
+    if(prev){const d=pctOf(r)-pctOf(prev);ch=d>0?`<span class="up">▲ ${d}%</span>`:d<0?`<span class="down">▼ ${-d}%</span>`:'<span class="same">● שווה</span>'}
+    return `<tr><td>${fmtDate(r.t)}</td><td class="nm">${esc(r.name)}</td><td>${LVL_NAME[r.lvl]||''}</td><td>${r.correct}/${r.total}<span class="bar"><i style="width:${pctOf(r)}%"></i></span></td><td><b>${r.score}</b></td><td>${ch}</td></tr>`}).join('');
+  box.innerHTML=`<div class="best-list">${bestHtml}</div>
+   <div class="hist-wrap"><table class="hist"><thead><tr><th>מתי</th><th>שם</th><th>רמה</th><th>נכונות</th><th>מטבעות</th><th>לעומת הפעם הקודמת</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <div class="hist-actions"><span>התוצאות נשמרות רק במחשב או בטלפון הזה.</span><button class="linkbtn" id="clearHist" type="button">מחיקת הטבלה</button></div>`;
+  clearArmed=false;
+  $('#clearHist').addEventListener('click',e=>{
+    if(!clearArmed){clearArmed=true;e.target.classList.add('danger');e.target.textContent='בטוח? לחצו שוב למחיקה';return}
+    try{localStorage.removeItem(HKEY)}catch(err){}renderHistory();
+  });
+}
+function recordGame(g){
+  const h=loadHist(),now=Date.now(),out=[];
+  g.players.forEach(p=>{
+    const total=g.players.length>1?g.log.filter(l=>l.who===p.name).length:g.qs.length;
+    const rec={t:now,name:p.name,lvl:S.lvl,score:p.score,correct:p.correct,total:Math.max(total,1)};
+    const prev=[...h].reverse().find(r=>sameKey(r,rec));
+    const best=h.filter(r=>sameKey(r,rec)).reduce((m,r)=>Math.max(m,r.score),-1);
+    out.push({rec,prev,isBest:best>=0&&rec.score>best});
+  });
+  out.forEach(o=>h.push(o.rec));saveHist(h);
+  return out;
+}
+
+/* ===================== קופת דמי החנוכה ===================== */
+function setKupah(p,val){
+  const g=S.game;if(!g)return;
+  $('#kupahCount').textContent=val;
+  $('#kupahLabel').textContent=g.players.length>1?p.name:'דמי חנוכה';
+  $('#kupah').style.borderColor=g.players.length>1?p.color:'';
+  $('#jarFill').style.transform=`scaleY(${Math.min(1,val/(g.coinBase*1.35||1)).toFixed(3)})`;
+}
+function clink(i){tone(1650+(i%3)*180,.09,'triangle',.07);tone(2500+(i%2)*200,.07,'sine',.035,.025)}
+function coinRain(fromEl,p,before,gain){
+  const n=Math.max(2,Math.min(10,Math.round(gain/5)));
+  if(reduce||!fromEl){p.shown+=gain;setKupah(p,p.shown);return}
+  const jar=$('#kupah svg').getBoundingClientRect(),a=fromEl.getBoundingClientRect();
+  const ex=jar.left+jar.width/2,ey=jar.top+jar.height*.25;
+  let landed=0;
+  for(let i=0;i<n;i++){
+    setTimeout(()=>{
+      const sx=a.left+a.width*(.25+Math.random()*.5),sy=a.top+a.height/2;
+      const cx=(sx+ex)/2+(Math.random()-.5)*80,cy=Math.min(sy,ey)-90-Math.random()*70;
+      const c=document.createElement('div');c.className='coin';c.textContent='₪';document.body.appendChild(c);
+      const k=[];for(let s=0;s<=14;s++){const t=s/14,u=1-t;
+        const x=u*u*sx+2*u*t*cx+t*t*ex,y=u*u*sy+2*u*t*cy+t*t*ey;
+        k.push({transform:`translate(${x}px,${y}px) rotateY(${t*720}deg) scale(${1-t*.45})`,opacity:t>.93?0:1})}
+      const an=c.animate(k,{duration:720+Math.random()*120,easing:'cubic-bezier(.35,0,.6,1)',fill:'forwards'});
+      an.onfinish=()=>{c.remove();landed++;clink(landed);
+        p.shown+=Math.round(gain*landed/n)-Math.round(gain*(landed-1)/n);if(S.game.players[S.game.turn]===p||S.game.players.length===1)setKupah(p,p.shown);
+        const k2=$('#kupah');k2.classList.remove('bump');void k2.offsetWidth;k2.classList.add('bump')};
+    },i*85);
+  }
+}
+
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2300)}
+
+/* ===================== אפקטים ===================== */
+const fx=$('#fx'),fctx=fx.getContext('2d');let parts=[],raf=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){[fx,$('#stars')].forEach(c=>{c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio});drawStars()}
+function burst(n){
+  if(reduce)return;
+  const cx=innerWidth/2,cy=innerHeight*.35;
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=3+Math.random()*7;
+    parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,life:90+Math.random()*40,c:CANDLE_COLORS[i%8],r:3+Math.random()*4,star:Math.random()<.35})}
+  if(!raf)loop();
+}
+function loop(){
+  const d=devicePixelRatio;fctx.clearRect(0,0,fx.width,fx.height);
+  parts=parts.filter(p=>p.life>0);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.vx*=.99;p.life--;fctx.globalAlpha=Math.min(1,p.life/40);fctx.fillStyle=p.c;
+    if(p.star){fctx.save();fctx.translate(p.x*d,p.y*d);fctx.rotate(p.life/10);starPath(fctx,p.r*d*1.6);fctx.fill();fctx.restore()}
+    else{fctx.beginPath();fctx.arc(p.x*d,p.y*d,p.r*d,0,7);fctx.fill()}});
+  fctx.globalAlpha=1;
+  raf=parts.length?requestAnimationFrame(loop):null;if(!raf)fctx.clearRect(0,0,fx.width,fx.height);
+}
+function starPath(c,r){c.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;c.moveTo(0,0);c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.lineWidth=r/3;c.strokeStyle=c.fillStyle;c.stroke()}
+function drawStars(){
+  const c=$('#stars'),x=c.getContext('2d'),d=devicePixelRatio;x.clearRect(0,0,c.width,c.height);
+  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  for(let i=0;i<120;i++){x.globalAlpha=.25+rnd()*.6;x.fillStyle=rnd()<.15?'#ffc93c':'#fff6e2';x.beginPath();x.arc(rnd()*c.width,rnd()*c.height*.8,(rnd()*1.4+.3)*d,0,7);x.fill()}
+}
+addEventListener('resize',size);size();
+
+renderNames();drawMenorah(8);renderHistory();
+</script>
+
+</body></html>

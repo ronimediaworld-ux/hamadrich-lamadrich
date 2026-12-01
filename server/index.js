@@ -376,6 +376,8 @@ app.post('/api/admin/ai-test', requireAdmin, async (_req, res) => {
 if (process.env.NODE_ENV === 'production') {
   const distPath = path.join(__dirname, '..', 'dist');
   app.use(express.static(distPath, { index: false }));
+  // חידון חנוכה: עמוד עצמאי (קובץ אחד), נגיש בכתובת נקייה ונוח להפצה
+  app.get(['/hanukkah-quiz', '/hanukkah-quiz/'], (req, res) => res.sendFile(path.join(distPath, 'hanukkah-quiz.html')));
   registerSeoRoutes(app, path.join(__dirname, '..'), distPath, process.env.SITE_URL);
 }
 

@@ -4,7 +4,7 @@ import { MascotIcon } from './TeenAvatar';
 import { SearchIcon, MenuIcon, CloseIcon, ChevronDownIcon } from './Icons';
 import { getFavoriteIds } from '../lib/favorites';
 
-interface NavItem { to: string; label: string; flame?: boolean; desc?: string }
+interface NavItem { to: string; label: string; flame?: boolean; desc?: string; external?: boolean }
 type NavEntry = { kind: 'link'; item: NavItem } | { kind: 'menu'; id: string; label: string; items: NavItem[] };
 
 // הסדר הקבוע של התפריט: הדברים הבולטים בסרגל, ותפריטי משנה ל"תוכן נלווה" ול"אודות".
@@ -25,6 +25,7 @@ const NAV: NavEntry[] = [
       { to: '/category/games', label: 'משחקים', desc: 'קרחונים, אמון וגיבוש' },
       { to: '/category/methods', label: 'מתודות', desc: 'כלים לשילוב בכל פעולה' },
       { to: '/videos', label: 'סרטונים', desc: 'סדרת הרשת של המדריך למדריך' },
+      { to: '/hanukkah-quiz', label: 'חידון חנוכה', desc: 'משחק אינטראקטיבי לכיתה ולקבוצה', external: true },
     ],
   },
   {
@@ -113,12 +114,15 @@ export function Header() {
                 </button>
                 {openMenu === e.id && (
                   <div className="nav-more-panel" role="menu">
-                    {e.items.map((l) => (
-                      <Link key={l.to} to={l.to} role="menuitem">
-                        <span className="nav-more-title">{l.label}</span>
-                        {l.desc && <span className="nav-more-desc">{l.desc}</span>}
-                      </Link>
-                    ))}
+                    {e.items.map((l) => {
+                      const inner = (
+                        <>
+                          <span className="nav-more-title">{l.label}</span>
+                          {l.desc && <span className="nav-more-desc">{l.desc}</span>}
+                        </>
+                      );
+                      return l.external ? <a key={l.to} href={l.to} role="menuitem">{inner}</a> : <Link key={l.to} to={l.to} role="menuitem">{inner}</Link>;
+                    })}
                   </div>
                 )}
               </div>
@@ -151,7 +155,9 @@ export function Header() {
           ) : (
             <div key={e.id} style={{ borderBottom: '1px solid var(--line)', padding: '8px 0' }}>
               <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 0.4, color: 'var(--ink-faint)', padding: '4px 4px' }}>{e.label}</div>
-              {e.items.map((l) => <Link key={l.to} to={l.to} style={{ display: 'block', padding: '8px 14px', fontSize: 14.5, fontWeight: 600, color: 'var(--ink-soft)' }}>{l.label}</Link>)}
+              {e.items.map((l) => l.external
+                ? <a key={l.to} href={l.to} style={{ display: 'block', padding: '8px 14px', fontSize: 14.5, fontWeight: 600, color: 'var(--ink-soft)' }}>{l.label}</a>
+                : <Link key={l.to} to={l.to} style={{ display: 'block', padding: '8px 14px', fontSize: 14.5, fontWeight: 600, color: 'var(--ink-soft)' }}>{l.label}</Link>)}
             </div>
           ),
         )}
