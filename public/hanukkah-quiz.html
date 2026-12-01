@@ -333,7 +333,7 @@ details.teacher p{margin:.5em 0;max-width:65ch}
           <button class="choice" type="button" data-mode="online" aria-pressed="false"><b>כל קבוצה במכשיר משלה</b><small>מקרינים מסך, והקבוצות עונות מהטלפון · עם קוד</small></button>
         </div>
         <div class="online-info" id="onlineInfo" hidden>
-          <b>איך זה עובד?</b> פותחים חדר ומקבלים קוד. מקרינים את המסך לכיתה, וכל קבוצה נכנסת מהטלפון שלה לאותו כתובת, מקלידה את הקוד ושם קבוצה. כולם עונים בו־זמנית על כל שאלה, ומי שעונה נכון ומהר מקבל יותר מטבעות. עד 40 קבוצות.
+          <b>איך זה עובד?</b> פותחים חדר ומקבלים קוד. מקרינים את המסך לכיתה, וכל קבוצה נכנסת מהטלפון שלה לאותו כתובת, מקלידה את הקוד ושם קבוצה. כולם עונים בו־זמנית על כל שאלה, ומי שעונה נכון ומהר מקבל יותר מטבעות. לחדר עם גילאים מעורבים מומלצת הדרגה ״לכל הגילאים״: השאלות מתחלפות בין קלות, בינוניות וקשות, ושאלה קשה מזכה ביותר מטבעות. עד 40 קבוצות.
         </div>
         <div class="stepper" id="moreBox" hidden>
           <span>כמה קבוצות?</span>
@@ -359,6 +359,7 @@ details.teacher p{margin:.5em 0;max-width:65ch}
           <button class="choice" type="button" data-lvl="mix" aria-pressed="false"><b>מוסיף והולך</b><small>דרגות 1–2 · כיתות ג׳–ו׳</small></button>
           <button class="choice" type="button" data-lvl="deep" aria-pressed="false"><b>מהדרין מן המהדרין</b><small>דרגות 2–3 · כיתות ה׳–ח׳</small></button>
           <button class="choice" type="button" data-lvl="climb" aria-pressed="true"><b>מטפסים בדרגות</b><small>שלוש דרגות ברצף: יסוד, בינוני ועומק · לכל הכיתה</small></button>
+          <button class="choice" type="button" data-lvl="all" aria-pressed="false"><b>לכל הגילאים</b><small>שאלות קלות, בינוניות וקשות לסירוגין · לחדר עם גילאים מעורבים</small></button>
         </div>
         <label class="toggle"><input type="checkbox" id="timerOn" checked> שעון עצר (תשובה מהירה מקבלת בונוס)</label>
       </div>
@@ -737,7 +738,7 @@ function syncMode(){
   $('#startBtn').textContent=S.online?'יצירת חדר 🕎':'מדליקים! 🕎';
   renderNames();
 }
-$('#modeChoices').addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;sfx.click();const m=b.dataset.mode;S.online=m==='online';if(!S.online)S.mode=m==='more'?Math.max(S.mode,5):+m;syncMode()});
+$('#modeChoices').addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;sfx.click();const m=b.dataset.mode;S.online=m==='online';if(S.online&&S.lvl==='climb'){S.lvl='all';pick('#lvlChoices','lvl','all')}if(!S.online)S.mode=m==='more'?Math.max(S.mode,5):+m;syncMode()});
 $('#lessBtn').addEventListener('click',()=>{if(S.mode>5){sfx.click();S.mode--;syncMode()}});
 $('#plusBtn').addEventListener('click',()=>{if(S.mode<12){sfx.click();S.mode++;syncMode()}});
 $('#lvlChoices').addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;sfx.click();S.lvl=b.dataset.lvl;pick('#lvlChoices','lvl',S.lvl)});
@@ -760,7 +761,7 @@ function buildSet(lvl,topic){
   const CATS={all:null,general:['היסטוריה','מנהגים','כללי'],halacha:['הלכה'],thought:['מחשבה']}[topic]||null;
   const pool=BANK.filter(q=>!CATS||CATS.includes(q.cat));
   const by={b:shuffle(pool.filter(q=>q.lvl==='b')),m:shuffle(pool.filter(q=>q.lvl==='m')),d:shuffle(pool.filter(q=>q.lvl==='d'))};
-  const plan={easy:{b:12},mix:{b:7,m:8},deep:{m:6,d:9},climb:{b:5,m:5,d:5}}[lvl]||{b:5,m:5,d:5};
+  const plan={easy:{b:12},mix:{b:7,m:8},deep:{m:6,d:9},climb:{b:5,m:5,d:5},all:{b:6,m:6,d:6}}[lvl]||{b:5,m:5,d:5};
   const near={b:['b','m','d'],m:['m','b','d'],d:['d','m','b']};
   const used=new Set();let set=[];
   const grab=(t,n)=>{for(const src of near[t]){while(n>0&&by[src].length){const q=by[src].shift();if(used.has(q))continue;used.add(q);set.push(q);n--}}};
@@ -773,7 +774,11 @@ function buildSet(lvl,topic){
     set.push(...extra.slice(0,Math.max(0,need)));
   }
   // דרגות ברצף: דרגה 1, אחר כך 2, אחר כך 3 (בתוך כל דרגה הסדר מעורבב)
-  set.sort((x,y)=>TIER_NO[x.lvl]-TIER_NO[y.lvl]);
+  if(lvl==='all'){
+    // לכל הגילאים: קל, בינוני, קשה, וחוזר חלילה – כל קבוצה פוגשת שאלה שמתאימה לה בכל סבב
+    const lanes=['b','m','d'].map(t=>set.filter(q=>q.lvl===t));
+    set=[];for(let i=0;lanes.some(l=>i<l.length);i++)lanes.forEach(l=>{if(l[i])set.push(l[i])});
+  }else set.sort((x,y)=>TIER_NO[x.lvl]-TIER_NO[y.lvl]);
   if(S.mode>1){const per=S.mode;set=set.slice(0,Math.floor(set.length/per)*per||set.length)}
   return set.map(q=>({...q,opts:shuffle(q.a.map((t,i)=>({t,ok:i===0})))}));
 }
@@ -922,7 +927,7 @@ $('#reviewBtn').addEventListener('click',()=>{const r=$('#review');r.hidden=!r.h
 
 /* ===================== טבלת התקדמות (נשמרת במכשיר) ===================== */
 const HKEY='chanukah-quiz-history-v1';
-const LVL_NAME={easy:'נר ראשון',mix:'מוסיף והולך',deep:'מהדרין',climb:'מטפסים בדרגות',halacha:'הלכות חנוכה'};
+const LVL_NAME={easy:'נר ראשון',mix:'מוסיף והולך',deep:'מהדרין',climb:'מטפסים בדרגות',all:'לכל הגילאים',halacha:'הלכות חנוכה'};
 const TOPIC_NAME={all:'הכול על חנוכה',general:'חנוכה כללי',halacha:'הלכות',thought:'מחשבה ורעיונות'};
 const TIER_COINS={b:10,m:15,d:20},TIER_TIME={b:30,m:38,d:45},TIER_NO={b:1,m:2,d:3},TIER_NAME={b:'דרגה 1 · יסוד',m:'דרגה 2 · בינוני',d:'דרגה 3 · עומק'};
 const lvlLabel=r=>(r.topic&&r.topic!=='all'?TOPIC_NAME[r.topic]+' · ':'')+(LVL_NAME[r.lvl]||'');
@@ -1116,7 +1121,7 @@ function playerHtml(s){
     const q=s.q,my=me.answer!=null?me.answer:O.myIdx;
     const btns=q.opts.map((t,i)=>`<button class="ans c${i} ${my!=null&&my!==i?'dim':''}" type="button" data-i="${i}" ${my!=null?'disabled':''}><span class="let">${LETTERS[i]}</span><span>${esc(t)}</span></button>`).join('');
     return head+`<div class="livebar"><span>שאלה ${q.i+1} מתוך ${s.total}</span><span id="tsec"></span></div>
-      <div class="qcard" style="text-align:right">${tagsOf(q)}<h2 style="margin-top:10px;color:#1a2250;text-align:right;font-size:clamp(1.2rem,4.6vw,1.6rem)">${esc(q.text)}</h2>${timerHtml}</div>
+      <div class="qcard" style="text-align:right">${tagsOf(q)}<p class="muted" style="text-align:center;margin:6px 0 0">שווה ${TIER_COINS[q.lvl]} מטבעות + בונוס מהירות</p><h2 style="margin-top:10px;color:#1a2250;text-align:right;font-size:clamp(1.2rem,4.6vw,1.6rem)">${esc(q.text)}</h2>${timerHtml}</div>
       <div class="answers" id="plAnswers">${btns}</div>
       ${my!=null?'<p class="msg">התשובה נשלחה ✓ ממתינים לאחרים…</p>':''}`;
   }
