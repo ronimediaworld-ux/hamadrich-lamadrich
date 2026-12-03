@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { describeKey, describeTarget, CONTENT_COUNTS } from './titles';
+import { QuizStatsPanel } from '../pages/AdminInbox';
 import type { Section } from './types';
 
 interface Stats {
@@ -128,6 +129,8 @@ export function Overview({ onGo }: { onGo: (s: Section) => void }) {
           </button>
         </div>
       </section>
+
+      <QuizStatsPanel />
 
       <div className="adm-cols">
         <section className="adm-card">

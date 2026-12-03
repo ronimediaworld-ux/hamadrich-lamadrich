@@ -789,6 +789,7 @@ function startGame(){
   S.game={players,qs:buildSet(S.lvl,S.topic),i:0,turn:0,lit:0,log:[],answered:false,bonus8:false};
   S.game.coinBase=S.game.qs.reduce((s,q)=>s+TIER_COINS[q.lvl],0)/n;
   show('play');drawMenorah(0);renderScores();renderQ();
+  report('start',n);
 }
 $('#startBtn').addEventListener('click',()=>{
   if(S.online){sfx.light();createRoom();return}
@@ -888,7 +889,7 @@ document.addEventListener('keydown',e=>{
 });
 
 function finish(){
-  const g=S.game;show('end');drawMenorah(Math.max(g.lit,1));
+  const g=S.game;show('end');report('finish');drawMenorah(Math.max(g.lit,1));
   const ranked=[...g.players].sort((a,b)=>b.score-a.score);
   const maxPossible=g.qs.reduce((s,q)=>s+TIER_COINS[q.lvl],0)/g.players.length;
   if(g.players.length===1){
@@ -1035,6 +1036,16 @@ addEventListener('resize',size);size();
 /* ===================== משחק מכמה מכשירים ===================== */
 const O={role:null,code:'',key:'',pid:'',es:null,snap:null,off:0,timer:null,myIdx:null};
 const API='/api/quiz/rooms';
+// ספירה אנונימית לדשבורד (מספרים בלבד). תקלה כאן לא משפיעה על המשחק.
+function report(event,teams){
+  try{fetch('/api/quiz/stat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({event,teams}),keepalive:true}).catch(()=>{})}catch(e){}
+}
+// כניסה לעמוד נספרת פעם אחת ביום לכל מכשיר
+(()=>{
+  const today=new Date().toLocaleDateString('en-CA');
+  try{if(localStorage.getItem('chq-open')===today)return;localStorage.setItem('chq-open',today)}catch(e){}
+  report('open');
+})();
 async function api(path,body,method='POST'){
   try{const r=await fetch(API+path,{method,headers:{'content-type':'application/json'},body:body?JSON.stringify(body):undefined});return await r.json()}
   catch(e){return{ok:false,error:'net'}}

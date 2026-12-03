@@ -7,6 +7,7 @@ import { createStore } from './store.js';
 import { registerFeatureRoutes } from './features.js';
 import { registerSeoRoutes } from './seo.js';
 import { registerQuizRoutes } from './quizRooms.js';
+import { registerQuizStats } from './quizStats.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -26,8 +27,9 @@ if (process.env.FORCE_CANONICAL_HOST === 'true' && process.env.SITE_URL) {
     return next();
   });
 }
-registerFeatureRoutes(app, { store: createStore(path.join(__dirname, '..')), requireAdmin });
-registerQuizRoutes(app);
+const store = createStore(path.join(__dirname, '..'));
+registerFeatureRoutes(app, { store, requireAdmin });
+registerQuizRoutes(app, { stats: registerQuizStats(app, { store, requireAdmin }) });
 
 const PORT = process.env.PORT || 3001;
 

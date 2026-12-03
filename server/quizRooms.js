@@ -138,7 +138,7 @@ function cleanQuestions(list) {
 
 const createLog = new Map(); // ip -> [timestamps]
 
-export function registerQuizRoutes(app) {
+export function registerQuizRoutes(app, { stats } = {}) {
   setInterval(() => {
     const now = Date.now();
     for (const room of rooms.values()) if (now - room.touched > TTL_MS) closeRoom(room);
@@ -215,6 +215,7 @@ export function registerQuizRoutes(app) {
     if (!qs) return res.status(400).json({ ok: false, error: 'questions' });
     room.qs = qs;
     room.i = 0;
+    stats?.start('online', room.players.size);
     startQuestion(room);
     res.json({ ok: true });
   });
@@ -241,7 +242,7 @@ export function registerQuizRoutes(app) {
     if (!hostOk(room, req.body?.key)) return res.status(403).json({ ok: false, error: 'forbidden' });
     if (room.phase === 'question') reveal(room);
     else if (room.phase === 'reveal') {
-      if (room.i + 1 >= room.qs.length) { room.phase = 'final'; broadcast(room); }
+      if (room.i + 1 >= room.qs.length) { room.phase = 'final'; stats?.finish(); broadcast(room); }
       else { room.i++; startQuestion(room); }
     }
     res.json({ ok: true, phase: room.phase });

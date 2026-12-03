@@ -65,6 +65,60 @@ export function HealthPanel() {
   );
 }
 
+interface QuizStats {
+  totals: Record<string, number>;
+  today: number;
+  last14: { date: string; count: number }[];
+}
+
+export function QuizStatsPanel() {
+  const [q, setQ] = useState<QuizStats | null>(null);
+  const [err, setErr] = useState(false);
+  const load = useCallback(() => {
+    fetch('/api/admin/quiz-stats').then(async (r) => { if (!r.ok) throw new Error(); setQ(await r.json()); setErr(false); }).catch(() => setErr(true));
+  }, []);
+  useEffect(load, [load]);
+  const t = q?.totals ?? {};
+  const max = Math.max(1, ...(q?.last14 ?? []).map((d) => d.count));
+  return (
+    <Panel title="🕎 חידון אור החנוכה">
+      {err && <p style={{ color: 'var(--flame-ink)', fontSize: 14 }}>לא הצלחנו לטעון את נתוני החידון.</p>}
+      {!err && !q && <p style={{ color: 'var(--ink-faint)', fontSize: 14 }}>טוען...</p>}
+      {!err && q && (
+        <>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 10, marginBottom: 14 }}>
+            {[['משתתפים (סה״כ)', t.participants], ['משתתפים היום', q.today], ['משחקים שהתחילו', t.games], ['משחקים שהסתיימו', t.finished], ['כניסות לעמוד החידון', t.opens]].map(([label, n]) => (
+              <div key={String(label)} style={{ border: '1px solid var(--line)', borderRadius: 12, padding: '10px 12px', textAlign: 'center' }}>
+                <div style={{ fontSize: 24, fontWeight: 800, color: 'var(--flame-ink)' }}>{Number(n ?? 0).toLocaleString('he-IL')}</div>
+                <div style={{ fontSize: 12.5, color: 'var(--ink-faint)' }}>{label}</div>
+              </div>
+            ))}
+          </div>
+          <ul style={{ margin: '0 0 14px', paddingInlineStart: 20, fontSize: 14, lineHeight: 1.8 }}>
+            <li>שחקן יחיד: {t['solo-games'] ?? 0} משחקים</li>
+            <li>קבוצות במכשיר אחד: {t['local-games'] ?? 0} משחקים, {t['local-teams'] ?? 0} קבוצות</li>
+            <li>כל קבוצה בטלפון משלה: {t['online-games'] ?? 0} חדרים, {t['online-phones'] ?? 0} טלפונים</li>
+          </ul>
+          <p style={{ fontSize: 13, color: 'var(--ink-faint)', marginBottom: 6 }}>משתתפים ב-14 הימים האחרונים</p>
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 110, direction: 'ltr' }}>
+            {q.last14.map((d) => (
+              <div key={d.date} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }} title={`${d.date}: ${d.count}`}>
+                <span style={{ fontSize: 11, color: 'var(--ink-faint)' }}>{d.count || ''}</span>
+                <div style={{ width: '100%', height: `${(d.count / max) * 70}px`, minHeight: 2, background: 'var(--flame)', borderRadius: 4 }} />
+                <span style={{ fontSize: 10, color: 'var(--ink-faint)' }}>{d.date.slice(8)}</span>
+              </div>
+            ))}
+          </div>
+          <p style={{ fontSize: 12.5, color: 'var(--ink-faint)', marginTop: 10, lineHeight: 1.7 }}>
+            ״משתתף״ הוא שחקן יחיד, קבוצה, או טלפון שהצטרף לחדר. קבוצה של כמה ילדים נספרת פעם אחת. הספירה התחילה כשהוסיפו אותה לאתר, ומשחקים מלפני כן לא נכללים.
+          </p>
+          <button type="button" className="btn" style={{ marginTop: 8 }} onClick={load}>רענון</button>
+        </>
+      )}
+    </Panel>
+  );
+}
+
 export function StatsView() {
   const [s, setS] = useState<Stats | null>(null);
   const [err, setErr] = useState('');
@@ -91,6 +145,7 @@ export function StatsView() {
           </div>
         ))}
       </div>
+      <QuizStatsPanel />
       <Panel title="כניסות ב-14 הימים האחרונים">
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 120, direction: 'ltr' }}>
           {s.last14.map((d) => (
