@@ -37,7 +37,7 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 // אם שם המודל כבר לא קיים (גוגל מחליפה דגמים), מנסים את הבא ברשימה. gemini-flash-latest תמיד מצביע על ה-Flash העדכני.
 // בדקתי: gemini-3.6-flash מגיב תוך כשתי שניות; gemini-flash-latest נתקע, ו-gemini-2.5-flash כבר לא זמין. לכן הסדר הזה.
 // במסלול החינמי המכסה היומית (20 בקשות) היא לכל מודל בנפרד, ולכן כשמודל אחד מתמלא עוברים לבא אחריו.
-const GEMINI_MODELS = [...new Set([process.env.GEMINI_MODEL, 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.7-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-latest'].filter(Boolean))];
+const GEMINI_MODELS = [...new Set([process.env.GEMINI_MODEL, 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.7-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-latest'].filter(Boolean))];
 const geminiBlockedUntil = new Map(); // מודל -> עד מתי לא מנסים אותו (מכסה יומית נגמרה)
 let GEMINI_MODEL = GEMINI_MODELS[0];
 
@@ -360,6 +360,8 @@ app.post('/api/chat', async (req, res) => {
     console.error('chat failed', err);
     if (err?.code === 'daily_quota') return res.status(503).json({ error: 'quota', message: 'ניצוץ הגיע למכסה היומית של השימוש החינמי. הוא יחזור לעבוד מחר, ובינתיים אפשר לחפש במאגר.' });
     if (err?.code === 'queue_full') return res.status(503).json({ error: 'busy', message: 'ניצוץ עמוס כרגע בגלל הרבה שאלות יחד. נסו שוב בעוד דקה.' });
+    // עומס אצל גוגל בכל הדגמים. בלי קוד הודעה מיוחד, כדי שהדפדפן עדיין ינסה שוב פעם אחת בעצמו
+    if (/\b503\b|UNAVAILABLE/.test(String(err?.message))) return res.status(503).json({ error: 'chat_failed', message: 'השרתים של ניצוץ עמוסים כרגע. נסו שוב בעוד דקה או שתיים, ובינתיים אפשר לחפש במאגר.' });
     return res.status(500).json({ error: 'chat_failed', message: 'לא הצלחנו לקבל תשובה כרגע. נסו שוב בעוד רגע.' });
   }
 });
