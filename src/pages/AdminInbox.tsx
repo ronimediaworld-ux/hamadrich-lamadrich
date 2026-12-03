@@ -112,7 +112,16 @@ export function QuizStatsPanel() {
           <p style={{ fontSize: 12.5, color: 'var(--ink-faint)', marginTop: 10, lineHeight: 1.7 }}>
             ״משתתף״ הוא שחקן יחיד, קבוצה, או טלפון שהצטרף לחדר. קבוצה של כמה ילדים נספרת פעם אחת. הספירה התחילה כשהוסיפו אותה לאתר, ומשחקים מלפני כן לא נכללים.
           </p>
-          <button type="button" className="btn" style={{ marginTop: 8 }} onClick={load}>רענון</button>
+          <div style={{ background: 'var(--yellow-tint)', border: '1px solid var(--yellow)', borderRadius: 12, padding: '10px 14px', marginTop: 10, fontSize: 13.5, lineHeight: 1.8 }}>
+            <b>לפני שהתחלנו לספור</b> (שוחזר מיומני השרת, 1.12 עד 3.12 בערב. לא כלול במספרים למעלה):
+            <ul style={{ margin: '4px 0 0', paddingInlineStart: 20 }}>
+              <li>3.12 בערב: 3 משחקים מכמה טלפונים, 38 טלפונים ו-287 תשובות</li>
+              <li>עוד 40 טלפונים הצטרפו לחדר שבסוף לא התחיל</li>
+              <li>241 טעינות של עמוד החידון (כולל רענונים ובדיקות)</li>
+              <li>משחקים במכשיר אחד מאותם ימים לא ניתנים לשחזור</li>
+            </ul>
+          </div>
+          <button type="button" className="btn" style={{ marginTop: 10 }} onClick={load}>רענון</button>
         </>
       )}
     </Panel>

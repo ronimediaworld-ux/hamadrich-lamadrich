@@ -32,8 +32,10 @@ export function registerQuizStats(app, { store, requireAdmin }) {
 
   const stats = {
     open: () => add({ opens: 1 }),
+    // טלפון נספר כשהוא מצטרף לחדר, גם אם המשחק בסוף לא התחיל
+    join: () => add({ 'online-phones': 1 }, 1),
     start(mode, count) {
-      if (mode === 'online') return add({ games: 1, 'online-games': 1, 'online-phones': count }, count);
+      if (mode === 'online') return add({ games: 1, 'online-games': 1 });
       if (mode === 'local') return add({ games: 1, 'local-games': 1, 'local-teams': count }, count);
       return add({ games: 1, 'solo-games': 1 }, 1);
     },

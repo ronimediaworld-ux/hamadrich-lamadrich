@@ -185,6 +185,7 @@ export function registerQuizRoutes(app, { stats } = {}) {
     if (taken.has(name)) { let n = 2; while (taken.has(`${name} ${n}`)) n++; name = `${name} ${n}`; }
     const p = { id: rid(), name, color: COLORS[room.players.size % COLORS.length], score: 0, streak: 0, best: 0, correct: 0, answer: null, joined: Date.now(), last: { ok: null, gain: 0, notes: [], answered: false } };
     room.players.set(p.id, p);
+    stats?.join();
     broadcast(room);
     res.json({ ok: true, pid: p.id });
   });
@@ -215,7 +216,7 @@ export function registerQuizRoutes(app, { stats } = {}) {
     if (!qs) return res.status(400).json({ ok: false, error: 'questions' });
     room.qs = qs;
     room.i = 0;
-    stats?.start('online', room.players.size);
+    stats?.start('online');
     startQuestion(room);
     res.json({ ok: true });
   });
