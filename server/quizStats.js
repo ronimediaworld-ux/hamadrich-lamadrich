@@ -3,6 +3,13 @@
 
 const DAY_DAYS = 14;
 
+// נתוני 1.12 עד 3.12 בערב, ששוחזרו מיומני התעבורה של השרת ומצטרפים לספירה השוטפת.
+// opens כאן הוא מספר טעינות העמוד (כולל רענונים), ו-participants הם טלפונים שהצטרפו לחדרים.
+const HISTORY = {
+  totals: { opens: 241, participants: 78, games: 3, 'online-games': 3, 'online-phones': 78 },
+  days: { '2026-12-03': 78 },
+};
+
 function israelDate(d = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(d);
 }
@@ -62,12 +69,13 @@ export function registerQuizStats(app, { store, requireAdmin }) {
       const last14 = [];
       for (let i = DAY_DAYS - 1; i >= 0; i--) {
         const date = israelDate(new Date(Date.now() - i * 86400000));
-        last14.push({ date, count: Number(days[date] ?? 0) });
+        last14.push({ date, count: Number(days[date] ?? 0) + (HISTORY.days[date] ?? 0) });
       }
       const out = {};
-      for (const k of ['opens', 'participants', 'games', 'finished', 'solo-games', 'local-games', 'local-teams', 'online-games', 'online-phones']) out[k] = Number(totals[k] ?? 0);
+      for (const k of ['opens', 'participants', 'games', 'finished', 'solo-games', 'local-games', 'local-teams', 'online-games', 'online-phones']) out[k] = Number(totals[k] ?? 0) + (HISTORY.totals[k] ?? 0);
       res.setHeader('Cache-Control', 'no-store');
-      return res.json({ totals: out, today: Number(days[israelDate()] ?? 0), last14 });
+      const today = israelDate();
+      return res.json({ totals: out, today: Number(days[today] ?? 0) + (HISTORY.days[today] ?? 0), last14 });
     } catch {
       return res.status(500).json({ error: 'store_failed' });
     }
