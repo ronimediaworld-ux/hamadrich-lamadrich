@@ -18,6 +18,7 @@ import {
   type Conversation,
   type StoredEntry,
 } from '../lib/chatHistory';
+import { formatChatText, plainChatText } from '../lib/chatFormat';
 import type { Activity } from '../data/types';
 
 interface ChatEntry {
@@ -267,7 +268,7 @@ export function AIAssistant() {
                 whiteSpace: 'pre-line',
               }}
             >
-              {en.content}
+              {en.role === 'assistant' ? formatChatText(en.content) : en.content}
             </div>
             {en.faqId && (() => {
               const faq = FAQ.find((f) => f.id === en.faqId);
@@ -286,7 +287,7 @@ export function AIAssistant() {
             })()}
             {en.role === 'assistant' && !en.isError && en.content && !en.faqId && (
               <div style={{ marginTop: 6 }}>
-                <CopyButton variant="mini" text={en.content} label="העתקה" />
+                <CopyButton variant="mini" text={plainChatText(en.content)} label="העתקה" />
               </div>
             )}
             {en.matches && en.matches.length > 0 && (
