@@ -867,3 +867,22 @@ h1, h2, h3, h4 { font-weight: 700; }
 .adm-content-mix i { display: block; height: 100%; }
 .adm-date { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--ink-faint); }
 @media (max-width: 860px) { .adm-cols { grid-template-columns: minmax(0, 1fr); } }
+
+/* מסך קופץ לחנוכה */
+.hanukkah-popup { border: none; padding: 0; background: transparent; width: min(460px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); border-radius: 26px; }
+.hanukkah-popup::backdrop { background: rgba(8, 12, 34, .68); }
+.hanukkah-popup[open] { animation: hanukkah-in .35s ease-out; }
+.hanukkah-popup-body { position: relative; background: linear-gradient(160deg, #26397f, #0d1638 65%); color: #fff6e2; border: 2.5px solid #ffc93c; border-radius: 26px; padding: 28px 20px 16px; text-align: center; display: flex; flex-direction: column; gap: 12px; }
+.hanukkah-popup-kicker { color: #ffc93c; font-weight: 800; font-size: 15px; }
+.hanukkah-popup h2 { font-family: Rubik, sans-serif; font-weight: 800; font-size: 25px; line-height: 1.25; margin: -6px 0 4px; color: #fff6e2; }
+.hanukkah-popup-x { position: absolute; top: 8px; left: 10px; width: 36px; height: 36px; border: none; background: transparent; color: #c9d2f2; font-size: 20px; cursor: pointer; }
+.hanukkah-popup-game { display: flex; align-items: flex-start; gap: 12px; text-align: right; background: rgba(255, 255, 255, .07); border: 2px solid; border-radius: 18px; padding: 14px; color: #fff6e2; }
+.hanukkah-popup-game:hover { background: rgba(255, 255, 255, .13); }
+.hanukkah-popup-icon { font-size: 34px; line-height: 1.1; flex: none; }
+.hanukkah-popup-text { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.hanukkah-popup-text b { font-size: 17px; line-height: 1.35; }
+.hanukkah-popup-text > span { font-size: 14px; line-height: 1.55; color: #c9d2f2; }
+.hanukkah-popup-text em { font-style: normal; font-weight: 800; font-size: 14px; color: #1d1200; border-radius: 999px; padding: 5px 16px; margin-top: 4px; }
+.hanukkah-popup-later { border: none; background: transparent; color: #c9d2f2; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; padding: 6px; }
+@keyframes hanukkah-in { from { transform: translateY(16px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .hanukkah-popup[open] { animation: none; } }
