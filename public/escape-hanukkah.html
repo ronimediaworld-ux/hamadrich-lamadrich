@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>חדר בריחה לחנוכה: מי העלים את פך השמן? | המדריך למדריך</title>
+<meta name="description" content="חדר בריחה לחנוכה לסניף ולכיתה: שמונה מנעולים, שבעה חשודים ונר אחד שהולך ונגמר. משחקים בצוותים, טלפון אחד לכל צוות.">
+<link rel="canonical" href="https://hamadrich-lamadrich.com/escape-hanukkah">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="חדר בריחה לחנוכה: מי העלים את פך השמן?">
+<meta property="og:description" content="חדר בריחה לחנוכה לסניף ולכיתה: שמונה מנעולים, שבעה חשודים ונר אחד שהולך ונגמר. משחקים בצוותים, טלפון אחד לכל צוות.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hamadrich-lamadrich.com/escape-hanukkah">
+<meta property="og:site_name" content="המדריך למדריך">
+<meta property="og:locale" content="he_IL">
+<meta property="og:image" content="https://hamadrich-lamadrich.com/escape-hanukkah-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0d1638">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --night:#0d1638;--panel:#1b2b66;--panel-2:#26397f;--line:#3b54a8;--cream:#fff6e2;--muted:#b9c4ec;
+  --gold:#ffc93c;--flame:#ff8a2a;--blue:#3fb6ff;--green:#3ddc84;--red:#ff5d73;
+  --display:"Secular One","Rubik","Arial Hebrew",Arial,sans-serif;--body:"Rubik","Arial Hebrew",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.55 var(--body);min-height:100vh;
+  background-image:radial-gradient(ellipse at 50% -10%,#2a3f8f 0%,transparent 60%);}
+.wrap{max-width:620px;margin:0 auto;padding:16px 16px 48px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,8vw,2.7rem);line-height:1.15;color:var(--gold);text-align:center}
+h2{font-size:1.45rem}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.brand{display:block;text-align:center;color:var(--muted);text-decoration:none;font-weight:700;font-size:.95rem;margin-bottom:12px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:18px;margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.btn{border:0;border-radius:999px;padding:13px 22px;font-weight:800;font-size:1.05rem;background:var(--gold);color:#2a1a00}
+.btn.alt{background:var(--panel-2);color:var(--cream);border:2px solid var(--line);font-weight:500}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=text]{width:100%;background:var(--night);border:2px solid var(--line);border-radius:14px;padding:12px 14px;text-align:center;font-size:1.2rem}
+.muted{color:var(--muted);font-size:.93rem}
+.center{text-align:center}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.levels button{background:var(--night);border:2px solid var(--line);border-radius:14px;padding:10px;font-weight:700}
+.levels button[aria-pressed=true]{border-color:var(--gold);background:var(--panel-2)}
+details summary{cursor:pointer;font-weight:700}
+details ol{margin:10px 0 0;padding-inline-start:20px}
+/* HUD */
+.hud{position:sticky;top:0;z-index:5;background:var(--night);padding:8px 0;display:flex;align-items:center;gap:12px}
+.candle{width:34px;height:64px;flex:none}
+.clock{font:400 1.9rem/1 var(--display);font-variant-numeric:tabular-nums;direction:ltr}
+.clock.low{color:var(--red)}
+.drop{position:absolute;top:100%;right:44px;background:var(--red);color:#2a0008;border-radius:999px;padding:2px 12px;font-weight:800;direction:ltr;opacity:0;pointer-events:none}
+.drop.go{animation:drop 2.4s ease-out}
+@keyframes drop{0%{opacity:0;transform:translateY(-14px)}12%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(10px)}}
+.locks{display:flex;gap:3px;margin-inline-start:auto}
+.lk{width:22px;height:28px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:800;color:var(--muted)}
+.lk.now{border-color:var(--gold);color:var(--gold)}
+.lk.open{background:var(--green);border-color:var(--green);color:#06351c}
+.riddle{font-size:1.18rem;font-weight:500;white-space:pre-line}
+.code{font:400 1.9rem/1.45 var(--display);letter-spacing:.06em;text-align:center;color:var(--gold);white-space:pre-line}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{min-width:36px;height:40px;border-radius:10px;background:var(--gold);color:#2a1a00;display:grid;place-items:center;font:400 1.4rem var(--display)}
+.pads{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.pad{border:3px solid var(--line);border-radius:14px;padding:12px 4px;background:var(--night);font-weight:800}
+.pad:disabled{opacity:.3;cursor:default}
+.slots{display:flex;justify-content:center;gap:8px;min-height:52px}
+.slot{width:48px;height:52px;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;font-weight:800;font-size:.8rem;color:#0d1638}
+.flash{height:110px;display:grid;place-items:center;background:var(--night);border-radius:14px;font:400 4rem var(--display);color:var(--gold)}
+.msg{min-height:1.5em;font-weight:700;text-align:center;color:var(--red)}
+.msg.good{color:var(--green)}
+.hint{background:var(--night);border:2px dashed var(--line);border-radius:14px;padding:10px 12px}
+.scene{width:100%;height:auto;border-radius:14px;display:block}
+.hold{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.hold i{position:absolute;inset:0;background:rgba(61,220,132,.55);transform:scaleX(0);transform-origin:right}
+.hold span{position:relative}
+.hold.on i{transform:scaleX(1);transition:transform 2s linear}
+.suspects{display:flex;flex-direction:column;gap:8px}
+.sus{display:flex;gap:12px;align-items:flex-start;background:var(--night);border:2px solid var(--line);border-radius:14px;padding:10px 12px;text-align:right;width:100%}
+.sus .face{font-size:1.8rem;line-height:1.2}
+.sus b{display:block}
+button.sus:hover{border-color:var(--gold)}
+.sus.out{opacity:.4;text-decoration:line-through}
+.evidence{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px}
+dialog{background:var(--panel);color:var(--cream);border:3px solid var(--gold);border-radius:20px;max-width:min(92vw,460px);padding:22px;text-align:center}
+dialog::backdrop{background:rgba(5,9,28,.75)}
+dialog p{margin:12px 0 16px;font-size:1.15rem}
+canvas{width:100%;height:auto;border-radius:16px;display:block}
+@media (prefers-reduced-motion:no-preference){
+  .flame{transform-origin:17px 20px;animation:flick 1.6s ease-in-out infinite}
+  @keyframes flick{0%,100%{transform:scale(1)}30%{transform:scale(.9,1.12)}60%{transform:scale(1.05,.93)}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="/">המדריך למדריך</a>
+
+  <!-- פתיחה -->
+  <section id="start">
+    <h1>מי העלים את פך השמן?</h1>
+    <p class="center muted">חדר בריחה לחנוכה</p>
+    <div class="card">
+      <p>מסיבת חנוכה בסניף. ב־18:40, רגע לפני שמדליקים את החנוכייה הגדולה, מגלים שהמדף בארון ריק. <b>פך השמן נעלם.</b></p>
+      <p>שבעה חשודים, שמונה מנעולים כמו שמונה נרות, ונר אחד שהולך ונגמר. יש לכם 40 דקות.</p>
+      <p class="muted">שימו לב: בכל מנעול תקבלו אות. שמרו עליהן.</p>
+    </div>
+    <div class="card">
+      <label for="team"><b>שם הצוות</b></label>
+      <input type="text" id="team" maxlength="20" autocomplete="off" placeholder="למשל: הלהבות">
+      <b>רמה</b>
+      <div class="levels">
+        <button type="button" data-level="young" aria-pressed="true">כיתות ג'-ה'</button>
+        <button type="button" data-level="old" aria-pressed="false">כיתות ו'-ט'</button>
+      </div>
+      <button type="button" class="btn" id="go">מדליקים ומתחילים</button>
+    </div>
+    <div class="card">
+      <details>
+        <summary>למדריך: איך מעבירים?</summary>
+        <ol>
+          <li>מחלקים לצוותים של 4–6 חניכים, טלפון אחד לכל צוות. מתאים לפעולה של כ־45 דקות.</li>
+          <li>כל הצוותים פותחים את הדף ולוחצים "מדליקים ומתחילים" יחד.</li>
+          <li>כדאי שכל חניך יקבל תפקיד: מקליד, זוכר, חושב בקול, ושומר תיק החקירה.</li>
+          <li>במנעול הרביעי יש משימה בגוף. אתם מאשרים אותה בלחיצה ארוכה בטלפון של הצוות.</li>
+          <li>רמז מוריד דקה מהשעון, והאשמה שגויה מורידה שתי דקות.</li>
+          <li>בסוף כל צוות מקבל תעודה עם הזמן שלו. הזמן הקצר ביותר מנצח.</li>
+          <li>אחרי המשחק כדאי לשבת לשתי שאלות שמופיעות בסוף.</li>
+        </ol>
+        <p class="muted" style="margin-top:8px">משחקים בטלפון, לכן מתאים לימי חול ולמוצאי שבת.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- משחק -->
+  <section id="game" hidden>
+    <div class="hud">
+      <svg class="candle" viewBox="0 0 34 64" aria-hidden="true">
+        <g id="wickTop">
+          <path class="flame" d="M17 2c6 8 7 15 0 18-7-3-6-10 0-18z" fill="#ff8a2a"/>
+          <circle cx="17" cy="15" r="3" fill="#ffe28a"/>
+        </g>
+        <rect id="wax" x="10" y="21" width="14" height="40" rx="3" fill="#fff6e2"/>
+        <rect x="5" y="60" width="24" height="4" rx="2" fill="#ffc93c"/>
+      </svg>
+      <div class="clock" id="clock" role="timer">40:00</div>
+      <span class="drop" id="drop" aria-live="polite"></span>
+      <div class="locks" id="locks" aria-label="מנעולים"></div>
+    </div>
+    <div class="card" id="stage"></div>
+    <div class="card">
+      <h2>תיק החקירה</h2>
+      <ul class="evidence" id="evidence"></ul>
+      <div id="letters" class="chips" aria-label="האותיות שנאספו"></div>
+      <details>
+        <summary>החשודים</summary>
+        <div class="suspects" id="suspectList" style="margin-top:10px"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- סיום -->
+  <section id="end" hidden>
+    <h1>התעלומה נפתרה!</h1>
+    <div class="card">
+      <p><b>זה היה עומר.</b></p>
+      <p>"שולמית מהבית ממול נשארה בלי שמן לנרות. כולם היו באמצע הגמר, ולא רציתי להפריע, אז לקחתי את הפך ורצתי."</p>
+      <p>עכשיו דולקת חנוכייה גם בחלון שלה. ועומר מבטיח: בפעם הבאה הוא קודם מספר, ואז כולם באים איתו.</p>
+    </div>
+    <div class="card">
+      <canvas id="cert" width="1080" height="1080" aria-label="תעודת הצוות"></canvas>
+      <button type="button" class="btn" id="share">שליחת התעודה</button>
+      <p class="msg good" id="shareMsg"></p>
+    </div>
+    <div class="card">
+      <h2>רגע לפני שהולכים</h2>
+      <ul class="evidence">
+        <li>מי סביבנו צריך עכשיו קצת אור, ואיך אפשר להביא לו?</li>
+        <li>הכוונה של עומר הייתה טובה. למה בכל זאת כדאי לספר לפני שלוקחים?</li>
+      </ul>
+      <button type="button" class="btn alt" id="again">משחק חדש</button>
+    </div>
+  </section>
+</div>
+
+<dialog id="reveal">
+  <h2 id="revealTitle"></h2>
+  <p id="revealText"></p>
+  <button type="button" class="btn" id="revealOk">ממשיכים</button>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'escape-hanukkah-v2', LIMIT = 40 * 60;
+  var SITE = 'https://hamadrich-lamadrich.com/escape-hanukkah';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var SUSPECTS = [
+    { id: 'noam', face: '🍩', name: 'נועם, אחראי הסופגניות', info: 'כל הערב מכוסה באבקת סוכר. כל דבר שנועם נוגע בו מקבל כתם לבן.' },
+    { id: 'itai', face: '🌀', name: 'איתי, אלוף הסביבונים', info: 'מתחרה הערב בגמר הטורניר, ליד השולחן הגדול.' },
+    { id: 'tamar', face: '🔑', name: 'תמר, רכזת הציוד', info: 'יש לה מפתח לארון. הגיעה הערב בכפכפים.' },
+    { id: 'hila', face: '🎨', name: 'הילה, ציירת השלטים', info: 'ימנית, והיד הימנית שלה בגבס. היא לא מצליחה לכתוב.' },
+    { id: 'shira', face: '🎥', name: 'שירה, אחראית הצילום', info: 'מצלמת את המסיבה. המצלמה לא יוצאת לה מהיד.' },
+    { id: 'yonatan', face: '🚪', name: 'יונתן, שומר השער', info: 'התנדב לשמור הערב בשער הכניסה.' },
+    { id: 'omer', face: '🎒', name: 'עומר, מדריך חדש', info: 'שקט ואוהב לעזור. תמיד מגיע ראשון ומסדר כיסאות.' }
+  ];
+
+  // ראיה ואות אחרי כל מנעול. חלק מהראיות לא מזכות אף אחד לבד, וצריך לחבר ביניהן.
+  var CLUES = [
+    { letter: 'מ', text: 'על המדף, בדיוק איפה שעמד הפך, אין אפילו גרגיר של אבקת סוכר.' },
+    { letter: 'ל', text: 'הפך נעלם בין 18:25 ל־18:35.' },
+    { letter: 'ב', text: 'מי שהתחרו בגמר ישבו ליד השולחן הגדול מ־18:00 עד 19:00, ולא קמו לרגע.' },
+    { letter: 'ו', text: 'ליד הארון נשארה טביעת בוץ של נעל ספורט.' },
+    { letter: 'ת', text: 'על המדף מחכה פתק בכתב יד ישר ומסודר: "אחזיר מחר".' },
+    { letter: 'מ', text: 'בין 18:20 ל־18:40 צולם סרטון רצוף מהחצר, רחוק מהארון. אחראית הצילום צילמה אותו בעצמה, בלי לעצור אפילו פעם.' },
+    { letter: 'י', text: 'ב־18:33 מי ששמר בשער ראה דמות רצה החוצה עם משהו קטן ביד, וקרא: "לאן רצים?"' },
+    { letter: '', text: 'סידרתם את האותיות! בבית ממול דולקת פתאום חנוכייה שלא הייתה שם קודם.' }
+  ];
+
+  var COLORS = { R: ['אדום', '#ff5d73'], B: ['כחול', '#3fb6ff'], G: ['ירוק', '#3ddc84'], Y: ['צהוב', '#ffc93c'], W: ['לבן', '#fff6e2'] };
+  var ABC = 'אבגדהוזחטיכלמנסעפצקרשת';
+  function plain(w) { var f = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' }; return w.replace(/[ךםןףץ]/g, function (c) { return f[c]; }); }
+  function encode(text, fn, sep) {
+    return plain(text).split(' ').map(function (w) { return w.split('').map(function (c) { return fn(ABC.indexOf(c)); }).join(sep); }).join('\n');
+  }
+  var META = { title: 'מנעול 8: האותיות', meta: true, answers: ['בית ממול'], q: 'אספתם שבע אותיות. סדרו אותן לשתי מילים, ותגלו איפה הפך עכשיו.' };
+
+  var LOCKS = {
+    young: [
+      { title: 'מנעול 1: שלוש חידות, מילה אחת', q: 'פתרו את שלוש החידות. האות הראשונה של כל תשובה, לפי הסדר, פותחת את המנעול.\n\n1. מדליקים בעזרתו את כל שאר הנרות.\n2. עמדה בבית המקדש, והיו לה שבעה קנים.\n3. דק, יש לו פתילה, ובכל לילה מוסיפים עוד אחד.', answers: ['שמן'], hint: 'התשובה הראשונה: שמש.' },
+      { title: 'מנעול 2: צופן', q: 'כל מספר הוא אות לפי הסדר באלף־בית (1=א, 2=ב...). כל שורה היא מילה. מה כתוב?', code: encode('נס גדול', function (i) { return i + 1; }, ' · '), answers: ['נס גדול'], hint: 'י=10, כ=11, ל=12, מ=13, נ=14, ס=15.' },
+      { title: 'מנעול 3: התמונה', q: 'הקוד בן שלוש ספרות, לפי הסדר:\n1. כמה סביבונים יש בחדר?\n2. כמה סופגניות בלי ריבה?\n3. כמה נרות בחנוכייה עדיין לא דולקים?', scene: true, answers: ['525'], numeric: true, hint: 'בחנוכייה יש תשעה נרות. חפשו סביבונים גם על אדן החלון.' },
+      { title: 'מנעול 4: משימה', task: true, q: 'בנו חנוכייה אנושית: שמונה נרות ושמש גבוה מכולם, בלי לדבר!\nמעט אנשים? משתמשים גם בידיים ובאצבעות. כל הצוות משתתף.' },
+      { title: 'מנעול 5: סדר הנרות', order: 'RBGY', q: 'לחצו על הנרות לפי הסדר, מימין לשמאל.\n\n• הכחול לא עומד בקצה.\n• הירוק צמוד לאדום, משמאל לו.\n• הצהוב איפשהו מימין לכחול.', answers: ['YBRG'], hint: 'הנר הימני ביותר הוא הצהוב.' },
+      { title: 'מנעול 6: זיכרון צוותי', memory: 'גנפהנג', q: 'שש אותיות מהסביבון יופיעו אחת־אחת. תזכרו אותן לפי הסדר. כדאי להתחלק: מי זוכר מה?' },
+      { title: 'מנעול 7: חשבון נרות', q: 'כמה נרות מדליקים בכל שמונת ימי חנוכה ביחד, בלי לספור את השמש?', answers: ['36'], numeric: true, hint: 'חברו את המספרים מ־1 עד 8.' },
+      META
+    ],
+    old: [
+      { title: 'מנעול 1: ארבע חידות, מילה אחת', q: 'פתרו את ארבע החידות. האות הראשונה של כל תשובה, לפי הסדר, פותחת את המנעול.\n\n1. העיר שבה התחיל המרד של מתתיהו.\n2. למנורת המקדש היו שבעה כאלה.\n3. כך קוראים לסביבון ביידיש.\n4. מדליק את כולם, ולא סופרים אותו.', answers: ['מקדש'], hint: 'התשובה הראשונה: מודיעין.' },
+      { title: 'מנעול 2: צופן', q: 'ההודעה כתובה באתב"ש: א מתחלפת ב־ת, ב ב־ש, וכן הלאה. כל שורה היא מילה. מה כתוב?', code: encode('נס גדול היה פה', function (i) { return ABC[21 - i]; }, ' '), answers: ['נס גדול היה פה'], hint: 'הזוגות: א־ת, ב־ש, ג־ר, ד־ק, ה־צ, ו־פ, ז־ע, ח־ס, ט־נ, י־מ, כ־ל.' },
+      { title: 'מנעול 3: התמונה', q: 'הקוד בן ארבע ספרות, לפי הסדר:\n1. כמה סביבונים שאינם כחולים?\n2. כמה סופגניות עם ריבה נמצאות על השולחן הגדול?\n3. כמה זגוגיות יש בחלון, כפול כמה נרות דולקים? (ספרה אחרונה בלבד)\n4. כמה נרות לא דולקים?', scene: true, answers: ['2365'], numeric: true, hint: 'בשאלה 3: 4 זגוגיות כפול 4 נרות דולקים, והספרה האחרונה.' },
+      { title: 'מנעול 4: משימה', task: true, q: 'בנו חנוכייה אנושית: שמונה נרות ושמש, בלי לדבר ובעיניים עצומות!\nמעט אנשים? משתמשים גם בידיים ובאצבעות. אחד נשאר עם עיניים פקוחות לבטיחות.' },
+      { title: 'מנעול 5: סדר הנרות', order: 'RBGYW', q: 'לחצו על הנרות לפי הסדר, מימין לשמאל.\n\n• הירוק צמוד לאדום, משמאל לו.\n• בין הלבן לצהוב יש בדיוק נר אחד.\n• הצהוב איפשהו מימין לכחול.\n• הצהוב לא עומד בקצה.', answers: ['RGYBW'], hint: 'הנר הימני ביותר הוא האדום.' },
+      { title: 'מנעול 6: זיכרון צוותי', memory: 'הפנגגהנפג', q: 'תשע אותיות מהסביבון יופיעו אחת־אחת. תזכרו אותן לפי הסדר. כדאי להתחלק: מי זוכר מה?' },
+      { title: 'מנעול 7: גימטריה', q: 'חשבו את הגימטריה של ארבע האותיות שעל הסביבון בארץ ישראל, והחסירו ממנה את מספר כל הנרות שמדליקים בשמונת ימי חנוכה, כולל שמש בכל לילה.', answers: ['94'], numeric: true, hint: 'האותיות: נ, ג, ה, פ. הנרות: 2 בלילה הראשון, 9 בלילה השמיני.' },
+      META
+    ]
+  };
+
+  var state = null, level = 'young', timer = null;
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* פרטיות מחמירה: ממשיכים בלי שמירה */ } }
+  function clear() { try { localStorage.removeItem(KEY); } catch (e) { /* אין מה לנקות */ } }
+
+  function elapsed() { return Math.floor(((state.endAt || Date.now()) - state.startAt) / 1000) + state.penalty; }
+  function mmss(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+
+  function tick() {
+    var left = Math.max(0, LIMIT - elapsed());
+    $('clock').textContent = mmss(left);
+    $('clock').classList.toggle('low', left < 180);
+    var h = 40 * left / LIMIT;
+    $('wax').setAttribute('height', Math.max(2, h));
+    $('wax').setAttribute('y', 61 - Math.max(2, h));
+    $('wickTop').setAttribute('transform', 'translate(0 ' + (40 - Math.max(2, h)) + ')');
+    $('wickTop').style.display = left ? '' : 'none';
+  }
+
+  // כל קנס יורד מהשעון, ומוצג לרגע כדי שהצוות יראה את זה
+  function penalize(sec) {
+    state.penalty += sec;
+    save();
+    tick();
+    var d = $('drop');
+    d.textContent = '-' + mmss(sec);
+    d.classList.remove('go');
+    void d.offsetWidth;
+    d.classList.add('go');
+  }
+
+  function show(id) { ['start', 'game', 'end'].forEach(function (s) { $(s).hidden = s !== id; }); }
+
+  function norm(v) {
+    var finals = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+    return v.replace(/[֑-ׇ\s"'׳״.,!?־-]/g, '').replace(/[ךםןףץ]/g, function (c) { return finals[c]; });
+  }
+  function matches(input, answers) {
+    var v = norm(input);
+    return answers.some(function (a) { var n = norm(a); return v === n || v === 'ה' + n; });
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  // ---------- התמונה של מנעול 3 ----------
+  function dreidel(x, y, color) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><rect x="-3" y="-22" width="6" height="10" fill="#c9965a"/>' +
+      '<path d="M-14 -12H14V10L0 24L-14 10Z" fill="' + color + '" stroke="#0d1638" stroke-width="2"/>' +
+      '<text y="6" text-anchor="middle" font-size="15" font-weight="700" fill="#0d1638">נ</text></g>';
+  }
+  function donut(x, y, jam) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><ellipse rx="19" ry="15" fill="#d99a4e" stroke="#8a5a22" stroke-width="2"/>' +
+      '<ellipse cy="-5" rx="12" ry="6" fill="#fff6e2"/>' + (jam ? '<circle cy="-8" r="6" fill="#e0304a"/>' : '') + '</g>';
+  }
+  function scene() {
+    var s = '<svg class="scene" viewBox="0 0 400 300" role="img" aria-label="חדר עם חנוכייה, סביבונים וסופגניות">' +
+      '<rect width="400" height="300" fill="#5b4a86"/><rect y="232" width="400" height="68" fill="#7a5236"/>' +
+      '<rect x="22" y="22" width="150" height="112" rx="6" fill="#101c4a" stroke="#e8d4a8" stroke-width="6"/>' +
+      '<path d="M97 22V134M22 78H172" stroke="#e8d4a8" stroke-width="4"/><rect x="12" y="134" width="170" height="10" fill="#e8d4a8"/>';
+    // חנוכייה: שמונה קנים, שלושת הימניים דולקים, והשמש
+    s += '<g fill="#ffc93c"><rect x="212" y="112" width="166" height="7" rx="3"/><rect x="291" y="112" width="8" height="30"/><rect x="262" y="142" width="66" height="7" rx="3"/></g>';
+    var xs = [216, 234, 252, 270, 320, 338, 356, 374];
+    xs.forEach(function (x, i) {
+      s += '<rect x="' + (x - 3) + '" y="88" width="6" height="24" fill="#fff6e2"/>';
+      if (i >= 5) s += '<path d="M' + x + ' 70c6 8 5 14 0 16-5-2-6-8 0-16z" fill="#ff8a2a"/>';
+    });
+    s += '<rect x="292" y="68" width="6" height="44" fill="#fff6e2"/><path d="M295 50c6 8 5 14 0 16-5-2-6-8 0-16z" fill="#ff8a2a"/>';
+    // שולחן
+    s += '<rect x="86" y="190" width="230" height="12" rx="4" fill="#c9965a"/><path d="M104 202V262M298 202V262" stroke="#c9965a" stroke-width="9"/>';
+    // שש סופגניות (ארבע עם ריבה)
+    s += donut(118, 175, true) + donut(164, 175, false) + donut(210, 175, true) + donut(256, 175, true) + donut(200, 255, false) + donut(352, 178, true);
+    s += '<rect x="328" y="192" width="48" height="8" rx="3" fill="#c9965a"/>';
+    // חמישה סביבונים (שלושה כחולים)
+    s += dreidel(48, 108, '#3fb6ff') + dreidel(46, 260, '#ffc93c') + dreidel(146, 262, '#3fb6ff') + dreidel(258, 262, '#3ddc84') + dreidel(356, 258, '#3fb6ff');
+    return s + '</svg>';
+  }
+
+  // ---------- ציור המסך ----------
+  function renderFile() {
+    var ev = $('evidence');
+    ev.textContent = '';
+    if (!state.step) ev.appendChild(el('li', 'muted', 'עדיין אין ראיות. פותחים את המנעול הראשון.'));
+    CLUES.slice(0, state.step).forEach(function (c) { ev.appendChild(el('li', '', c.text)); });
+    var letters = $('letters');
+    letters.textContent = '';
+    CLUES.slice(0, state.step).forEach(function (c) { if (c.letter) letters.appendChild(el('span', 'chip', c.letter)); });
+    var list = $('suspectList');
+    list.textContent = '';
+    SUSPECTS.forEach(function (s) { list.appendChild(suspectCard(s, 'div')); });
+  }
+
+  function suspectCard(s, tag) {
+    var c = el(tag, 'sus');
+    c.appendChild(el('span', 'face', s.face));
+    var body = el('span');
+    body.appendChild(el('b', '', s.name));
+    body.appendChild(el('span', 'muted', s.info));
+    c.appendChild(body);
+    return c;
+  }
+
+  function renderLocks() {
+    var box = $('locks');
+    box.textContent = '';
+    for (var i = 0; i < 8; i++) {
+      box.appendChild(el('span', 'lk' + (i < state.step ? ' open' : i === state.step ? ' now' : ''), i < state.step ? '✓' : String(i + 1)));
+    }
+  }
+
+  function render() {
+    renderLocks();
+    renderFile();
+    var stage = $('stage');
+    stage.textContent = '';
+    if (state.step >= 8) { renderAccuse(stage); return; }
+    var lock = LOCKS[state.level][state.step];
+    stage.appendChild(el('h2', '', lock.title));
+    stage.appendChild(el('p', 'riddle', lock.q));
+    if (lock.code) stage.appendChild(el('div', 'code', lock.code));
+    if (lock.scene) { var holder = el('div'); holder.innerHTML = scene(); stage.appendChild(holder); }
+    if (lock.task) { renderTask(stage); return; }
+    if (lock.memory) { renderMemory(stage, lock); return; }
+    if (lock.order) { renderOrder(stage, lock); return; }
+    if (lock.meta) {
+      var chips = el('div', 'chips');
+      CLUES.forEach(function (c) { if (c.letter) chips.appendChild(el('span', 'chip', c.letter)); });
+      stage.appendChild(chips);
+      lock.hint = state.level === 'old'
+        ? 'שתי מילים: הראשונה היא מקום שגרים בו, והשנייה אומרת איפה הוא נמצא ביחס לסניף.'
+        : 'המילה הראשונה היא "בית".';
+    }
+
+    var form = el('form');
+    form.style.cssText = 'display:flex;flex-direction:column;gap:10px';
+    var input = el('input');
+    input.type = 'text';
+    input.autocomplete = 'off';
+    input.setAttribute('aria-label', 'התשובה');
+    input.placeholder = lock.numeric ? 'הקלידו את הקוד' : 'הקלידו את המילה';
+    if (lock.numeric) input.inputMode = 'numeric';
+    var open = el('button', 'btn', 'פותחים את המנעול');
+    open.type = 'submit';
+    var msg = el('p', 'msg');
+    msg.setAttribute('aria-live', 'polite');
+    var hintBtn = el('button', 'btn alt', 'רמז (יורדת דקה מהשעון)');
+    hintBtn.type = 'button';
+    var hint = el('p', 'hint', lock.hint);
+    hint.hidden = state.hints.indexOf(state.step) < 0;
+    hintBtn.hidden = !hint.hidden;
+    hintBtn.onclick = function () {
+      state.hints.push(state.step);
+      penalize(60);
+      hint.hidden = false;
+      hintBtn.hidden = true;
+    };
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      if (matches(input.value, lock.answers)) openLock();
+      else msg.textContent = 'המנעול לא זז. נסו שוב!';
+    };
+    [input, open, msg].forEach(function (n) { form.appendChild(n); });
+    stage.appendChild(form);
+    stage.appendChild(hintBtn);
+    stage.appendChild(hint);
+  }
+
+  function addHint(stage, text) {
+    var used = state.hints.indexOf(state.step) >= 0;
+    var btn = el('button', 'btn alt', 'רמז (יורדת דקה מהשעון)');
+    var hint = el('p', 'hint', text);
+    btn.type = 'button';
+    btn.hidden = used;
+    hint.hidden = !used;
+    btn.onclick = function () {
+      state.hints.push(state.step);
+      penalize(60);
+      hint.hidden = false;
+      btn.hidden = true;
+    };
+    stage.appendChild(btn);
+    stage.appendChild(hint);
+  }
+
+  // סדר הנרות: הלחיצה הראשונה היא הנר הימני
+  function renderOrder(stage, lock) {
+    var picked = '';
+    var slots = el('div', 'slots'), pads = el('div', 'pads'), msg = el('p', 'msg');
+    var reset = el('button', 'btn alt', 'מתחילים את הסדר מחדש');
+    reset.type = 'button';
+    msg.setAttribute('aria-live', 'polite');
+    function draw() {
+      slots.textContent = '';
+      lock.order.split('').forEach(function (_, i) {
+        var s = el('span', 'slot', picked[i] ? COLORS[picked[i]][0] : '');
+        if (picked[i]) { s.style.background = COLORS[picked[i]][1]; s.style.borderStyle = 'solid'; }
+        slots.appendChild(s);
+      });
+      Array.prototype.forEach.call(pads.children, function (b) { b.disabled = picked.indexOf(b.dataset.c) >= 0; });
+    }
+    lock.order.split('').forEach(function (c) {
+      var b = el('button', 'pad', '🕯️ ' + COLORS[c][0]);
+      b.type = 'button';
+      b.dataset.c = c;
+      b.style.borderColor = COLORS[c][1];
+      b.onclick = function () {
+        picked += c;
+        msg.textContent = '';
+        if (picked.length === lock.order.length) {
+          if (picked === lock.answers[0]) { openLock(); return; }
+          msg.textContent = 'הסדר לא נכון. קראו שוב את הרמזים!';
+          picked = '';
+        }
+        draw();
+      };
+      pads.appendChild(b);
+    });
+    reset.onclick = function () { picked = ''; msg.textContent = ''; draw(); };
+    [slots, pads, msg, reset].forEach(function (n) { stage.appendChild(n); });
+    draw();
+    addHint(stage, lock.hint);
+  }
+
+  // זיכרון: הרצף מוצג פעם אחת בחינם, כל צפייה נוספת עולה חצי דקה
+  function renderMemory(stage, lock) {
+    var screen = el('div', 'flash', '?'), msg = el('p', 'msg'), slots = el('div', 'chips'), pads = el('div', 'pads');
+    var seen = state.seen === state.step;
+    var play = el('button', 'btn', seen ? 'עוד פעם (יורדות 30 שניות)' : 'הציגו את הרצף');
+    var picked = '';
+    play.type = 'button';
+    msg.setAttribute('aria-live', 'polite');
+    function draw() {
+      slots.textContent = '';
+      picked.split('').forEach(function (c) { slots.appendChild(el('span', 'chip', c)); });
+    }
+    function lockPads(off) { Array.prototype.forEach.call(pads.children, function (b) { b.disabled = off; }); }
+    'נגהפ'.split('').forEach(function (c) {
+      var b = el('button', 'pad', c);
+      b.type = 'button';
+      b.onclick = function () {
+        picked += c;
+        if (lock.memory.indexOf(picked) !== 0) { msg.textContent = 'טעות! מתחילים את הרצף מההתחלה.'; picked = ''; }
+        else msg.textContent = '';
+        draw();
+        if (picked === lock.memory) openLock();
+      };
+      pads.appendChild(b);
+    });
+    play.onclick = function () {
+      if (state.seen === state.step) penalize(30);
+      state.seen = state.step;
+      save();
+      play.disabled = true;
+      lockPads(true);
+      picked = '';
+      draw();
+      msg.textContent = '';
+      var i = 0;
+      (function next() {
+        if (!screen.isConnected) return;
+        screen.textContent = '';
+        if (i >= lock.memory.length) {
+          screen.textContent = '?';
+          play.disabled = false;
+          play.textContent = 'עוד פעם (יורדות 30 שניות)';
+          lockPads(false);
+          return;
+        }
+        setTimeout(function () { screen.textContent = lock.memory[i]; i += 1; setTimeout(next, 850); }, 200);
+      })();
+    };
+    [screen, play, slots, pads, msg].forEach(function (n) { stage.appendChild(n); });
+    lockPads(!seen);
+  }
+
+  function renderTask(stage) {
+    var b = el('button', 'btn hold');
+    b.type = 'button';
+    b.appendChild(el('i'));
+    b.appendChild(el('span', '', 'למדריך: לחיצה ארוכה לאישור'));
+    var wait = null;
+    function start(e) {
+      if (e && e.repeat) return;
+      stop();
+      b.classList.add('on');
+      wait = setTimeout(openLock, 2000);
+    }
+    function stop() { clearTimeout(wait); b.classList.remove('on'); }
+    b.addEventListener('pointerdown', start);
+    ['pointerup', 'pointerleave', 'pointercancel', 'keyup', 'blur'].forEach(function (t) { b.addEventListener(t, stop); });
+    b.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); start(e); } });
+    b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    stage.appendChild(b);
+  }
+
+  function openLock() {
+    var clue = CLUES[state.step];
+    state.step += 1;
+    save();
+    $('revealTitle').textContent = state.step < 8 ? '🔓 המנעול נפתח!' : '🔓 המנעול האחרון נפתח!';
+    $('revealText').textContent = clue.letter ? 'ראיה חדשה: ' + clue.text + ' קיבלתם את האות ' + clue.letter + '.' : clue.text;
+    render();
+    $('reveal').showModal();
+  }
+
+  function renderAccuse(stage) {
+    stage.appendChild(el('h2', '', 'מי לקח את הפך?'));
+    stage.appendChild(el('p', '', 'עברו על הראיות מול החשודים, תחליטו יחד ולחצו. טעות מורידה שתי דקות מהשעון.'));
+    var msg = el('p', 'msg');
+    msg.setAttribute('aria-live', 'polite');
+    var list = el('div', 'suspects');
+    SUSPECTS.forEach(function (s) {
+      var c = suspectCard(s, 'button');
+      c.type = 'button';
+      c.onclick = function () {
+        if (s.id === 'omer') { finish(); return; }
+        penalize(120);
+        c.classList.add('out');
+        c.disabled = true;
+        msg.textContent = 'הראיות לא מתאימות. בדקו שוב!';
+      };
+      list.appendChild(c);
+    });
+    stage.appendChild(list);
+    stage.appendChild(msg);
+  }
+
+  // ---------- סיום ותעודה ----------
+  function finish() {
+    state.endAt = Date.now();
+    save();
+    showEnd();
+  }
+
+  function showEnd() {
+    clearInterval(timer);
+    show('end');
+    window.scrollTo(0, 0);
+    drawCert();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCert);
+  }
+
+  function drawCert() {
+    var c = $('cert').getContext('2d');
+    var g = c.createLinearGradient(0, 0, 0, 1080);
+    g.addColorStop(0, '#2a3f8f');
+    g.addColorStop(1, '#0d1638');
+    c.fillStyle = g;
+    c.fillRect(0, 0, 1080, 1080);
+    c.strokeStyle = '#ffc93c';
+    c.lineWidth = 12;
+    c.strokeRect(40, 40, 1000, 1000);
+    c.direction = 'rtl';
+    c.textAlign = 'center';
+    function line(text, y, size, color, bold) {
+      c.fillStyle = color;
+      c.font = (bold ? '800 ' : '400 ') + size + 'px Rubik, Arial';
+      c.fillText(text, 540, y, 920);
+    }
+    line('🕯️', 210, 130, '#fff6e2');
+    line('פתרנו את תעלומת פך השמן!', 360, 62, '#ffc93c', true);
+    line('צוות', 470, 44, '#b9c4ec');
+    line(state.team, 580, 96, '#fff6e2', true);
+    line(mmss(elapsed()), 760, 150, '#3ddc84', true);
+    line(elapsed() <= LIMIT ? 'לפני שהנר כבה' : 'גם כשהנר כבה, לא ויתרנו', 850, 44, '#fff6e2');
+    line('המדריך למדריך · hamadrich-lamadrich.com', 980, 34, '#b9c4ec');
+  }
+
+  function shareText() { return 'צוות ' + state.team + ' פתר את תעלומת פך השמן ב־' + mmss(elapsed()) + '! תצליחו יותר מהר? ' + SITE; }
+
+  $('share').onclick = function () {
+    $('cert').toBlob(function (blob) {
+      var file = new File([blob], 'teuda.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], text: shareText() }).catch(function () { /* המשתמש ביטל */ });
+        return;
+      }
+      window.open('https://wa.me/?text=' + encodeURIComponent(shareText()), '_blank', 'noopener');
+      $('shareMsg').textContent = 'נפתח ווטסאפ עם הודעה. את התמונה אפשר לצלם מהמסך.';
+    });
+  };
+
+  // ---------- התחלה ----------
+  function startGame() {
+    show('game');
+    window.scrollTo(0, 0);
+    render();
+    tick();
+    clearInterval(timer);
+    timer = setInterval(tick, 500);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-level]'), function (b) {
+    b.onclick = function () {
+      level = b.getAttribute('data-level');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-level]'), function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+    };
+  });
+  $('go').onclick = function () {
+    state = { team: $('team').value.trim() || 'הלהבות', level: level, startAt: Date.now(), penalty: 0, step: 0, hints: [], endAt: 0 };
+    save();
+    startGame();
+  };
+  $('revealOk').onclick = function () { $('reveal').close(); window.scrollTo(0, 0); };
+  $('again').onclick = function () { clear(); state = null; $('team').value = ''; show('start'); window.scrollTo(0, 0); };
+
+  state = load();
+  if (state && LOCKS[state.level]) { if (state.endAt) showEnd(); else startGame(); }
+})();
+</script>
+</body>
+</html>

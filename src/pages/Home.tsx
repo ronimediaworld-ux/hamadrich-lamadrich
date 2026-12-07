@@ -16,6 +16,7 @@ import { CountUp } from '../components/CountUp';
 import { SubscribeBox } from '../components/SubscribeBox';
 import { WhatsNewHome } from '../components/WhatsNewHome';
 import { WhiteNightPromo } from '../components/WhiteNightPromo';
+import { EscapeRoomPromo } from '../components/EscapeRoomPromo';
 import { HanukkahQuizPromo } from '../components/HanukkahQuizPromo';
 import { SEVEN_BONUS, SEVEN_PARTS } from '../data/sevenParts';
 import { readings } from '../data/readings';
@@ -153,6 +154,7 @@ export function Home() {
       </div>
       </section>
 
+      <EscapeRoomPromo />
       <HanukkahQuizPromo />
 
       {/* STATS */}

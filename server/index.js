@@ -384,6 +384,8 @@ if (process.env.NODE_ENV === 'production') {
   app.use(express.static(distPath, { index: false }));
   // חידון חנוכה: עמוד עצמאי (קובץ אחד), נגיש בכתובת נקייה ונוח להפצה
   app.get(['/hanukkah-quiz', '/hanukkah-quiz/'], (req, res) => res.sendFile(path.join(distPath, 'hanukkah-quiz.html')));
+  // חדר בריחה לחנוכה: גם הוא עמוד עצמאי
+  app.get(['/escape-hanukkah', '/escape-hanukkah/'], (req, res) => res.sendFile(path.join(distPath, 'escape-hanukkah.html')));
   registerSeoRoutes(app, path.join(__dirname, '..'), distPath, process.env.SITE_URL);
 }
 

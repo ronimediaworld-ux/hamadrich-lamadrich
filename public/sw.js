@@ -2,6 +2,8 @@
 // דפים — רשת קודם (עם גיבוי מהמטמון); קבצי האתר — מהמטמון ומתעדכנים ברקע. קריאות API אף פעם לא נשמרות.
 const CACHE = 'hlm-v1';
 const SHELL = ['/', '/manifest.webmanifest', '/favicon.svg', '/icon-192.png'];
+// עמודי משחק שהם קובץ עצמאי, ולא חלק מהאפליקציה
+const STANDALONE = ['/hanukkah-quiz', '/escape-hanukkah'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -19,12 +21,14 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin')) return;
 
   if (req.mode === 'navigate') {
+    const path = url.pathname.replace(/\/$/, '');
+    const key = STANDALONE.includes(path) ? path : '/';
     e.respondWith(
       fetch(req).then((res) => {
         const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put('/', copy));
+        if (res.ok) caches.open(CACHE).then((c) => c.put(key, copy));
         return res;
-      }).catch(() => caches.match('/')),
+      }).catch(() => caches.match(key).then((hit) => hit || caches.match('/'))),
     );
     return;
   }

@@ -25,6 +25,7 @@ const NAV: NavEntry[] = [
       { to: '/category/games', label: 'משחקים', desc: 'קרחונים, אמון וגיבוש' },
       { to: '/category/methods', label: 'מתודות', desc: 'כלים לשילוב בכל פעולה' },
       { to: '/videos', label: 'סרטונים', desc: 'סדרת הרשת של המדריך למדריך' },
+      { to: '/escape-hanukkah', label: 'חדר בריחה לחנוכה', desc: 'מי העלים את פך השמן? משחק בצוותים', external: true },
       { to: '/hanukkah-quiz', label: 'חידון חנוכה', desc: 'משחק אינטראקטיבי לכיתה ולקבוצה', external: true },
     ],
   },
