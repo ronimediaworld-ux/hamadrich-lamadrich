@@ -225,7 +225,7 @@ canvas{width:100%;height:auto;border-radius:16px;display:block}
     { letter: 'ת', text: 'על המדף מחכה פתק בכתב יד ישר ומסודר: "אחזיר מחר".' },
     { letter: 'מ', text: 'בין 18:20 ל־18:40 צולם סרטון רצוף מהחצר, רחוק מהארון. אחראית הצילום צילמה אותו בעצמה, בלי לעצור אפילו פעם.' },
     { letter: 'י', text: 'ב־18:33 מי ששמר בשער ראה דמות רצה החוצה עם משהו קטן ביד, וקרא: "לאן רצים?"' },
-    { letter: '', text: 'סידרתם את האותיות! בבית ממול דולקת פתאום חנוכייה שלא הייתה שם קודם.' }
+    { letter: '', text: 'סידרתם את האותיות: מול ביתם! בבית שממול דולקת פתאום חנוכייה שלא הייתה שם קודם.' }
   ];
 
   var COLORS = { R: ['אדום', '#ff5d73'], B: ['כחול', '#3fb6ff'], G: ['ירוק', '#3ddc84'], Y: ['צהוב', '#ffc93c'], W: ['לבן', '#fff6e2'] };
@@ -234,7 +234,7 @@ canvas{width:100%;height:auto;border-radius:16px;display:block}
   function encode(text, fn, sep) {
     return plain(text).split(' ').map(function (w) { return w.split('').map(function (c) { return fn(ABC.indexOf(c)); }).join(sep); }).join('\n');
   }
-  var META = { title: 'מנעול 8: האותיות', meta: true, answers: ['בית ממול'], q: 'אספתם שבע אותיות. סדרו אותן לשתי מילים, ותגלו איפה הפך עכשיו.' };
+  var META = { title: 'מנעול 8: האותיות', meta: true, answers: ['מול ביתם', 'בית ממול'], q: 'אספתם שבע אותיות. סדרו אותן לשתי מילים, ותגלו איפה הפך עכשיו.' };
 
   var LOCKS = {
     young: [
@@ -397,8 +397,8 @@ canvas{width:100%;height:auto;border-radius:16px;display:block}
       CLUES.forEach(function (c) { if (c.letter) chips.appendChild(el('span', 'chip', c.letter)); });
       stage.appendChild(chips);
       lock.hint = state.level === 'old'
-        ? 'שתי מילים: הראשונה היא מקום שגרים בו, והשנייה אומרת איפה הוא נמצא ביחס לסניף.'
-        : 'המילה הראשונה היא "בית".';
+        ? 'שתי מילים: הראשונה אומרת איפה (ההפך מ"מאחורי"), והשנייה היא המקום שבו גרים, בתוספת "שלהם".'
+        : 'המילה הראשונה היא "מול".';
     }
 
     var form = el('form');
