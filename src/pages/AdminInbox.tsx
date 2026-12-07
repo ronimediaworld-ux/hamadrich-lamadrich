@@ -71,6 +71,53 @@ interface QuizStats {
   last14: { date: string; count: number }[];
 }
 
+export function EscapeStatsPanel() {
+  const [e, setE] = useState<QuizStats | null>(null);
+  const [err, setErr] = useState(false);
+  const load = useCallback(() => {
+    fetch('/api/admin/escape-stats').then(async (r) => { if (!r.ok) throw new Error(); setE(await r.json()); setErr(false); }).catch(() => setErr(true));
+  }, []);
+  useEffect(load, [load]);
+  const t = e?.totals ?? {};
+  const max = Math.max(1, ...(e?.last14 ?? []).map((d) => d.count));
+  return (
+    <Panel title="🔐 חדר הבריחה לחנוכה">
+      {err && <p style={{ color: 'var(--flame-ink)', fontSize: 14 }}>לא הצלחנו לטעון את נתוני חדר הבריחה.</p>}
+      {!err && !e && <p style={{ color: 'var(--ink-faint)', fontSize: 14 }}>טוען...</p>}
+      {!err && e && (
+        <>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 10, marginBottom: 14 }}>
+            {[['כניסות (סה״כ)', t.opens], ['כניסות היום', e.today], ['צוותים שהתחילו', t.starts], ['צוותים שפתרו', t.finished]].map(([label, n]) => (
+              <div key={String(label)} style={{ border: '1px solid var(--line)', borderRadius: 12, padding: '10px 12px', textAlign: 'center' }}>
+                <div style={{ fontSize: 24, fontWeight: 800, color: 'var(--flame-ink)' }}>{Number(n ?? 0).toLocaleString('he-IL')}</div>
+                <div style={{ fontSize: 12.5, color: 'var(--ink-faint)' }}>{label}</div>
+              </div>
+            ))}
+          </div>
+          <ul style={{ margin: '0 0 14px', paddingInlineStart: 20, fontSize: 14, lineHeight: 1.8 }}>
+            <li>רמת כיתות ג'-ה': {t['starts-young'] ?? 0} צוותים</li>
+            <li>רמת כיתות ו'-ט': {t['starts-old'] ?? 0} צוותים</li>
+          </ul>
+          <p style={{ fontSize: 13, color: 'var(--ink-faint)', marginBottom: 6 }}>כניסות ב-14 הימים האחרונים</p>
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 110, direction: 'ltr' }}>
+            {e.last14.map((d) => (
+              <div key={d.date} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }} title={`${d.date}: ${d.count}`}>
+                <span style={{ fontSize: 11, color: 'var(--ink-faint)' }}>{d.count || ''}</span>
+                <div style={{ width: '100%', height: `${(d.count / max) * 70}px`, minHeight: 2, background: 'var(--flame)', borderRadius: 4 }} />
+                <span style={{ fontSize: 10, color: 'var(--ink-faint)' }}>{d.date.slice(8)}</span>
+              </div>
+            ))}
+          </div>
+          <p style={{ fontSize: 12.5, color: 'var(--ink-faint)', marginTop: 10, lineHeight: 1.7 }}>
+            30 הכניסות הראשונות (7.12 עד 16:47) שוחזרו בקירוב מיומני השרת. צוותים נספרים רק מהרגע שהלוח הזה עלה.
+          </p>
+          <button type="button" className="btn" style={{ marginTop: 10 }} onClick={load}>רענון</button>
+        </>
+      )}
+    </Panel>
+  );
+}
+
 export function QuizStatsPanel() {
   const [q, setQ] = useState<QuizStats | null>(null);
   const [err, setErr] = useState(false);
@@ -145,6 +192,7 @@ export function StatsView() {
           </div>
         ))}
       </div>
+      <EscapeStatsPanel />
       <QuizStatsPanel />
       <Panel title="כניסות ב-14 הימים האחרונים">
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 120, direction: 'ltr' }}>

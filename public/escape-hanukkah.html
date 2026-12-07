@@ -261,6 +261,10 @@ canvas{width:100%;height:auto;border-radius:16px;display:block}
 
   var state = null, level = 'young', timer = null;
 
+  // ספירה אנונימית לדשבורד הניהול (בלי שם הצוות). כשל לא מפריע למשחק
+  function track(event) {
+    try { fetch('/api/escape/stat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ event: event, level: state ? state.level : level }), keepalive: true }).catch(function () {}); } catch (e) { /* דפדפן ישן */ }
+  }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* פרטיות מחמירה: ממשיכים בלי שמירה */ } }
   function clear() { try { localStorage.removeItem(KEY); } catch (e) { /* אין מה לנקות */ } }
@@ -595,6 +599,7 @@ canvas{width:100%;height:auto;border-radius:16px;display:block}
   function finish() {
     state.endAt = Date.now();
     save();
+    track('finish');
     showEnd();
   }
 
@@ -665,12 +670,15 @@ canvas{width:100%;height:auto;border-radius:16px;display:block}
   $('go').onclick = function () {
     state = { team: $('team').value.trim() || 'הלהבות', level: level, startAt: Date.now(), penalty: 0, step: 0, hints: [], endAt: 0 };
     save();
+    track('start');
     startGame();
   };
   $('revealOk').onclick = function () { $('reveal').close(); window.scrollTo(0, 0); };
   $('again').onclick = function () { clear(); state = null; $('team').value = ''; show('start'); window.scrollTo(0, 0); };
 
   state = load();
+  // רענון באמצע משחק לא נספר ככניסה נוספת
+  if (!state) track('open');
   if (state && LOCKS[state.level]) { if (state.endAt) showEnd(); else startGame(); }
 })();
 </script>

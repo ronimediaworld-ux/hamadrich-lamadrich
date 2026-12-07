@@ -10,12 +10,12 @@ const HISTORY = {
   days: { '2026-12-03': 78 },
 };
 
-function israelDate(d = new Date()) {
+export function israelDate(d = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(d);
 }
 
 const hits = new Map(); // ip -> [חותמות זמן]; הגבלה נדיבה, כי כיתה שלמה יכולה לשבת מאחורי אותה כתובת
-function tooMany(ip) {
+export function tooMany(ip) {
   const now = Date.now();
   const arr = (hits.get(ip) ?? []).filter((t) => now - t < 60 * 60 * 1000);
   if (arr.length >= 300) return true;
