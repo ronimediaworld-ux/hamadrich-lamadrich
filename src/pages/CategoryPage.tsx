@@ -32,6 +32,8 @@ const colorBg: Record<string, string> = {
 const activityDomains = ['הכל', 'ערכים', 'אמונה', 'פרשת שבוע', 'לימוד חניכים', 'כללי'];
 const readingDomains = ['הכל', 'אמוני', 'ערכי', 'שניהם'];
 
+const GRADE_NAMES = ['', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'י״א', 'י״ב'];
+
 export function CategoryPage() {
   const { slug } = useParams();
   const [searchParams] = useSearchParams();
@@ -48,6 +50,12 @@ export function CategoryPage() {
   const [pq, setPq] = useState(searchParams.get('q') ?? '');
   const [parshaFilter, setParshaFilter] = useState<string | null>(null);
   const [gradeFilter, setGradeFilter] = useState(0); // 0 = כל הכיתות
+  // טווח כיתות מקישור (?from=1&to=2), למשל קישור ישיר לפעולות לכיתות א׳–ב׳
+  const [gradeRange, setGradeRange] = useState<[number, number] | null>(() => {
+    const from = Number(searchParams.get('from'));
+    const to = Number(searchParams.get('to'));
+    return from >= 1 && to <= 12 && from <= to ? [from, to] : null;
+  });
   const [maxMinutes, setMaxMinutes] = useState(0); // 0 = כל משך
   const [placeFilter, setPlaceFilter] = useState<'הכל' | 'פנים' | 'חוץ'>('הכל');
   const [kindFilter, setKindFilter] = useState<ActivityKind | 'הכל'>('הכל');
@@ -65,6 +73,7 @@ export function CategoryPage() {
       if (slug === 'activities' && domainFilter !== 'הכל' && getActivityDomain(a.tags) !== domainFilter) return false;
       if (slug === 'activities' && domainFilter === 'פרשת שבוע' && parshaFilter && !a.tags.includes(parshaFilter)) return false;
       if (gradeFilter && !fitsGrade(a, gradeFilter)) return false;
+      if (gradeRange && !(a.ageMin <= gradeRange[1] && a.ageMax >= gradeRange[0])) return false;
       if (maxMinutes && a.duration > maxMinutes) return false;
       if (placeFilter !== 'הכל' && a.place !== placeFilter && a.place !== 'שניהם') return false;
       if (kindFilter !== 'הכל' && activityKind(a) !== kindFilter) return false;
@@ -318,6 +327,11 @@ export function CategoryPage() {
             <button className={`chip${ageFilter === 'mid' ? ' is-active' : ''}`} onClick={() => setAgeFilter('mid')}>גיל חטיבה (ז'-ט')</button>
             <button className={`chip${ageFilter === 'old' ? ' is-active' : ''}`} onClick={() => setAgeFilter('old')}>גיל תיכון (י'-י"ב)</button>
             <button className={`chip${shabbatOnly ? ' is-active' : ''}`} onClick={() => setShabbatOnly((v) => !v)}>מתאים לשבת</button>
+            {gradeRange && (
+              <button className="chip is-active" onClick={() => setGradeRange(null)} aria-label="הסרת סינון הכיתות">
+                כיתות {GRADE_NAMES[gradeRange[0]]}–{GRADE_NAMES[gradeRange[1]]} ✕
+              </button>
+            )}
           </div>
 
           <details style={{ marginBottom: 22 }} open={!!(gradeFilter || maxMinutes || placeFilter !== 'הכל' || kindFilter !== 'הכל' || noEquipOnly)}>
