@@ -92,26 +92,20 @@ A.append(build(
     ('משפטים על הרצפה', 'מפזרים על הרצפה דפים, ועל כל אחד התחלה של משפט. בסבב, כל חניך בוחר דף ומשלים את המשפט. אפשר לומר ״עובר״.\n\n• ״לפני שהתחלנו לא האמנתי ש…״\n• ״אם החודש הזה היה שיר, היו קוראים לו…״\n• ״רגע לפני שעלינו להופיע…״\n• ״כשהכול נגמר והאולם התרוקן…״\n• ״מישהו מהשבט הפתיע אותי לטובה כש…״\n• ״היה לי קשה כש…״\n• ״דבר אחד שאני לא רוצה שייגמר…״\n\nהמדריך משתתף ראשון, ומוסיף משפט טוב על חניך, למשל ״ראיתי אותך נשאר לסדר כשכולם כבר הלכו״.\n\nבסוף השבט בוחר דבר אחד מהמשפט האחרון, והופך אותו להרגל קטן: מה עושים, מתי, ומי אחראי.', 14),
     5))
 
-CHUPARS = [
-    dict(id='chodesh-irgun-card-1-2', title='צ׳ופר לסיכום חודש ארגון — ״גם אני חלק״',
-         description='כרטיס להדפסה לסיום פעולת סיכום חודש ארגון (כיתות א–ב).', character='B',
-         print=dict(shape='square', layout='center', palette='sunrise', motif='star', font='playpen', text='גם אני חלק!', sub='בלעדיי זה לא אותו דבר')),
-    dict(id='chodesh-irgun-card-3-6', title='צ׳ופר לסיכום חודש ארגון — ״אגודה אחת״',
-         description='כרטיס להדפסה לסיום פעולת סיכום חודש ארגון (כיתות ג–ו). אפשר לקשור אותה לאגודה קטנה של מקלות דקים.', character='B',
-         print=dict(shape='square', layout='center', palette='forest', motif='compass', font='secular', text='אגודה אחת', sub='ביחד לא נשברים')),
-    dict(id='chodesh-irgun-card-7-9', title='צ׳ופר לסיכום חודש ארגון — ״טיפה כל שבוע״',
-         description='כרטיס להדפסה לסיום פעולת סיכום חודש ארגון (כיתות ז–ט).', character='D',
-         print=dict(shape='drop', layout='center', palette='ocean', motif='drop', font='rubik', text='טיפה כל שבוע', sub='אבנים שחקו מים')),
-]
-for c in CHUPARS:
-    c.update(budget='חינם', prepTime='5 דק׳', forWhom='אישי', kind='מתנה מוחשית', tip='מדפיסים, גוזרים לפי הקו ומחלקים בסוף הפעולה.')
-for act, card in zip(A, CHUPARS):
-    act['chuparIds'] = [card['id']]
+OLD_CARD_IDS = {'chodesh-irgun-card-1-2', 'chodesh-irgun-card-3-6', 'chodesh-irgun-card-7-9'}
+CARD = dict(
+    id='chodesh-irgun-card', title='צ׳ופר לסיכום חודש ארגון — ״רק לעלות ביחד״',
+    description='כרטיס אחד לכל הגילאים לסיום פעולת סיכום חודש ארגון, עם מקום לשם המדריך או המדריכה.',
+    budget='חינם', prepTime='5 דק׳', forWhom='אישי', kind='מתנה מוחשית', character='B',
+    tip='ממלאים את השם לפני ההדפסה (או משאירים ריק וכותבים בעט), מדפיסים, גוזרים ומחלקים בסוף הפעולה. אפשר להדביק סוכרייה.',
+    print=dict(shape='card', layout='center', palette='sunrise', motif='flag', font='suez', look='stripe',
+               text='אחרי השיא ממשיכים\nרק לעלות ביחד', sub='באהבה, {{שם המדריך או המדריכה|}}'))
+for act in A:
+    act['chuparIds'] = [CARD['id']]
 
 
 if __name__ == '__main__':
-    card_ids = {c['id'] for c in CHUPARS}
-    save('chuparim', [c for c in load('chuparim') if c['id'] not in card_ids] + CHUPARS)
+    save('chuparim', [c for c in load('chuparim') if c['id'] not in OLD_CARD_IDS | {CARD['id']}] + [CARD])
     ids = {a['id'] for a in A}
     acts = load('activities')
     kept = [a for a in acts if a['id'] not in ids]
