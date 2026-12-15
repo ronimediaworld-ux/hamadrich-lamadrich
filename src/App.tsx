@@ -23,6 +23,7 @@ import { Admin } from './pages/Admin';
 import { PresentMode } from './pages/PresentMode';
 import { PlanBuilder } from './pages/PlanBuilder';
 import { ShabbatPack } from './pages/ShabbatPack';
+import { PurimGate } from './pages/PurimGate';
 import { WhatsNew } from './pages/WhatsNew';
 import { NeedNow } from './pages/NeedNow';
 import { PersonalCopy } from './pages/PersonalCopy';
@@ -93,6 +94,7 @@ export default function App() {
           <Route path="/topic/:name" element={<TopicPage />} />
           <Route path="/builder" element={<PlanBuilder />} />
           <Route path="/shabbat-pack" element={<ShabbatPack />} />
+          <Route path="/purim-market" element={<PurimGate />} />
           <Route path="/whats-new" element={<WhatsNew />} />
           <Route path="/now" element={<NeedNow />} />
           <Route path="/my/:id" element={<PersonalCopy />} />

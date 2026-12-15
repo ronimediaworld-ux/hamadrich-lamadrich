@@ -140,6 +140,14 @@ export function CategoryPage() {
         <>
           <p style={{ fontSize: 14.5, color: 'var(--ink-soft)', lineHeight: 1.8, marginBottom: 18 }}>מדריכים לאירועי שיא שקורים פעם בשנה ודורשים הכנה אחרת מפעולה רגילה. כל מדריך הוא קובץ קצר שאפשר לפתוח כאן, להוריד ולהדפיס.</p>
           <DownloadFileCard id="lila-lavan" view />
+          <section className="card" style={{ padding: '18px 20px', display: 'flex', gap: 14, alignItems: 'center', border: '1.5px solid var(--magenta)', marginBottom: 16 }}>
+            <span aria-hidden="true" style={{ fontSize: 38, flex: 'none' }}>🎭</span>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontFamily: 'Rubik, sans-serif', fontWeight: 800, fontSize: 18, marginBottom: 4 }}>מערכת שוק פורים</div>
+              <div style={{ fontSize: 13.5, color: 'var(--ink-soft)', lineHeight: 1.6, marginBottom: 10 }}>ועדות, משימות, תחנות, ציוד, התרמות ומשמרות, במקום אחד ועם שמירה משותפת לקבוצה. 🔒 פתוח כרגע רק למי שקיבל הרשאה.</div>
+              <Link to="/purim-market" className="btn btn-flame">כניסה בהרשאה</Link>
+            </div>
+          </section>
           <HanukkahGamesCards />
         </>
       )}

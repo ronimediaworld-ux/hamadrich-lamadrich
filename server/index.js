@@ -9,6 +9,7 @@ import { registerSeoRoutes } from './seo.js';
 import { registerQuizRoutes } from './quizRooms.js';
 import { registerQuizStats } from './quizStats.js';
 import { registerEscapeStats } from './escapeStats.js';
+import { registerPurimMarketRoutes } from './purimMarket.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -32,6 +33,7 @@ const store = createStore(path.join(__dirname, '..'));
 registerFeatureRoutes(app, { store, requireAdmin });
 registerQuizRoutes(app, { stats: registerQuizStats(app, { store, requireAdmin }) });
 registerEscapeStats(app, { store, requireAdmin });
+registerPurimMarketRoutes(app, { store });
 
 const PORT = process.env.PORT || 3001;
 
