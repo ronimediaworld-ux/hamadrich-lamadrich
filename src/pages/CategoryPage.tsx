@@ -20,6 +20,7 @@ import { PARSHIOT_BY_BOOK } from '../lib/parsha';
 import { WallsSection } from '../components/WallsSection';
 import { WallIdeasSection } from '../components/WallIdeasSection';
 import { DownloadFileCard } from '../components/DownloadFileCard';
+import { HanukkahGamesCards } from '../components/HanukkahGamesCards';
 
 const colorBg: Record<string, string> = {
   flame: 'var(--flame)',
@@ -113,7 +114,7 @@ export function CategoryPage() {
     : slug === 'readings' ? `${readings.length} קטעי קריאה`
     : slug === 'staff-study' ? `${staffStudy.length} מפגשי לימוד צוות`
     : slug === 'walls' ? 'שמות השכבות, גלופות ורעיונות לקירות'
-    : slug === 'special-events' ? 'מדריך לילה לבן'
+    : slug === 'special-events' ? 'מדריך לילה לבן ומשחקי חנוכה'
     : `${items.length} פעולות במאגר`;
 
   return (
@@ -139,6 +140,7 @@ export function CategoryPage() {
         <>
           <p style={{ fontSize: 14.5, color: 'var(--ink-soft)', lineHeight: 1.8, marginBottom: 18 }}>מדריכים לאירועי שיא שקורים פעם בשנה ודורשים הכנה אחרת מפעולה רגילה. כל מדריך הוא קובץ קצר שאפשר לפתוח כאן, להוריד ולהדפיס.</p>
           <DownloadFileCard id="lila-lavan" view />
+          <HanukkahGamesCards />
         </>
       )}
 

@@ -15,9 +15,6 @@ import { getCurrentParsha, getCurrentParshaNames } from '../lib/parsha';
 import { CountUp } from '../components/CountUp';
 import { SubscribeBox } from '../components/SubscribeBox';
 import { WhatsNewHome } from '../components/WhatsNewHome';
-import { HanukkahPopup } from '../components/HanukkahPopup';
-import { EscapeRoomPromo } from '../components/EscapeRoomPromo';
-import { HanukkahQuizPromo } from '../components/HanukkahQuizPromo';
 import { SEVEN_BONUS, SEVEN_PARTS } from '../data/sevenParts';
 import { readings } from '../data/readings';
 import { chuparim } from '../data/chuparim';
@@ -86,7 +83,6 @@ export function Home() {
 
   return (
     <div>
-      <HanukkahPopup />
       {/* HERO */}
       <section className="hero-scene">
       <div className="wrap" style={{ position: 'relative', zIndex: 1, paddingTop: 52, paddingBottom: 72, textAlign: 'center' }}>
@@ -153,9 +149,6 @@ export function Home() {
         </div>
       </div>
       </section>
-
-      <EscapeRoomPromo />
-      <HanukkahQuizPromo />
 
       {/* STATS */}
       <div className="wrap" style={{ paddingBottom: 44 }}>

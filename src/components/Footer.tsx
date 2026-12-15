@@ -23,8 +23,6 @@ export function Footer() {
           <Link to="/category/tools">סיטואציות בהדרכה</Link>
           <Link to="/how-to-build">נדבר ת׳כלס</Link>
           <Link to="/videos">סרטונים</Link>
-          <a href="/escape-hanukkah">חדר בריחה לחנוכה</a>
-          <a href="/hanukkah-quiz">חידון חנוכה</a>
           <Link to="/builder">בונה פעולה</Link>
           <Link to="/shabbat-pack">חבילת שבת</Link>
           <Link to="/favorites">הקלסר שלי</Link>

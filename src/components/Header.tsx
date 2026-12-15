@@ -18,15 +18,13 @@ const NAV: NavEntry[] = [
   {
     kind: 'menu', id: 'extra', label: 'תוכן נלווה',
     items: [
-      { to: '/category/special-events', label: 'אירועים מיוחדים', desc: 'לילה לבן ועוד' },
+      { to: '/category/special-events', label: 'אירועים מיוחדים', desc: 'לילה לבן, משחקי חנוכה ועוד' },
       { to: '/category/readings', label: 'קטעי קריאה', desc: 'סיפורים, משלים ושירה' },
       { to: '/category/walls', label: 'קירות וגלופות', desc: 'חודש ארגון ושמות השכבות' },
       { to: '/chuparim', label: 'צ׳ופרים', desc: 'מוכנים להדפסה, עם השם שלכם' },
       { to: '/category/games', label: 'משחקים', desc: 'קרחונים, אמון וגיבוש' },
       { to: '/category/methods', label: 'מתודות', desc: 'כלים לשילוב בכל פעולה' },
       { to: '/videos', label: 'סרטונים', desc: 'סדרת הרשת של המדריך למדריך' },
-      { to: '/escape-hanukkah', label: 'חדר בריחה לחנוכה', desc: 'מי העלים את פך השמן? משחק בצוותים', external: true },
-      { to: '/hanukkah-quiz', label: 'חידון חנוכה', desc: 'משחק אינטראקטיבי לכיתה ולקבוצה', external: true },
     ],
   },
   {

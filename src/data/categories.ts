@@ -53,7 +53,7 @@ export const categories: CategoryDef[] = [
   {
     slug: 'special-events',
     label: 'אירועים מיוחדים',
-    description: 'מדריכים לאירועי שיא בסניף ובחודש ארגון, כמו לילה לבן',
+    description: 'מדריכים לאירועי שיא בסניף ובחודש ארגון, כמו לילה לבן ומשחקי חנוכה',
     color: 'yellow',
     icon: 'spark',
   },
