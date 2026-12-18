@@ -156,6 +156,11 @@ export function CategoryPage() {
 
       {slug === 'tools' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div className="card" style={{ padding: 26, borderInlineStart: '5px solid var(--flame)' }}>
+            <h3 style={{ fontSize: 19, fontWeight: 800, margin: '0 0 6px' }}>איך מתמודדים עם בעיות משמעת בקבוצה</h3>
+            <p style={{ fontSize: 14.5, color: 'var(--ink-soft)', margin: '0 0 12px' }}>השיטות שנמצאו הכי יעילות, מה לעשות מה להגיד ומה לא, עם רמת הראיות ליד כל שיטה.</p>
+            <Link to="/discipline" className="btn btn-flame">פותחים את המדריך</Link>
+          </div>
           {filteredSituations.map((s) => (
             <Reveal key={s.id}>
               <div className="card" style={{ padding: 26 }}>
