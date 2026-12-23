@@ -3,7 +3,7 @@ import { SOCIAL } from '../data/social';
 // אייקוני רשתות חברתיות: יוטיוב, אינסטגרם וקבוצת וואטסאפ. קישור ריק ב-SOCIAL לא מוצג.
 const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
-function YouTubeIcon() {
+export function YouTubeIcon() {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
       <rect x="2.5" y="5.5" width="19" height="13" rx="4" {...stroke} />
@@ -12,7 +12,7 @@ function YouTubeIcon() {
   );
 }
 
-function InstagramIcon() {
+export function InstagramIcon() {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
       <rect x="3" y="3" width="18" height="18" rx="5.2" {...stroke} />
@@ -22,7 +22,7 @@ function InstagramIcon() {
   );
 }
 
-function WhatsAppIcon() {
+export function WhatsAppIcon() {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
       <path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" {...stroke} />

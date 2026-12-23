@@ -14,6 +14,7 @@ import { activities } from '../data/activities';
 import { getCurrentParsha, getCurrentParshaNames } from '../lib/parsha';
 import { CountUp } from '../components/CountUp';
 import { SubscribeBox } from '../components/SubscribeBox';
+import { JoinPopup } from '../components/JoinPopup';
 import { WhatsNewHome } from '../components/WhatsNewHome';
 import { SEVEN_BONUS, SEVEN_PARTS } from '../data/sevenParts';
 import { readings } from '../data/readings';
@@ -83,6 +84,7 @@ export function Home() {
 
   return (
     <div>
+      <JoinPopup />
       {/* HERO */}
       <section className="hero-scene">
       <div className="wrap" style={{ position: 'relative', zIndex: 1, paddingTop: 52, paddingBottom: 72, textAlign: 'center' }}>
