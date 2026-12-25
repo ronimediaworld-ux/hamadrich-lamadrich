@@ -143,6 +143,7 @@ export interface StaffStudy {
   discussion: string[];
   takeaway: string;
   explanation?: string; // הסבר מעמיק לקטע המקור — אופציונלי, למי שרוצה להעמיק
+  contentLabel?: string; // מבנה פשוט: כותרת לתוכן (למשל ״קטע קריאה״) ומתחתיו ״שאלות״
   sourceLink?: SourceLink;
 }
 

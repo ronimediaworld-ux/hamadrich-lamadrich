@@ -120,14 +120,15 @@ export function staffStudyToText(s: StaffStudy): string {
     L.push('');
   }
   if (s.opening?.trim()) L.push(`פתיחה: ${s.opening}`, '');
+  if (s.contentLabel) L.push(`${s.contentLabel}:`);
   L.push(s.content, '');
   if (s.explanation) L.push('הסבר מעמיק:', '(אופציונלי — למי שרוצה להעמיק)', s.explanation, '');
   if (s.discussion?.length) {
-    L.push('שאלות לדיון:');
+    L.push(s.contentLabel ? 'שאלות:' : 'שאלות לדיון:');
     s.discussion.forEach((q) => L.push(`   - ${q}`));
     L.push('');
   }
-  L.push(`לקחת מזה: ${s.takeaway}`);
+  if (s.takeaway?.trim()) L.push(`לקחת מזה: ${s.takeaway}`);
   if (s.sourceLink) L.push(`מקור: ${s.sourceLink.title} — ${s.sourceLink.url}`);
   return clean(L);
 }

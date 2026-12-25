@@ -75,15 +75,19 @@ function stepsOf(a: Activity): FlowStep[] {
 }
 
 function renderStep(s: FlowStep, i: number): string {
-  const { name, minutes } = splitMinutes(s.label);
+  const split = splitMinutes(s.label);
+  const bonus = /\s*·\s*בונוס\s*$/.test(split.name);
+  const name = split.name.replace(/\s*·\s*בונוס\s*$/, '');
+  const { minutes } = split;
   const color = stepColor(name, i);
+  const badge = bonus ? '<span style="background:#FF2E88;color:#fff;font-size:12.5px;padding:2px 11px;border-radius:999px;box-shadow:0 0 0 3px #FFE45C;-webkit-print-color-adjust:exact;print-color-adjust:exact">★ בונוס</span>' : '';
   const items = s.items?.length ? `<ul>${s.items.map((x) => `<li>${inline(x)}</li>`).join('')}</ul>` : '';
   const link = s.link
     ? `<div class="linkrow">▶ <b>${escapeHtml(s.link.title)}</b> <span dir="ltr">${escapeHtml(s.link.url)}</span></div>`
     : '';
   const note = s.note ? `<p class="note">${escapeHtml(s.note)}</p>` : '';
   return `<section class="step">
-  <h3><span class="num" style="background:${color}">${i + 1}</span><span style="color:${color}">${escapeHtml(name)}</span>${minutes ? `<span class="min">· ${minutes}</span>` : ''}</h3>
+  <h3><span class="num" style="background:${color}">${i + 1}</span><span style="color:${color}">${escapeHtml(name)}</span>${minutes ? `<span class="min">· ${minutes}</span>` : ''}${badge}</h3>
   <div class="step-body">${s.body ? renderBody(s.body) : ''}${items}${link}${note}</div>
 </section>`;
 }

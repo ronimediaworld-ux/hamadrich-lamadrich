@@ -77,7 +77,7 @@ export function StaffStudyDetail() {
             </Section>
           )}
 
-          <Section label="תוכן המפגש">
+          <Section label={study.contentLabel ?? 'תוכן המפגש'}>
             <p style={{ margin: 0 }}>{study.content}</p>
           </Section>
 
@@ -91,16 +91,18 @@ export function StaffStudyDetail() {
           )}
 
           {study.discussion?.length > 0 && (
-            <Section label="שאלות לדיון">
+            <Section label={study.contentLabel ? 'שאלות' : 'שאלות לדיון'}>
               <ul style={{ margin: 0, paddingInlineStart: 18 }}>
                 {study.discussion.map((q, i) => <li key={i} style={{ marginBottom: 6 }}>{q}</li>)}
               </ul>
             </Section>
           )}
 
-          <Section label="מה לוקחים מזה">
-            <p style={{ margin: 0 }}>{study.takeaway}</p>
-          </Section>
+          {study.takeaway?.trim() && (
+            <Section label="מה לוקחים מזה">
+              <p style={{ margin: 0 }}>{study.takeaway}</p>
+            </Section>
+          )}
 
           {study.sourceLink && (
             <Section label="מקור חיצוני">

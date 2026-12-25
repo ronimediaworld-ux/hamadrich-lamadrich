@@ -65,15 +65,21 @@ function assignStages(flow: { label: string }[], hasGame: boolean): FlowStage[] 
   });
 }
 
+// שלב שהכותרת שלו מסתיימת ב־״· בונוס״ מקבל תג צבעוני בולט ליד הכותרת
+const BONUS_MARK = /\s*·\s*בונוס\s*$/;
+
 function Section({ label, subtitle, children }: { label: string; subtitle?: string; step?: number; children: React.ReactNode }) {
   const part = partFor(label);
   const color = part?.color ?? 'var(--flame)';
   return (
     <div style={{ marginBottom: 26 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 8 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 8, flexWrap: 'wrap' }}>
         <span style={{ flex: 'none', width: 12, height: 12, borderRadius: 4, background: color }} />
         <h3 style={{ fontSize: 16.5, fontWeight: 800, color: part ? color : undefined }}>{label}</h3>
-        {subtitle && <span style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ink-soft)' }}>· {subtitle}</span>}
+        {subtitle && <span style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ink-soft)' }}>· {subtitle.replace(BONUS_MARK, '')}</span>}
+        {subtitle && BONUS_MARK.test(subtitle) && (
+          <span style={{ flex: 'none', background: '#FF2E88', color: '#fff', fontSize: 13.5, fontWeight: 800, padding: '3px 13px', borderRadius: 999, boxShadow: '0 0 0 3px #FFE45C', transform: 'rotate(-3deg)', WebkitPrintColorAdjust: 'exact', printColorAdjust: 'exact' }}>★ בונוס</span>
+        )}
       </div>
       <div style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--ink-soft)', paddingInlineStart: 16, borderInlineStart: `3px solid ${color}`, marginInlineStart: 5 }}>{children}</div>
     </div>
