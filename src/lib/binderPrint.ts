@@ -23,7 +23,7 @@ export function entriesForKeys(keys: string[]): BinderEntry[] {
       if (r) out.push({ section: 'קטעי קריאה', title: r.title, generic: { sub: `${r.ageLabel} · מקור: ${r.source}`, text: `${r.text}\n\nאיך משתמשים: ${r.howToUse}`, link: r.sourceLink?.url } });
     } else if (kind === 'staff-study') {
       const s = staffStudy.find((x) => x.id === id);
-      if (s) out.push({ section: 'לימוד צוות', title: s.title, generic: { sub: `${s.topic} · ${s.duration} דק׳`, text: `${s.opening?.trim() ? `פתיחה: ${s.opening}\n\n` : ''}${s.content}\n\nשאלות לדיון:\n${s.discussion.map((q) => `• ${q}`).join('\n')}\n\nלקחת מזה: ${s.takeaway}${s.explanation ? `\n\nהסבר מעמיק (אופציונלי):\n${s.explanation}` : ''}`, link: s.sourceLink?.url } });
+      if (s) out.push({ section: 'לימוד צוות', title: s.title, generic: { sub: `${s.topic} · ${s.duration} דק׳`, text: `${s.opening?.trim() ? `פתיחה: ${s.opening}\n\n` : ''}${s.contentLabel ? `${s.contentLabel}:\n` : ''}${s.content}\n\n${s.contentLabel ? 'שאלות' : 'שאלות לדיון'}:\n${s.discussion.map((q) => `• ${q}`).join('\n')}${s.takeaway?.trim() ? `\n\nלקחת מזה: ${s.takeaway}` : ''}${s.explanation ? `\n\nהסבר מעמיק (אופציונלי):\n${s.explanation}` : ''}`, link: s.sourceLink?.url } });
     } else if (kind === 'personal') {
       const c = getPersonal(id);
       if (c) out.push({ section: 'התבניות והעותקים שלי', title: c.title, generic: { sub: c.kind === 'copy' ? 'עותק אישי של פעולה' : (c.updatedAt === 0 ? 'תבנית ריקה להדפסה' : 'תבנית אישית לפי שבעת החלקים'), text: '' }, personal: c });
